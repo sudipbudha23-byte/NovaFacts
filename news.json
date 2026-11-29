@@ -1,710 +1,896 @@
 {
-  "updated_at": "2026-11-22",
-  "article_count": 88,
+  "updated_at": "2026-11-29T09:09:53.205274+00:00",
+  "article_count": 80,
+  "nepali_count": 3,
+  "english_count": 77,
+  "news_stats": {
+    "total": 80,
+    "english_articles": 77,
+    "nepali_articles": 3,
+    "nepali_titles": 3,
+    "nepali_summaries": 3
+  },
   "articles": [
     {
-      "title_ne": "जुनो यानले बृहस्पतिका रंगीन घुमाउरा बादल कैद गर्‍यो",
-      "summary_ne": "नासाको जुनो अन्तरिक्षयानले बृहस्पतिको वायुमण्डलमा देखिने घुमाउरा बादल र विभिन्न रङका संरचना कैद गरेको छ। यस्ता तस्बिरले विशाल ग्रहको मौसम र वायुमण्डलीय गतिविधि अध्ययन गर्न वैज्ञानिकलाई सहयोग गर्छन्।",
-      "url": "https://science.nasa.gov/image-article/apod-2026-november-22-swirls-and-colors-on-jupiter-from-juno/",
+      "title": "APOD: 2026 November 29 – Barnard 68: Dark Molecular Cloud",
+      "summary": "APOD Science APOD APOD: 2026 November 29 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Barnard 68: Dark […]",
+      "url": "https://science.nasa.gov/image-article/apod-2026-november-29-barnard-68-dark-molecular-cloud/",
       "source": "NASA",
-      "category_ne": "अन्तरिक्ष",
-      "published": "2026-11-22T05:05:00+00:00"
+      "category": "Space",
+      "published": "2026-11-29T05:05:00+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "एउटा प्वाँखबाटै पूर्वी कालो रेल चरा कहाँ बस्छ वा बसाइँ सर्छ भन्ने पत्ता लाग्न सक्छ",
-      "summary_ne": "अनुसन्धानकर्ताहरूले पूर्वी कालो रेल नामक दुर्लभ चराको प्वाँखबाट त्यसको बसाइँसराइबारे जानकारी पाउन सकिने सम्भावना अध्ययन गरिरहेका छन्। प्वाँखको विश्लेषणले चरा टेक्सासमै बस्छ कि उत्तरतर्फ सर्छ भन्ने बुझ्न मद्दत गर्न सक्छ।",
-      "url": "https://phys.org/news/2026-11-feathers-reveal-eastern-black-rails.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-22T01:00:01+00:00"
-    },
-    {
-      "title_ne": "लामो दूरीसम्म उड्ने चराहरूले वैज्ञानिकलाई अझै चकित पार्दै",
-      "summary_ne": "हिस्पानिओलामा पाइने लोप भइसकेको चराको अध्ययनबाट सुरु भएको अनुसन्धानले लामो दूरी बसाइँसराइ गर्ने चराहरूबारे नयाँ प्रश्न उठाएको छ। वैज्ञानिकहरूले चराहरूको यात्रा क्षमता र विकासक्रमबारे थप प्रमाण खोजिरहेका छन्।",
-      "url": "https://phys.org/news/2026-11-avian-champions-distance-migration-scientists.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-21T22:00:01+00:00"
-    },
-    {
-      "title_ne": "बारम्बार मोड्दा कमजोर होइन, झन् बलियो बन्दै चिनीबाट बनेको जेल",
-      "summary_ne": "धेरै सामग्री पटकपटक प्रयोग गर्दा कमजोर हुन्छन्। तर वासिङ्टन विश्वविद्यालयका अनुसन्धानकर्ता चेनफेङ के नेतृत्वको टोलीले बारम्बार मोड्दा झन् बलियो हुने चिनीमा आधारित बहुलक पदार्थ विकास गरेको जनाएको छ।",
-      "url": "https://phys.org/news/2026-11-sugar-based-hydrogel.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-21T20:00:05+00:00"
-    },
-    {
-      "title_ne": "विश्वविद्यालयको उपाधि अनिवार्य नराख्दा उपाधि नभएका कर्मचारीको तलब बढ्न सक्ने",
-      "summary_ne": "रोजगारीमा विश्वविद्यालयको उपाधि अनिवार्य राख्दा सीप र अनुभव भएका तर उपाधि नभएका मानिस अवसरबाट वञ्चित हुन सक्छन्। उपाधिको अनिवार्यता हटाउँदा यस्ता कामदारले राम्रो अवसर र तलब पाउन सक्ने अध्ययनले देखाएको छ।",
-      "url": "https://phys.org/news/2026-11-degree-requirements-linked-higher-pay.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-21T18:20:01+00:00"
-    },
-    {
-      "title_ne": "प्राचीन ग्रिसको उपनिवेशमा शिशुलाई तीन महिनामै ठोस खाना, तर चार वर्षसम्म स्तनपान",
-      "summary_ne": "प्राचीन ग्रिसको हिमेरा बस्तीमा रहेका शिशुहरूले करिब तीन महिनामै ठोस खाना सुरु गरेको, तर लामो समयसम्म स्तनपान जारी राखेको रासायनिक प्रमाणले सङ्केत गर्छ। त्यहाँका फरक समुदायमा पनि यस्तो चलन समान रहेको देखिन्छ।",
-      "url": "https://phys.org/news/2026-11-babies-ancient-greek-colony-solid.html",
-      "source": "Phys.org",
-      "category_ne": "अन्तरिक्ष",
-      "published": "2026-11-21T15:40:02+00:00"
-    },
-    {
-      "title_ne": "कृत्रिम बुद्धिमत्ता मानव मस्तिष्कजस्तै काम नगर्न सक्ने वैज्ञानिकको नयाँ खोज",
-      "summary_ne": "नयाँ अनुसन्धानअनुसार मस्तिष्कको गतिविधि अनुमान गर्न सक्ने कृत्रिम बुद्धिमत्ता प्रणालीले मानव मस्तिष्कले प्रयोग नगर्ने आन्तरिक प्रक्रिया अपनाउन सक्छन्। यसले मस्तिष्क अध्ययनमा यस्ता प्रणालीको नतिजा कसरी बुझ्ने भन्ने प्रश्न उठाएको छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261120075701.htm",
+      "title": "Earth’s tectonic engine may have switched on 2.5 billion years ago",
+      "summary": "A mysterious chemical fingerprint hidden in ancient rocks has revealed a fundamental transformation in Earth’s geological history about 2.5 billion years ago. Scientists discovered that traces of the planet’s earliest crust abruptly disappeared from the geological record, signaling a dramatic change in how Earth’s surface evolved.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261128193114.htm",
       "source": "ScienceDaily",
-      "category_ne": "कृत्रिम बुद्धिमत्ता",
-      "published": "2026-11-21T15:24:58+00:00"
+      "category": "Earth",
+      "published": "2026-11-29T04:15:58+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "समयको अनौठो व्यवहार जाँच्ने नयाँ उपाय वैज्ञानिकले प्रस्ताव गरे",
-      "summary_ne": "वैज्ञानिकहरूले एउटै समयमा समयका फरक प्रवाह अनुभव गर्ने घडीजस्तो क्वान्टम प्रभाव पत्ता लगाउन अति संवेदनशील परमाणु घडी प्रयोग गर्ने प्रस्ताव गरेका छन्। सफल भए यसले समय र गुरुत्वाकर्षणबारे बुझाइ बदल्न सक्छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261120075558.htm",
+      "title": "Blackbirds may recognize venomous snakes without ever encountering them",
+      "summary": "Red-winged blackbirds may possess a remarkable ability to distinguish dangerous snakes from relatively harmless ones, even without previous experience encountering them. Researchers at Oregon State University discovered that these fiercely protective birds routinely attacked lifelike models of nonvenomous gopher snakes but almost never physically struck rattlesnakes.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261126063328.htm",
       "source": "ScienceDaily",
-      "category_ne": "भौतिकशास्त्र",
-      "published": "2026-11-21T15:09:46+00:00"
+      "category": "Science",
+      "published": "2026-11-29T03:18:11+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "एउटा विशाल ताराले अर्को तारालाई निल्यो: जेम्स वेबले देखायो त्यसपछिको दृश्य",
-      "summary_ne": "एन्ड्रोमेडा आकाशगङ्गामा एउटा सानो तारा विशाल तारातर्फ घुम्दै गएर त्यसमा मिसिएको घटनाको अध्ययन गरिएको छ। जेम्स वेब अन्तरिक्ष दूरबिनले घटनाको ४७ दिनपछि बनेको दृश्य खिचेर दुई तारा कसरी एउटामा मिल्छन् भन्नेबारे नयाँ जानकारी दिएको छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261120075556.htm",
+      "title": "Why damaged nerves struggle to heal may come down to a single protein",
+      "summary": "Mount Sinai scientists have discovered a hidden molecular brake that restricts the regeneration of damaged nerve fibers. Releasing this brake improved movement and sensory recovery in injured mice, raising hopes for new treatments for spinal cord injuries and other neurological conditions.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261128005831.htm",
       "source": "ScienceDaily",
-      "category_ne": "अन्तरिक्ष",
-      "published": "2026-11-21T14:53:40+00:00"
+      "category": "Science",
+      "published": "2026-11-29T00:58:19+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "वेस्टमिन्स्टर एबेमा भेटिएको रोमन कफिनको १५० वर्ष पुरानो रहस्य खुल्न सक्ने",
-      "summary_ne": "वेस्टमिन्स्टर एबेमा रोमन ढुङ्गे कफिनभित्र भेटिएका मानव अवशेषको पहिचान १५० वर्षभन्दा बढी समयदेखि रहस्य बनेको छ। नयाँ मिति निर्धारणले ती अवशेष मध्ययुगका उच्च पदस्थ धर्मगुरुका हुन सक्ने देखाएको छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261119194553.htm",
+      "title": "Brain scans reveal that autistic brains are far more diverse than expected",
+      "summary": "Brain scans taken during movie viewing revealed that people with and without autism process the same scenes surprisingly similarly on average, but individual responses vary much more among those with autism. The findings suggest that the key to better understanding autism may lie in individual brain differences rather than broad group comparisons.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261127203622.htm",
       "source": "ScienceDaily",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-21T14:25:39+00:00"
+      "category": "Science",
+      "published": "2026-11-28T23:51:04+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "विकासक्रमबारे ५० वर्ष पुरानो सिद्धान्त गलत हुन सक्ने नयाँ अध्ययन",
-      "summary_ne": "ब्याक्टेरिया र यीस्टमा भएका वंशाणुगत परिवर्तनको ठूलो विश्लेषणले अत्यावश्यक जीनमा अरू जीनभन्दा कम परिवर्तन हुन्छ भन्ने पुरानो सिद्धान्तलाई समर्थन गरेन। पहिलेका अध्ययनमा प्राकृतिक छनोटका कारण हानिकारक परिवर्तन हराइसकेको हुन सक्ने अनुसन्धानकर्ताको भनाइ छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261119194538.htm",
-      "source": "ScienceDaily",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-21T14:06:15+00:00"
-    },
-    {
-      "title_ne": "अफ्रिकाको पुरानो भूभागभित्र निष्क्रिय ठानिएको चिरा फेरि सक्रिय हुँदै",
-      "summary_ne": "सन् २०१७ मा बोत्सवानाको कालाहारी भूभागमा ६.५ म्याग्निच्युडको भूकम्प गएको थियो। महादेशका अर्बौँ वर्ष पुराना र बलिया चट्टान पनि समयसँगै चिरिन वा छुट्टिन सक्छन् भन्ने सम्भावनाबारे यसले भूगर्भविद्लाई पुनर्विचार गर्न प्रेरित गरेको छ।",
-      "url": "https://phys.org/news/2026-11-ancient-rift-reawakening-africa-oldest.html",
+      "title": "Lab experiment shows how electrons gain energy during magnetic reconnection",
+      "summary": "Within a plasma, magnetic field lines can break apart and join up again in a new arrangement, releasing huge amounts of stored magnetic energy in the process. Named magnetic reconnection, this phenomenon is known to power dramatic solar flares and has also been recreated in lab experiments on Earth.",
+      "url": "https://phys.org/news/2026-11-lab-electrons-gain-energy-magnetic.html",
       "source": "Phys.org",
-      "category_ne": "पृथ्वी तथा वातावरण",
-      "published": "2026-11-21T14:00:06+00:00"
+      "category": "Earth",
+      "published": "2026-11-28T20:00:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "विज्ञान वास्तवमा के हो भन्ने विषयमा वैज्ञानिकहरूबीच नै मतभेद",
-      "summary_ne": "नयाँ अध्ययनले विज्ञानको अर्थबारे वैज्ञानिकहरूकै धारणा सर्वसाधारणको भन्दा बढी फरक हुन सक्ने देखाएको छ। विज्ञानमा अनिश्चितता किन हुन्छ र कृत्रिम बुद्धिमत्ताले भविष्यको खोजलाई कसरी बदल्न सक्छ भन्ने विषयमा यसले बहस उठाएको छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261119194541.htm",
-      "source": "ScienceDaily",
-      "category_ne": "कृत्रिम बुद्धिमत्ता",
-      "published": "2026-11-21T13:55:11+00:00"
-    },
-    {
-      "title_ne": "मानव पुर्खाको वंशवृक्ष नयाँ ढङ्गले वर्गीकरण गर्नुपर्ने हुन सक्ने",
-      "summary_ne": "मोनाश विश्वविद्यालयको अनुसन्धानले मानवका प्राचीन पुर्खा मानिएका केही प्रजातिलाई पहिलेभन्दा फरक समूहमा राख्नुपर्ने तर्क गरेको छ। नयाँ जीवाश्म र विकासक्रमको विश्लेषणले मानव वंशवृक्षको परम्परागत वर्गीकरण पुनर्विचार गर्नुपर्ने देखाएको छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261118074039.htm",
-      "source": "ScienceDaily",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-21T13:44:55+00:00"
-    },
-    {
-      "title_ne": "फर्मीको १४ वर्षको आकाश नक्साले गामा किरणको अध्ययनमा रहेको खाली ठाउँ घटायो",
-      "summary_ne": "फर्मी अन्तरिक्ष दूरबिनको १४ वर्षको तथ्याङ्कबाट २० देखि २०० मेगाइलेक्ट्रोनभोल्ट ऊर्जा भएका ४५० गामा किरण स्रोत पहिचान गरिएको छ। यसले खगोलविद्हरूलाई पहिले कठिन रहेको ऊर्जा क्षेत्रमा ब्रह्माण्ड हेर्न सहयोग पुर्‍याउँछ।",
-      "url": "https://phys.org/news/2026-11-fermi-year-sky-bridges-astronomy.html",
-      "source": "Phys.org",
-      "category_ne": "भौतिकशास्त्र",
-      "published": "2026-11-21T13:00:10+00:00"
-    },
-    {
-      "title_ne": "कक्षाकोठाका पर्दादेखि स्मार्ट चस्मासम्म: नर्वेले नयाँ प्रविधिबारे पुनर्विचार गर्दै",
-      "summary_ne": "नर्वेले विद्यालयमा डिजिटल उपकरणको प्रयोगबारे आफ्नो नीति पुनर्विचार गरिरहेको छ। केही वर्षअघि विद्यार्थीलाई ट्याब्लेटको सट्टा कागज र कलम प्रयोग गराएको भन्दै कारबाहीमा परेका शिक्षकको घटनापछि प्रविधि र परम्परागत सिकाइबीच सन्तुलनबारे बहस बढेको छ।",
-      "url": "https://phys.org/news/2026-11-screens-class-smart-glasses-norway.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-21T10:20:16+00:00"
-    },
-    {
-      "title_ne": "भारतको एक विद्यालय परिसरमा हरेक महिना अन्तरिक्ष अवलोकन कार्यक्रम हुने",
-      "summary_ne": "भारतको सिंगरौलीस्थित कन्या शिक्षा परिसरमा हरेक महिना अन्तरिक्ष अवलोकन कार्यक्रम सञ्चालन गर्ने समाचार प्रकाशित भएको छ। उपलब्ध स्रोतमा विस्तृत कार्यक्रम र मिति स्पष्ट नभएकाले थप विवरण मूल समाचारबाट हेर्न सकिन्छ।",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPXzlSMUZXU1N6czJGZHVvaUtoTEZ2SFQwaEVETmtMd2FVNzVNYVMyRjhZZHhzYUU0WXRSeVh6b2hoYXlkLTc1OW5MbTNaZHhYSGhxX0pza1poSTFabzRJaU10SU1nV0hRNFVvby1zMjVXMnI1clE0Sko3U2stdHVFcG5HZGJFWWdXeU9BdHpiX2JTeTZ2NlZpd3E1X29fMHhyQnJhVTZBOHVzQ1BNN0R6ODhxeVZrLW8tZ3ROUzhfQlBhU0NqSDE2Y3dB?oc=5",
-      "source": "नेपाली विज्ञान समाचार",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-21T06:01:00+00:00"
-    },
-    {
-      "title_ne": "भ्वाएजरले खिचेको वरुण ग्रहको दृश्य",
-      "summary_ne": "नासाको भ्वाएजर अभियानले खिचेको वरुण ग्रहको तस्बिरले बाहिरी सौर्यमण्डलको अध्ययनमा योगदान पुर्‍याएको छ। यस्तो अवलोकनले ग्रहको वायुमण्डल र संरचनाबारे वैज्ञानिक जानकारी दिन्छ।",
-      "url": "https://science.nasa.gov/image-article/apod-2026-november-21-voyagers-neptune/",
-      "source": "NASA",
-      "category_ne": "अन्तरिक्ष",
-      "published": "2026-11-21T05:05:00+00:00"
-    },
-    {
-      "title_ne": "महादेशमुनिको गहिरो चट्टान किन छुट्टिएर पृथ्वीभित्र डुब्छ?",
-      "summary_ne": "केही पर्वतमाला र ज्वालामुखी क्षेत्रमुनि पृथ्वीको बाहिरी तहको बाक्लो चट्टान अस्थिर भएर छुट्टिन र म्यान्टलतर्फ डुब्न सक्छ। भूकम्पीय तस्बिरहरूले एन्डिज र सिएरा नेभाडा क्षेत्रमा यस्तो प्रक्रिया भएको सङ्केत गरेका छन्।",
-      "url": "https://phys.org/news/2026-11-deep-beneath-continents.html",
-      "source": "Phys.org",
-      "category_ne": "पृथ्वी तथा वातावरण",
-      "published": "2026-11-21T04:20:01+00:00"
-    },
-    {
-      "title_ne": "स्ट्रबेरीको बोक्राको बल मापन गर्ने उपकरणले राम्रो जात विकासमा सघाउने",
-      "summary_ne": "अस्ट्रेलियाको क्विन्सल्यान्ड विश्वविद्यालयका विद्यार्थीले स्ट्रबेरीको बाहिरी छालाको बल मापन गर्ने उपकरणको नमुना बनाएका छन्। यसले ढुवानी र भण्डारणमा राम्रोसँग टिक्ने स्ट्रबेरीका जात छान्न प्रजनन कार्यक्रमलाई सहयोग गर्न सक्छ।",
-      "url": "https://phys.org/news/2026-11-device-strawberry-skin-strength-aid.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-21T03:40:01+00:00"
-    },
-    {
-      "title_ne": "अणुबीचको अन्तरक्रियाको हिसाबमा क्वान्टम सफ्टवेयरले परम्परागत कम्प्युटरको नतिजा भेट्यो",
-      "summary_ne": "अणुहरू कसरी एकअर्कासँग अन्तरक्रिया गर्छन् भन्ने अनुमान औषधि विकासमा महत्त्वपूर्ण हुन्छ। नयाँ क्वान्टम सफ्टवेयरले एउटा अणुगत अन्तरक्रियाको नतिजा परम्परागत कम्प्युटरको मानकसँग मिलाएको छ, यद्यपि सबै समस्या समाधान भइसकेका छैनन्।",
-      "url": "https://phys.org/news/2026-11-quantum-software-classical-benchmark-molecular.html",
-      "source": "Phys.org",
-      "category_ne": "भौतिकशास्त्र",
-      "published": "2026-11-21T03:00:01+00:00"
-    },
-    {
-      "title_ne": "सूक्ष्म प्लास्टिक पहिले सोचिएभन्दा बढी हानिकारक हुन सक्ने कारण पत्ता लाग्यो",
-      "summary_ne": "वैज्ञानिकहरूले सूक्ष्म प्लास्टिकका कणले पानीसँग प्रतिक्रिया गर्दा कोषलाई असर गर्न सक्ने अत्यधिक प्रतिक्रियाशील अणु बनाउन सक्ने पत्ता लगाएका छन्। यसले सूक्ष्म प्लास्टिक र स्वास्थ्य जोखिमबीचको सम्बन्ध बुझ्न थप अनुसन्धान आवश्यक बनाएको छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261120075549.htm",
-      "source": "ScienceDaily",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-21T02:35:26+00:00"
-    },
-    {
-      "title_ne": "आठ वर्षको अन्तरिक्ष यात्रापछि बुधतर्फ गइरहेको नयाँ एक्स–रे दूरबिनले पहिलो दृश्य खिच्यो",
-      "summary_ne": "बुध ग्रहको अध्ययनका लागि पठाइएको एक्स–रे दूरबिनले लामो अन्तरिक्ष यात्रापछि पहिलो ब्रह्माण्डीय अवलोकन गरेको छ। उपकरणले अपेक्षाभन्दा राम्रो काम गरेको र भविष्यमा बुधको रासायनिक संरचना बुझ्न सहयोग गर्न सक्ने अनुसन्धानकर्ताको भनाइ छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261120075547.htm",
-      "source": "ScienceDaily",
-      "category_ne": "अन्तरिक्ष",
-      "published": "2026-11-21T02:11:14+00:00"
-    },
-    {
-      "title_ne": "अटलान्टिक महासागरमा कवच भएका दुई नयाँ सूक्ष्म जलचर प्रजाति भेटिए",
-      "summary_ne": "केप भर्डे नजिक समुद्री पहाडको तलछटमा कवच भएका टार्डिग्रेडका दुई नयाँ प्रजाति भेटिएका छन्। यस खोजले समुद्रभित्रका पहाडहरू जैविक विविधताका महत्त्वपूर्ण आश्रयस्थल हुन सक्ने देखाएको छ।",
-      "url": "https://phys.org/news/2026-11-seamount-armored-tardigrades-atlantic.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-21T02:00:01+00:00"
-    },
-    {
-      "title_ne": "आरएनएको भूमिका विस्तारिँदै: सन्देशवाहकदेखि कोषभित्रका संरचना समन्वय गर्नेसम्म",
-      "summary_ne": "आरएनएलाई कोषभित्र सूचना बोक्ने अणुका रूपमा मात्र होइन, विभिन्न जैविक प्रक्रिया समन्वय गर्ने संरचनासँग पनि जोडेर अध्ययन भइरहेको छ। नयाँ अनुसन्धानले कोषका साना संरचनाले प्रतिक्रिया सञ्चालन गर्न कसरी सहयोग गर्छन् भन्ने बुझाइ विस्तार गरेको छ।",
-      "url": "https://phys.org/news/2026-11-broadening-role-rna-messenger-condensate.html",
-      "source": "Phys.org",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-21T00:40:01+00:00"
-    },
-    {
-      "title_ne": "स्क्वामस क्यान्सरको जीवविज्ञान र नयाँ उपचार लक्ष्यबारे अनुसन्धान",
-      "summary_ne": "यस शीर्षकमा स्क्वामस प्रकारका क्यान्सर, उपचारका सम्भावित नयाँ लक्ष्य र टीआरओपी२ लक्षित औषधि संयोजनबारे चर्चा गरिएको छ। उपलब्ध समाचार सारांशमा थप अनुसन्धान विवरण छैन, त्यसैले विस्तृत निष्कर्षका लागि मूल प्रकाशन हेर्नुपर्छ।",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNOXdERWF6Ty15QXQ4UHdFbWFQRUxmTjBHTXBDQk41UlZXLUZac0FGYVI0am12aUw5TGNwT3dSUllqZmxibXZLQnhvZm5oTDNCYWZXQ3JBb1gyM0R1dk9fbkI3RlBHUGpzc3JIMERUaWk1OFpOUkEtOFJUWDFoY2ZBYWRDeVZ2ZXFCek1mWHBvTUtaQm90TVJ5X0RtU3Fsdw?oc=5",
+      "title": "‘I thought I could outsmart biology’: more and more women are freezing their eggs – but what happens next? - The Guardian",
+      "summary": "‘I thought I could outsmart biology’: more and more women are freezing their eggs – but what happens next? The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPYUtPOEp2RGVRMXFJcFdEUmtNaFlOUVJpNmhveHROM29haGMyeG9OX1czODZXcXVvdHhZbVdPWDlCQjB5dXlzQWtjODAwWGZJYVJ3RDhQV05VUDlBMkNtcFZSUHE1RDEtdWZ2RXY3WVNkOHMyU1BWRU54dzJBckkyWUR4Zm1IS1l4VEVxZXdkSXA5TGdnSHREQ0ZR?oc=5",
       "source": "नेपाली जीवविज्ञान समाचार",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-21T00:20:30+00:00"
+      "category": "Biology",
+      "published": "2026-11-28T19:18:00+00:00",
+      "language": "ne",
+      "title_ne": "‘I thought I could outsmart biology’: more and more women are freezing their eggs – but what happens next? - The Guardian",
+      "summary_ne": "‘I thought I could outsmart biology’: more and more women are freezing their eggs – but what happens next? The Guardian"
     },
     {
-      "title_ne": "प्रकाशसम्बन्धी दशकौँ पुरानो रहस्य खुले तीव्र इन्टरनेट सम्भव हुन सक्ने",
-      "summary_ne": "बेरियम टाइटानेट नामक पदार्थले प्रकाश कसरी नियन्त्रण र अवशोषण गर्छ भन्ने विषयमा वैज्ञानिकहरूले दशकौँदेखि रहेको अस्पष्टता घटाएका छन्। यसले कम प्रकाश नोक्सानीसहित तीव्र गतिमा सूचना पठाउने प्रकाशीय उपकरण विकास गर्न सहयोग गर्न सक्छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261119194544.htm",
-      "source": "ScienceDaily",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-21T00:02:01+00:00"
-    },
-    {
-      "title_ne": "‘सधैँ रहने’ रसायनबारे नयाँ अध्ययनले फरक सम्भावना देखायो",
-      "summary_ne": "बाल्टिमोरको पानी प्रशोधन केन्द्रमा विश्वविद्यालयका विद्यार्थीले पानीलाई कीटाणुरहित बनाउने प्रक्रियाबारे अध्ययन गरेका छन्। ‘सधैँ रहने रसायन’ भनिने केही पदार्थको व्यवहार र पानी प्रशोधनमा तिनको व्यवस्थापनबारे थप अनुसन्धान आवश्यक रहेको विषय उठाइएको छ।",
-      "url": "https://phys.org/news/2026-11-chemicals-dont.html",
+      "title": "Symmetry shortcut narrows the search for hidden magnetic patterns",
+      "summary": "In some magnetic materials, the spins of individual atoms line up in highly ordered patterns but point in directions that almost completely cancel out, leaving the material unmagnetized. The exact arrangement of these spins can strongly affect how electrons move through a material, shaping both its electrical and magnetic properties. But because a single crystal can support such a huge number of plausible spin patterns, it would be impossible to test them one at a time.",
+      "url": "https://phys.org/news/2026-11-symmetry-shortcut-narrows-hidden-magnetic.html",
       "source": "Phys.org",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-20T22:40:02+00:00"
+      "category": "Science",
+      "published": "2026-11-28T18:20:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "नासाको क्युरियोसिटीले मंगल ग्रहमा साँझ देखिने बादल कैद गर्‍यो",
-      "summary_ne": "मंगल ग्रहमा काम गरिरहेको नासाको क्युरियोसिटी यानले सूर्यास्तपछि केही समय देखिने बादलको दृश्य खिचेको छ। यी बादल गेल क्रेटर क्षेत्रमा मंगल ग्रहको शरद ऋतुमा देखिने गर्छन्।",
-      "url": "https://science.nasa.gov/photojournal/curiosity-spots-drifting-twilight-clouds/",
+      "title": "How learning on the land is bringing back traditional food knowledge and healing",
+      "summary": "A viral 2017 poll claimed that 7% of American adults believe chocolate milk comes from brown cows. The results drew a lot of laughs, along with criticism of the poll's accuracy. But nearly a decade later, the results still raise an important question: How much do people really know about where their food comes from and how it's grown?",
+      "url": "https://phys.org/news/2026-11-traditional-food-knowledge.html",
+      "source": "Phys.org",
+      "category": "Science",
+      "published": "2026-11-28T17:40:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Plant-inspired adhesive joins tiny blood vessels without stitches",
+      "summary": "Sewing together a blood vessel just a millimeter wide is delicate work. The connection must withstand each pulse while limiting damage to the vessel's inner lining. A new adhesive inspired by plant roots offers another approach. In rats, it cut the average joining time from about 39 minutes to less than nine while preserving a smoother passage for blood.",
+      "url": "https://phys.org/news/2026-11-adhesive-tiny-blood-vessels.html",
+      "source": "Phys.org",
+      "category": "Biology",
+      "published": "2026-11-28T17:00:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Snapping shrimp without their 'helmets' show signs of disorientation after a blast from a nearby neighbor",
+      "summary": "Snapping shrimp wield weapons powerful enough to endanger their own nervous systems. By quickly closing an oversized claw, they create a bubble whose collapse releases a shock wave. During fights, rivals can fire these blasts within a centimeter (0.4 inches) of each other's eyes and brains.",
+      "url": "https://phys.org/news/2026-11-snapping-shrimp-helmets-disorientation-blast.html",
+      "source": "Phys.org",
+      "category": "Science",
+      "published": "2026-11-28T16:00:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "New agent framework facilitates biological database retrieval and integration",
+      "summary": "Biological research questions often span multiple bioinformatics databases, which differ in data structures, access interfaces and coverage. To retrieve and integrate data across databases, researchers need to select suitable sources and call the corresponding query interfaces.",
+      "url": "https://phys.org/news/2026-11-agent-framework-biological-database.html",
+      "source": "Phys.org",
+      "category": "Science",
+      "published": "2026-11-28T15:00:04+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Seeds, preserved hair in tomb point to oldest signs of cannabis high 2,800 years ago, study suggests",
+      "summary": "People may have been getting high off cannabis earlier than previously thought—at least 2,800 years ago, a new study suggests.",
+      "url": "https://phys.org/news/2026-11-seeds-hair-tomb-oldest-cannabis.html",
+      "source": "Phys.org",
+      "category": "Science",
+      "published": "2026-11-28T14:00:02+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Scientists may have discovered the hidden root cause of allergies",
+      "summary": "Scientists are challenging decades of medical thinking with a surprising hypothesis that allergies may begin with an energy failure inside the body's protective barrier cells rather than an overactive immune system. When these cells cannot cope with environmental stresses, they may trigger the immune reactions associated with eczema, food allergies, and other allergic conditions.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261128014255.htm",
+      "source": "ScienceDaily",
+      "category": "Earth",
+      "published": "2026-11-28T13:58:25+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Yale scientists may have found a shortcut to the anti-aging benefits of eating less",
+      "summary": "Yale researchers have discovered that moderate calorie restriction reduces an immune protein linked to aging and chronic inflammation, apparently independently of weight loss. Blocking this protein could potentially mimic some of the benefits of eating less and help people stay healthier for longer.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261128010416.htm",
+      "source": "ScienceDaily",
+      "category": "Science",
+      "published": "2026-11-28T13:44:12+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Scientists create stunning, non-fading paint without a single pigment",
+      "summary": "Researchers have developed a pigment-free coating that delivers the rich, glossy appearance of automotive paint without the problem of fading. Inspired by nature, the technology uses microscopic silicon spheres to produce durable colors that remain consistent from different viewing angles. The coating is so lightweight that the color layer for an entire passenger airliner could theoretically weigh less than a carton of milk.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261127203630.htm",
+      "source": "ScienceDaily",
+      "category": "Science",
+      "published": "2026-11-28T13:34:17+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "MIT scientists discover a hidden switch that helps colon cancer spread",
+      "summary": "Scientists have discovered a hidden biological pathway that allows colon cancer to spread and found that a high-fat diet can amplify its activity in mice. Blocking this pathway could offer a powerful new strategy for preventing potentially deadly metastasis.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261126063326.htm",
+      "source": "ScienceDaily",
+      "category": "Science",
+      "published": "2026-11-28T13:20:15+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "New cancer drug tears down tumors’ walls and unleashes the immune system",
+      "summary": "A promising experimental drug breaks down the protective barriers that many deadly cancers use to hide from the immune system. In mice, it eliminated aggressive pancreatic tumors, prevented breast cancer from spreading, and made otherwise resistant tumors vulnerable to immunotherapy. The treatment also created lasting immune memory that protected animals against future tumors.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261126063318.htm",
+      "source": "ScienceDaily",
+      "category": "Biology",
+      "published": "2026-11-28T12:54:23+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Why squeezing a rock can pull it apart",
+      "summary": "When a brittle material, such as a ceramic, rock or concrete sample, is squeezed between two plates, it can split lengthwise, even if the plates are pushing its ends together. So far, the physical explanation for this phenomenon has remained largely unclear.",
+      "url": "https://phys.org/news/2026-11-why-squeezing-a-rock-can.html",
+      "source": "Phys.org",
+      "category": "Science",
+      "published": "2026-11-28T12:40:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Sleeping 9 hours a night after 50 may be a surprising warning sign",
+      "summary": "A large Finnish study suggests that how well and how long you sleep after age 50 may influence the length of your working career. Both severely disrupted sleep and sleeping nine or more hours a night were associated with spending less time in the workforce.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261127203617.htm",
+      "source": "ScienceDaily",
+      "category": "Science",
+      "published": "2026-11-28T12:04:21+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "New once-daily pill slashes “bad” cholesterol by up to 65%",
+      "summary": "A newly approved once-daily pill can slash \"bad\" cholesterol by up to 65%, delivering the benefits of powerful injectable cholesterol-lowering drugs without the needles. With relatively few side effects, enlicitide could open up new treatment possibilities for people struggling to control their cholesterol.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261128014259.htm",
+      "source": "ScienceDaily",
+      "category": "Science",
+      "published": "2026-11-28T09:37:58+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Two overlooked “forever chemicals” linked to up to 2.5 times the odds of liver cancer",
+      "summary": "Scientists have linked two lesser-known “forever chemicals” to up to 2.5 times the odds of developing liver cancer. The findings reveal a potentially dangerous interaction between chemical exposure and a genetic susceptibility to fatty liver disease.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261127203625.htm",
+      "source": "ScienceDaily",
+      "category": "Biology",
+      "published": "2026-11-28T05:32:52+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "APOD: 2026 November 28 – Apollo 17 VIP Site Anaglyph",
+      "summary": "APOD Science APOD APOD: 2026 November 28 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Apollo 17 VIP […]",
+      "url": "https://science.nasa.gov/image-article/apod-2026-november-28-apollo-17-vip-site-anaglyph/",
       "source": "NASA",
-      "category_ne": "अन्तरिक्ष",
-      "published": "2026-11-20T22:27:05+00:00"
+      "category": "Space",
+      "published": "2026-11-28T05:05:00+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "मोन्टानामा पाइने नीलो सकर माछा १३० वर्षभन्दा बढी बाँच्न सक्ने",
-      "summary_ne": "मोन्टानाको माथिल्लो मिसौरी नदीमा पाइने नीलो सकर माछा पहिले अनुमान गरिएभन्दा धेरै लामो समय बाँच्ने पत्ता लागेको छ। कानको सानो हड्डीमा रेडियोकार्बन परीक्षण गर्दा केही माछा १३० वर्षसम्म बाँचेको देखिएको छ।",
-      "url": "https://phys.org/news/2026-11-fish-montana-blue-sucker-years.html",
+      "title": "Researchers explore the use of AI and smart sensors to improve food safety quickly, affordably",
+      "summary": "The smartJAN project, developed by the eVIDA research group at the University of Deusto in collaboration with Kernet and Fundación Miranda, has completed the development of a functional prototype capable of detecting the presence of LTPs (lipid transfer proteins), a family of plant proteins that includes allergens capable of triggering severe allergic reactions. These allergens are particularly relevant in the Mediterranean region.",
+      "url": "https://phys.org/news/2026-11-explore-ai-smart-sensors-food.html",
       "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T22:20:06+00:00"
+      "category": "Biology",
+      "published": "2026-11-28T04:20:02+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "क्यारिबियनका पुराना जीवाश्म प्रवालले भविष्यमा प्रवाल कहाँ जोगिन सक्छन् भन्ने देखाउन सक्ने",
-      "summary_ne": "क्यारिबियन क्षेत्रमा जीवित प्रवाल चट्टान पछिल्ला दशकमा घटेका छन्। नजिकै रहेका प्राचीन जीवाश्म प्रवालको अध्ययनले कुन प्रजाति र स्थान भविष्यको न्यानो वातावरणमा टिक्न सक्छन् भन्ने पहिचान गर्न मद्दत गर्न सक्छ।",
-      "url": "https://phys.org/news/2026-11-caribbean-corals-crisis-fossil-reefs.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T22:00:01+00:00"
-    },
-    {
-      "title_ne": "टेक्सासमा भेटिएको प्राचीन भैँसी सिकारस्थलले पुराना मान्यता चुनौती दियो",
-      "summary_ne": "टेक्सासमा भेटिएको प्राचीन भैँसी सिकारस्थलले आदिवासी समुदायले पहिले कसरी सिकार गर्थे भन्नेबारे पुराना मान्यतालाई चुनौती दिएको छ। पुरातत्त्वविद्हरूले उत्तरी अमेरिकाका फरक क्षेत्रमा प्रयोग भएका सिकार विधिबारे पुनः अध्ययन गरिरहेका छन्।",
-      "url": "https://phys.org/news/2026-11-ancient-bison-site-texas-held.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T21:40:02+00:00"
-    },
-    {
-      "title_ne": "परमाणुजत्तिकै पातला अर्धचालकमा तह घुमाउँदा बदलिने नयाँ कण अवस्था पत्ता लाग्यो",
-      "summary_ne": "अर्धचालकका दुई अति पातला तह एकअर्कामाथि राख्दा इलेक्ट्रोन र तिनले छोडेका खाली स्थानबीच विशेष जोडी बन्न सक्छ। तहलाई घुमाउँदा यस्तो अवस्थाको गुण बदलिन सक्ने नयाँ अध्ययनले देखाएको छ।",
-      "url": "https://phys.org/news/2026-11-scientists-tunable-interlayer-excitons-atomically.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T21:20:08+00:00"
-    },
-    {
-      "title_ne": "खेलजस्ता सुविधा भएका मोबाइल भुक्तानीले युवामा प्रयोग बढाउन सक्ने",
-      "summary_ne": "मोबाइल भुक्तानी अनुप्रयोगमा खेलजस्ता चुनौती र पुरस्कार राख्दा विकासोन्मुख अर्थतन्त्रका युवाले ती सेवा अपनाउने सम्भावना बढ्न सक्छ। अध्ययनमा पुरुष र महिलाको प्रतिक्रिया लगभग समान देखिएको छ।",
-      "url": "https://phys.org/news/2026-11-gamified-mobile-payment-features-gen.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T21:00:05+00:00"
-    },
-    {
-      "title_ne": "अहिलेसम्मकै छोटो तरङ्गदैर्ध्यको एक्स–रे लेजर परीक्षण सफल",
-      "summary_ne": "युरोपेली एक्स–रे लेजर केन्द्रका अनुसन्धानकर्ताले करिब ०.०४ न्यानोमिटर तरङ्गदैर्ध्य भएका एक्स–रे चमक विश्वसनीय रूपमा उत्पादन र पठाउन सफल भएका छन्। यति छोटो तरङ्गले ठोस पदार्थभित्रका परमाणुहरूलाई अझ सूक्ष्म रूपमा अध्ययन गर्न मद्दत गर्छ।",
-      "url": "https://phys.org/news/2026-11-ray-laser-reliably-generates-wavelengths.html",
-      "source": "Phys.org",
-      "category_ne": "भौतिकशास्त्र",
-      "published": "2026-11-20T21:00:01+00:00"
-    },
-    {
-      "title_ne": "नासाको नयाँ बीउ लगानीले साना व्यवसायमा अन्तरिक्ष प्रविधिको नवीनता बढाउने",
-      "summary_ne": "नासाको साना व्यवसाय अनुसन्धान कार्यक्रमले चन्द्रमा र मंगल ग्रहको अन्वेषणसँग सम्बन्धित प्रविधि विकासका लागि ३०२ परियोजना छनोट गरेको छ। यसका लागि कुल १७ करोड १० लाख अमेरिकी डलरसम्मको प्रारम्भिक लगानी उपलब्ध गराइने जनाइएको छ।",
-      "url": "https://www.nasa.gov/directorates/rtmd/new-nasa-seed-funding-primes-small-businesses-for-innovation/",
-      "source": "NASA",
-      "category_ne": "अन्तरिक्ष",
-      "published": "2026-11-20T20:46:14+00:00"
-    },
-    {
-      "title_ne": "मध्ययुगीन पाण्डुलिपिका लुकेका कुरा डिजिटल चित्रणबाट पत्ता लगाउने प्रयास",
-      "summary_ne": "इलिनोइस विश्वविद्यालयको दुर्लभ पुस्तक तथा पाण्डुलिपि पुस्तकालयमा मध्ययुगीन दस्तावेज अध्ययन गर्न बहुवर्णीय डिजिटल चित्रण प्रविधि परीक्षण गरिएको छ। यसबाट समयसँगै मेटिएका वा आँखाले सजिलै नदेखिने लेखोट पत्ता लगाउन सकिने सम्भावना छ।",
-      "url": "https://phys.org/news/2026-11-digital-imaging-workshop-aims-reveal.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T20:40:09+00:00"
-    },
-    {
-      "title_ne": "टीएचसी नबनाउने नयाँ गाँजा जात विकास, बाली नष्ट हुने जोखिम घट्न सक्ने",
-      "summary_ne": "टेक्सास ए एन्ड एमका अनुसन्धानकर्ताले टीएचसीसहित पहिचान गर्न सकिने क्यानाबिनोइड नबनाउने गाँजाको नयाँ जात विकास गरेको बताएका छन्। यसले केही अवस्थामा बाली नष्ट हुन सक्ने जोखिम घटाउन सक्छ।",
-      "url": "https://phys.org/news/2026-11-hemp-thc-potentially-crop-destruction.html",
-      "source": "Phys.org",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-20T20:40:01+00:00"
-    },
-    {
-      "title_ne": "च्याउमा परीक्षण गरिएको कृत्रिम बुद्धिमत्ता मोडेलले बालीको तनाव कम गणनाबाट पत्ता लगाउन सक्ने",
-      "summary_ne": "पेन्सिल्भेनिया राज्य विश्वविद्यालयको टोलीले च्याउमा आधारित परीक्षणमार्फत कम गणनाशक्ति प्रयोग गरेर बालीमा खडेरी, रोग वा पोषणको कमीबाट उत्पन्न तनाव पत्ता लगाउन सक्ने कृत्रिम बुद्धिमत्ता मोडेल विकास गरेको छ।",
-      "url": "https://phys.org/news/2026-11-mushrooms-ai-potential-crop-stress.html",
-      "source": "Phys.org",
-      "category_ne": "कृत्रिम बुद्धिमत्ता",
-      "published": "2026-11-20T20:20:11+00:00"
-    },
-    {
-      "title_ne": "इन्स्टाग्राममा अपरिचित समूहसँगको सम्पर्कले पूर्वाग्रह घटाउन सक्छ?",
-      "summary_ne": "पोट्सडाम विश्वविद्यालयको प्रयोगले अपरिचित इन्स्टाग्राम खातालाई केही दिन पछ्याउँदा त्यस खाताले प्रतिनिधित्व गर्ने समूहप्रतिको धारणा सकारात्मक हुन सक्ने देखाएको छ। तर सामाजिक सञ्जाल सम्पर्कले पूर्वाग्रह घटाउने प्रभावको सीमा पनि रहेको अनुसन्धानकर्ताले बताएका छन्।",
-      "url": "https://phys.org/news/2026-11-instagram-prejudice-reveals-potential-limits.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T20:20:09+00:00"
-    },
-    {
-      "title_ne": "१० लाख साना क्रिस्टलले अर्धचालकको भित्री संरचना बुझाउन सघाए",
-      "summary_ne": "वैज्ञानिकहरूले करिब दुई सेन्टिमिटरको चिपमा लाखौँ साना क्रिस्टल राखेर अर्धचालक पदार्थको संरचना अध्ययन गरेका छन्। पदार्थका भित्री तह र तिनको संरचनाले प्रकाश सोस्ने तथा उत्सर्जन गर्ने क्षमतामा प्रभाव पार्छ।",
-      "url": "https://phys.org/news/2026-11-million-tiny-crystals-reveal-semiconductors.html",
-      "source": "Phys.org",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-20T20:00:11+00:00"
-    },
-    {
-      "title_ne": "जोखिमयुक्त हिमताललाई जलाशयसरह सुरक्षा निगरानी आवश्यक",
-      "summary_ne": "जलवायु परिवर्तनसँगै हिमनदीबाट बनेका तालको आकार बढिरहेको छ। यस्ता तालका प्राकृतिक बाँध कमजोर भए तल्लो क्षेत्रमा बाढीको जोखिम हुन सक्ने भएकाले तिनलाई जलाशयसरह नियमित सुरक्षा निगरानीमा राख्नुपर्ने अनुसन्धानकर्ताको सुझाव छ।",
-      "url": "https://phys.org/news/2026-11-hazardous-glacial-lakes-reservoir-style.html",
-      "source": "Phys.org",
-      "category_ne": "पृथ्वी तथा वातावरण",
-      "published": "2026-11-20T20:00:06+00:00"
-    },
-    {
-      "title_ne": "बाढीको पानीमा हिँड्दा मानिसले जोखिम कम आँक्छन्: सुरक्षित रहने उपाय",
-      "summary_ne": "बाढीको पानी कम गहिरो देखिए पनि त्यसमा हिँड्नु जोखिमपूर्ण हुन सक्छ। मानिसले छोटो दूरी वा ढिलाइबाट बच्ने सोचले जोखिम कम आँक्ने भएकाले सुरक्षित बाटो रोज्नु र बाढीको पानी पार नगर्नु महत्त्वपूर्ण हुन्छ।",
-      "url": "https://phys.org/news/2026-11-people-wade-floodwater-underestimate-danger.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T19:40:06+00:00"
-    },
-    {
-      "title_ne": "विश्वव्यापी अध्ययनले हिमतालले हिमनदी पग्लने गति बढाउने देखायो",
-      "summary_ne": "हिमनदीसँग जोडिएका तालले बरफलाई तलबाट पगाल्न र बरफका ठूला टुक्रा छुट्टिएर खस्न मद्दत गर्न सक्छन्। विश्वव्यापी विश्लेषणले यस्तो प्रक्रियाले हिमनदीको पछाडि हट्ने गति बढाउन सक्ने देखाएको छ।",
-      "url": "https://phys.org/news/2026-11-global-analysis-reveals-lakes-amplify.html",
-      "source": "Phys.org",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T19:40:01+00:00"
-    },
-    {
-      "title_ne": "अत्यधिक चापमा रहेका पदार्थको तापक्रम नाप्ने एक्स–रे विधिमा प्रगति",
-      "summary_ne": "अत्यधिक चापमा रहेका पदार्थको तापक्रम मापन गर्न वैज्ञानिकहरूले एक्स–रे प्रविधि सुधार गरेका छन्। यसले उच्च ऊर्जा भौतिकशास्त्र र अत्यन्त कठिन अवस्थामुनि पदार्थले देखाउने व्यवहार बुझ्न सहयोग गर्छ।",
-      "url": "https://phys.org/news/2026-11-ray-technique-advances-temperature-extreme.html",
-      "source": "Phys.org",
-      "category_ne": "भौतिकशास्त्र",
-      "published": "2026-11-20T19:20:06+00:00"
-    },
-    {
-      "title_ne": "परजीवीको प्रोटिनले कोषका ऊर्जा केन्द्रले राइबोसोम कसरी बनाउँछन् भन्ने बुझायो",
-      "summary_ne": "माइटोकन्ड्रिया अधिकांश जीवका कोषमा ऊर्जा उत्पादन गर्ने महत्त्वपूर्ण संरचना हुन्। परजीवीको प्रोटिनबारे गरिएको अध्ययनले यी संरचनाले आफ्ना राइबोसोम कसरी बनाउँछन् भन्ने विकासक्रम बुझ्न नयाँ जानकारी दिएको छ।",
-      "url": "https://phys.org/news/2026-11-parasite-protein-mitochondria-ribosomes.html",
-      "source": "Phys.org",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-20T19:20:01+00:00"
-    },
-    {
-      "title_ne": "नासाको स्टेनिस केन्द्रका कर्मचारी सम्मानित",
-      "summary_ne": "नासाको मिसिसिपीस्थित स्टेनिस अन्तरिक्ष केन्द्रमा संस्थाको अभियानमा योगदान पुर्‍याउने कर्मचारीलाई नोभेम्बर १८ मा आयोजित समारोहमा सम्मान गरिएको छ।",
-      "url": "https://www.nasa.gov/centers-and-facilities/stennis/honor-awards-ceremony-at-stennis/",
-      "source": "NASA",
-      "category_ne": "अन्तरिक्ष",
-      "published": "2026-11-20T16:27:46+00:00"
-    },
-    {
-      "title_ne": "नासाको क्युरियोसिटी मंगलयानले चट्टानका नमुना सङ्कलन गर्‍यो",
-      "summary_ne": "नासाको क्युरियोसिटी मंगलयानले नोभेम्बर २०२६ सम्म सङ्कलन गरेका चट्टानका ४९ वटा नमुनाका प्वालको तस्बिर सार्वजनिक गरेको छ। यानले चट्टान पिसेर प्राप्त नमुना आफ्ना उपकरणमा परीक्षण गर्छ।",
-      "url": "https://www.nasa.gov/image-article/nasas-curiosity-mars-rover-collects-samples/",
-      "source": "NASA",
-      "category_ne": "कृत्रिम बुद्धिमत्ता",
-      "published": "2026-11-20T15:53:24+00:00"
-    },
-    {
-      "title_ne": "भ्वाएजर–१ यति टाढा पुग्यो कि पृथ्वीबाट सन्देश पुग्न २४ घण्टा लाग्छ",
-      "summary_ne": "भ्वाएजर–१ पृथ्वीबाट करिब १६.१ अर्ब माइल टाढा पुगेको विवरण सार्वजनिक भएको छ। त्यस यानबाट पठाइएको सङ्केत पृथ्वीमा आइपुग्न करिब २४ घण्टा लाग्ने भएकाले यो मानव निर्मित सबैभन्दा टाढा पुगेका अन्वेषक यानमध्ये एक हो।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261120075554.htm",
+      "title": "Facing extinction, the world’s largest sea turtle is making a surprising move",
+      "summary": "The world’s largest sea turtle may be adapting to climate change by establishing new nesting grounds along Ecuador’s cooler coastline, where researchers have recorded unprecedented nesting activity and promising hatching rates. The discovery offers a rare glimmer of hope for a critically endangered population that has declined by more than 90% since the 1980s.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261127203623.htm",
       "source": "ScienceDaily",
-      "category_ne": "पृथ्वी तथा वातावरण",
-      "published": "2026-11-20T12:55:54+00:00"
+      "category": "Earth",
+      "published": "2026-11-28T04:03:17+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "नासाको चन्द्रयानका शक्तिशाली रकेट इन्जिनको २०० सेकेन्ड परीक्षण सफल",
-      "summary_ne": "नासाले चन्द्र अभियानका लागि प्रयोग हुने आरएस–२५ रकेट इन्जिनलाई २०० सेकेन्डसम्म सफलतापूर्वक परीक्षण गरेको छ। परीक्षणबाट प्राप्त तथ्याङ्कले आगामी आर्टेमिस अभियानलाई सुरक्षित र भरपर्दो बनाउन सहयोग गर्नेछ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261120075551.htm",
+      "title": "Event Horizon Telescope views the dynamics and geometry of a black hole jet in extreme detail",
+      "summary": "The Event Horizon Telescope (EHT), a massive international collaboration of scientists and radio observatories, is like the gift that keeps on giving. In 2019, the EHT Collaboration gave us the first image of a black hole: the supermassive black hole (SMBH) at the heart of the M87 galaxy (M87*). In 2022, it provided the first image of Sagittarius A*, the SMBH at the center of the Milky Way. Between 2024 and 2026, the international array also produced detailed images of the relativistic jets emanating from 3C 84 and M87*.",
+      "url": "https://phys.org/news/2026-11-event-horizon-telescope-views-dynamics.html",
+      "source": "Phys.org",
+      "category": "Space",
+      "published": "2026-11-28T02:40:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "A single psychedelic dose may relieve depression in just 48 hours",
+      "summary": "A single dose of psilocybin, the psychedelic compound in magic mushrooms, significantly reduced depressive symptoms within days, with patients reporting benefits lasting more than three months. The findings suggest a promising fast-acting alternative to traditional antidepressants, although questions remain about its long-term effectiveness and safety.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261126063324.htm",
       "source": "ScienceDaily",
-      "category_ne": "अन्तरिक्ष",
-      "published": "2026-11-20T12:55:51+00:00"
+      "category": "Science",
+      "published": "2026-11-28T02:12:41+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "केटोजेनिक आहारले चार महिनामा कलेजोको बोसो ६७ प्रतिशत घटाएको अध्ययन",
-      "summary_ne": "नयाँ चिकित्सकीय परीक्षणमा केटोजेनिक आहार अपनाएका सहभागीको कलेजोमा रहेको बोसो औसत ६७ प्रतिशत घटेको देखिएको छ। भूमध्यसागरीय र कम बोसोयुक्त आहारसँग तुलना गरिएको यस अध्ययनको नतिजा थप अनुसन्धानबाट पुष्टि गर्नुपर्ने हुन्छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261120070904.htm",
+      "title": "Should space data centers run on solar panels, nuclear reactors or both?",
+      "summary": "The last few days we've been covering a series of papers by Dr. Slava Turyshev of NASA's Jet Propulsion Laboratory about the constraints surrounding the use of orbital data centers in space. One that has come up repeatedly is weight, and the solar panels used to power these data centers contribute a significant portion of that weight. So why not go with an alternative power source? Nuclear energy in space applications is having a bit of a moment currently—maybe it could provide the power needed for the orbital data center revolution?",
+      "url": "https://phys.org/news/2026-11-space-centers-solar-panels-nuclear.html",
+      "source": "Phys.org",
+      "category": "Biology",
+      "published": "2026-11-28T01:40:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "James Webb discovers a nearly pristine galaxy from 13 billion years ago",
+      "summary": "Astronomers have discovered an extraordinarily primitive galaxy from 13 billion years ago that may carry the chemical fingerprints of the universe’s first stars. The discovery could solve a decades-old mystery surrounding ancient galaxies near the Milky Way and reveal how the building blocks of life first spread across the cosmos.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261126063322.htm",
       "source": "ScienceDaily",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T12:44:39+00:00"
+      "category": "Space",
+      "published": "2026-11-28T01:30:16+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "वैज्ञानिकले चन्द्रमाको धुलोबाट खेलौनाका इँटाजस्ता निर्माण सामग्री बनाए",
-      "summary_ne": "वैज्ञानिकहरूले चन्द्रमाको धुलोबाट त्रिआयामिक मुद्रण प्रविधि प्रयोग गरी खेलौनाका इँटाजस्ता ब्लक बनाएका छन्। ती नमुनालाई अझ बलियो बनाउनुपर्ने भए पनि भविष्यमा चन्द्रमामै उपलब्ध सामग्रीबाट आधार शिविर निर्माण गर्ने सम्भावना देखिएको छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261119194525.htm",
+      "title": "Your daily coffee may be changing your gut in surprising ways",
+      "summary": "New research suggests that drinking coffee regularly may change how the digestive system works in surprising ways. Frequent coffee drinkers had more diverse gut bacteria, higher acidity in the small intestine, and more contractions in the colon. These contractions could promote healthy digestion and help prevent constipation. Scientists hope the findings could eventually lead to natural ways of improving intestinal function.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261126063321.htm",
       "source": "ScienceDaily",
-      "category_ne": "पृथ्वी तथा वातावरण",
-      "published": "2026-11-20T12:34:56+00:00"
+      "category": "Biology",
+      "published": "2026-11-28T00:28:25+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "४० वर्षपछि सर्नको दुर्लभ कण क्षयको पहिलो प्रमाण भेटियो",
-      "summary_ne": "सर्नका वैज्ञानिकले अत्यन्त दुर्लभ कण क्षय प्रक्रियाको पहिलो प्रमाण फेला पारेका छन्। यस्तो घटना करिब १० अर्ब सौन्दर्य कणमध्ये एउटामा मात्र हुने अनुमान भएकाले यसले सूक्ष्म कण र अज्ञात भौतिक बलको अध्ययनमा सहयोग गर्न सक्छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261119194530.htm",
-      "source": "ScienceDaily",
-      "category_ne": "भौतिकशास्त्र",
-      "published": "2026-11-20T12:23:23+00:00"
+      "title": "New technologies help Natural History Museum uncover 92 species in its transformed gardens",
+      "summary": "The Natural History Museum's transformed gardens in South Kensington are revealing new insights into London's urban wildlife. Among the 92 species recorded at the site for the first time between its reopening in July 2024 and the end of 2025 are the striking emperor moth and small red-eyed damselfly.",
+      "url": "https://phys.org/news/2026-11-technologies-natural-history-museum-uncover.html",
+      "source": "Phys.org",
+      "category": "Science",
+      "published": "2026-11-28T00:20:07+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "पढ्ने बानी अल्जाइमर रोगको जोखिम ३३ प्रतिशत कम हुनुसँग सम्बन्धित",
-      "summary_ne": "मनोरञ्जनका लागि पढ्ने बानी राम्रो स्मरणशक्ति र कम तनावसँग सम्बन्धित देखिएको छ। केही अध्ययनले नियमित पढाइ र अल्जाइमर रोगको कम जोखिमबीच सम्बन्ध देखाए पनि यसले रोग नलाग्ने निश्चित गर्दैन।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261118065536.htm",
-      "source": "ScienceDaily",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T12:06:07+00:00"
+      "title": "RNA discovery reveals how gut bacterium adapts to life in intestinal mucus",
+      "summary": "The mucus layer in the human gut is a tough place for bacteria: nutrients are scarce, and conditions are harsh. How do bacteria adapt to such extreme environments? Researchers at the Helmholtz Institute for RNA-based Infection Research (HIRI) and the Chair of Microbiology of the Julius-Maximilians-Universität (JMU) in Würzburg, working with scientists at Vanderbilt Health in the United States, have identified a key regulator.",
+      "url": "https://phys.org/news/2026-11-rna-discovery-reveals-gut-bacterium.html",
+      "source": "Phys.org",
+      "category": "Earth",
+      "published": "2026-11-28T00:00:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "मानसिक स्वास्थ्यका लागि व्यायामको तीव्रताभन्दा नियमितता महत्त्वपूर्ण हुन सक्ने",
-      "summary_ne": "१० हजारभन्दा बढी विद्यार्थीमा गरिएको अध्ययनले मानसिक स्वास्थ्यका लागि धेरै कडा व्यायाम गर्नुभन्दा नियमित रूपमा सक्रिय रहनु महत्त्वपूर्ण हुन सक्ने देखाएको छ। व्यायामको बानी र मानसिक स्वास्थ्यबीचको सम्बन्ध बुझ्न थप अध्ययन आवश्यक छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261119194601.htm",
-      "source": "ScienceDaily",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T09:09:17+00:00"
+      "title": "AI simulates electron hops over far longer times than conventional quantum calculations",
+      "summary": "To predict how a material will behave, we need to know which atoms are located where. This allows us, for example, to explain whether a material is suitable as a catalyst for certain chemical reactions. But often, that is not enough: even if all the atoms stay exactly where they are, the distribution of electric charge within the material can change dramatically. Electrons can jump from one atom to another, changing the forces between atoms as well as the material's chemical reactivity.",
+      "url": "https://phys.org/news/2026-11-ai-simulates-electron-longer-conventional.html",
+      "source": "Phys.org",
+      "category": "Physics",
+      "published": "2026-11-27T23:40:05+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "दुई विशाल ताराले मिल्की वेको महाविशाल कृष्णविवरलाई पदार्थ उपलब्ध गराइरहेका हुन सक्ने",
-      "summary_ne": "खगोलविद्हरूले मिल्की वेको केन्द्रमा रहेको विशाल कृष्णविवरनजिकका ग्यासका बादल दुई ठूला ताराको हावाको ठक्करबाट बनेको हुन सक्ने पत्ता लगाएका छन्। ती बादल भविष्यमा कृष्णविवरमा खस्ने पदार्थको स्रोत बन्न सक्छन्।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261119194605.htm",
-      "source": "ScienceDaily",
-      "category_ne": "अन्तरिक्ष",
-      "published": "2026-11-20T05:41:16+00:00"
+      "title": "Targeted conversion of carbon dioxide into chemical feedstocks: CO₂ helps shape its own catalyst",
+      "summary": "Electrochemists at the University of Duisburg-Essen have discovered through computer simulations that carbon dioxide (CO₂) helps shape the surface of its own catalyst when the catalyst is restructured using voltage pulses. The calculations suggest that this allows CO₂ to be converted preferentially into formic acid. The findings have been published in Advanced Functional Materials.",
+      "url": "https://phys.org/news/2026-11-conversion-carbon-dioxide-chemical-feedstocks.html",
+      "source": "Phys.org",
+      "category": "Science",
+      "published": "2026-11-27T23:40:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "नासाको दैनिक अन्तरिक्ष तस्बिर: अन्तरिक्ष सन्देश र पृथ्वी",
-      "summary_ne": "नासाको दैनिक खगोल तस्बिर विवरणमा नोभेम्बर १७ मा अन्तरिक्ष यात्रामा रुचि राख्ने मानिसलाई पृथ्वीबाट अन्तरिक्षतर्फ सन्देश पठाउने गतिविधिमा सहभागी हुन आमन्त्रण गरिएको उल्लेख छ। उपलब्ध सारांश अपूरो भएकाले थप विवरण मूल स्रोतमा हेर्न सकिन्छ।",
-      "url": "https://science.nasa.gov/image-article/apod-2026-november-20-v-g-r/",
-      "source": "NASA",
-      "category_ne": "पृथ्वी तथा वातावरण",
-      "published": "2026-11-20T05:05:00+00:00"
+      "title": "Rocks under the lens: A simple microscope opens new possibilities for quantitative rock analysis",
+      "summary": "Rocks hold a wealth of information about Earth's history. The size, shape and orientation of the mineral grains that make them up can reveal how rocks formed, deformed and changed deep beneath the surface. However, collecting this information has traditionally required specialized equipment and time-consuming analysis.",
+      "url": "https://phys.org/news/2026-11-lens-simple-microscope-possibilities-quantitative.html",
+      "source": "Phys.org",
+      "category": "Earth",
+      "published": "2026-11-27T23:20:10+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "नासाको पृथ्वी अवलोकन: दक्षिणपश्चिम प्रशान्त महासागरमा शक्तिशाली आँधी",
-      "summary_ne": "उष्णकटिबन्धीय चक्रवात जेभियरले दक्षिणपश्चिम प्रशान्त महासागरको आँधीको मौसम सुरु गराएको नासाको पृथ्वी अवलोकन विवरणमा उल्लेख छ। उपग्रहबाट प्राप्त तस्बिरले यस क्षेत्रको मौसमी गतिविधि देखाउँछ।",
-      "url": "https://science.nasa.gov/earth/earth-observatory/the-stormy-southwest-pacific/",
-      "source": "NASA",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T05:01:00+00:00"
+      "title": "Lab experiments suggest bat RSV can enter human cells, but existing antibodies block it",
+      "summary": "Respiratory syncytial virus (RSV) causes severe respiratory disease and is responsible for numerous deaths each year. A research team led by DZIF scientist Dr. Wendy K. Jo and DZIF scientist Dr. Jan Felix Drexler at Charité—University Medicine Berlin, as well as DZIF board member Dr. Thomas Pietschmann and Dr. Sibylle Haid from TWINCORE in Hanover, has now characterized a virus in West African fruit bats that is genetically distinct from known RSV variants but belongs to the same viral family as RSV.",
+      "url": "https://phys.org/news/2026-11-lab-rsv-human-cells-antibodies.html",
+      "source": "Phys.org",
+      "category": "Biology",
+      "published": "2026-11-27T23:20:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "नयाँ परीक्षणात्मक औषधिले घुँडाको दुखाइ आधा घटाउन सक्ने",
-      "summary_ne": "घुँडाको जोर्नीसम्बन्धी समस्यामा परीक्षण गरिएको नयाँ औषधि रेटाट्रुटाइडको उच्च मात्राले सहभागीको तौल र घुँडाको दुखाइ घटाएको अध्ययनले जनाएको छ। तर यसले जोर्नीको थप क्षति रोक्छ कि रोक्दैन भन्ने अझै स्पष्ट छैन।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261118065534.htm",
-      "source": "ScienceDaily",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T04:31:15+00:00"
+      "title": "Battery-free implant harvests ultrasound energy and glows to reveal its condition",
+      "summary": "Implantable bioelectronics enable health care professionals to continuously monitor patients' physiological conditions, deliver targeted treatments and support recovery. However, once implanted, these devices are difficult to inspect directly, and damage or degradation may go undetected until complications occur. Limited battery lifetimes and leakage risks also raise safety concerns.",
+      "url": "https://phys.org/news/2026-11-battery-free-implant-harvests-ultrasound.html",
+      "source": "Phys.org",
+      "category": "Biology",
+      "published": "2026-11-27T23:00:04+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "३० लाख वर्ष पुरानो बालकको जीवाश्मले मानव विकासको कथा झन् जटिल बनायो",
-      "summary_ne": "तीन लाख होइन, ३० लाख वर्ष पुरानो टाउङ बालकको जीवाश्मको नयाँ अध्ययनले प्राचीन मानव पुर्खाका केही समूह फरक विकासीय शाखा हुन सक्ने देखाएको छ। यसले मानव उत्पत्तिबारे लामो समयदेखि स्वीकारिएका धारणामाथि प्रश्न उठाएको छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261118065531.htm",
-      "source": "ScienceDaily",
-      "category_ne": "पृथ्वी तथा वातावरण",
-      "published": "2026-11-20T03:17:52+00:00"
+      "title": "Work-life balance predicts job satisfaction more strongly than pay or flexible working in study",
+      "summary": "Work-life balance has a stronger association with job satisfaction than pay or flexible working arrangements, according to a study of employees in small and medium-sized enterprises (SMEs) published in the International Journal of Economics and Business Research.",
+      "url": "https://phys.org/news/2026-11-life-job-satisfaction-strongly-pay.html",
+      "source": "Phys.org",
+      "category": "Science",
+      "published": "2026-11-27T23:00:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "३० हजार मानिसको अध्ययनले केही अवसादरोधी औषधिबारे नयाँ जानकारी दियो",
-      "summary_ne": "३० हजारभन्दा बढी मानिस समेटिएको अध्ययन समीक्षाले केही अवसादरोधी औषधिले लक्षणमा आएको सुधार कायम राख्न अरू औषधिभन्दा राम्रो काम गर्न सक्ने देखाएको छ। तर दीर्घकालीन प्रमाण पर्याप्त नभएकाले सबैका लागि एउटै औषधि उत्तम भन्न सकिँदैन।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261118065515.htm",
-      "source": "ScienceDaily",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-20T01:50:20+00:00"
+      "title": "New research establishes fundamental complexity limit for quantum circuit optimization",
+      "summary": "Quantum circuit optimization is an important research area, as the computational resources required to execute quantum algorithms remain a major challenge. In particular, two-qubit operations are generally associated with higher error rates than single-qubit gates on current quantum hardware, making reducing the number of two-qubit gates an important objective.",
+      "url": "https://phys.org/news/2026-11-fundamental-complexity-limit-quantum-circuit.html",
+      "source": "Phys.org",
+      "category": "Physics",
+      "published": "2026-11-27T22:40:04+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "मांसपेशी जोगाउँदै शरीरको ऊर्जा खर्च बढाउने नयाँ यौगिक मुसामा परीक्षण",
-      "summary_ne": "क्यालिफोर्निया विश्वविद्यालय बर्कलीका अनुसन्धानकर्ताले मुसामा ऊर्जा खर्च बढाउने एउटा यौगिक परीक्षण गरेका छन्। यसले रगतमा चिनीको नियन्त्रण र कलेजोको बोसोमा सुधार देखाएको भए पनि मानिसमा प्रभावकारी र सुरक्षित छ भन्ने निष्कर्ष निकाल्न थप अध्ययन चाहिन्छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261118073918.htm",
-      "source": "ScienceDaily",
-      "category_ne": "भौतिकशास्त्र",
-      "published": "2026-11-20T00:19:49+00:00"
+      "title": "Fiber-optic sensing unearths surprising complexity in small California earthquake",
+      "summary": "More than 20,000 earthquakes are located worldwide each year, but the vast majority of those are small—many too small to be felt by humans. Scientists have historically assumed most of these small earthquakes break as small, circular ruptures in which the rocks in a fault slip past each other in a single, smooth motion, and the crack spreads outward from one point like a ripple in a pond, unlike the behavior of most major earthquakes.",
+      "url": "https://phys.org/news/2026-11-fiber-optic-unearths-complexity-small.html",
+      "source": "Phys.org",
+      "category": "Earth",
+      "published": "2026-11-27T22:40:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "सन् २०७५ को जीवनबारे जनताको विचार नासाले माग्यो",
-      "summary_ne": "नासाले सन् २०७५ मा जीवन र संसार कस्तो हुन सक्छ भन्नेबारे जनताको अवधारणा सङ्कलन गरिरहेको छ। उड्डयन तथा अन्तरिक्ष प्रणालीको भविष्यसँग सम्बन्धित चार विषयमा प्राविधिक योजना होइन, अवधारणात्मक विचार पठाउन आह्वान गरिएको छ।",
-      "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/center-of-excellence-for-collaborative-innovation-coeci/challenge-public-input-on-life-and-the-world-in-2075/",
-      "source": "NASA",
-      "category_ne": "अन्तरिक्ष",
-      "published": "2026-11-19T19:34:20+00:00"
-    },
-    {
-      "title_ne": "मांसपेशीमा इन्सुलिनबिनै ग्लुकोज प्रवेश गराउने प्रक्रियाबारे नयाँ अध्ययन",
-      "summary_ne": "नेचर जर्नलमा प्रकाशित अध्ययनले मुसाको कङ्काल मांसपेशीमा सोडियम–ग्लुकोज वाहकमार्फत इन्सुलिनबिना पनि ग्लुकोज प्रवेश हुन सक्ने प्रक्रियाको चर्चा गरेको छ। यसले मांसपेशीमा चिनीको उपयोगसम्बन्धी बुझाइ विस्तार गर्न सक्छ।",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBmMk82b3QxQUVCR1lJbWFmWk9EeUpnMVhsU1hMMHFWdkZkdVZ6UUVPSnZ5QlBCT05zQS1PUXdpVXp6cWFtbGJXQkRJRzMxOUtJMWhWdENwRVVmMjhtUGFV?oc=5",
+      "title": "Ubiquitin‑like modifications manipulate cancer biology and confer therapeutic potential - Nature",
+      "summary": "Ubiquitin‑like modifications manipulate cancer biology and confer therapeutic potential Nature",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE16ajVBaTJJd2tWU0RSVXhlazFMTVhuOU5wOTNfTnpkWTBYNmtfOUR3eTdHODEwcVpvcFhMLWJfZ09lenNrUlpKRGZocmItWXFXaVcyRU9pNWZSTmFNZVRj?oc=5",
       "source": "नेपाली जीवविज्ञान समाचार",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-19T18:10:24+00:00"
+      "category": "Biology",
+      "published": "2026-11-27T22:24:29+00:00",
+      "language": "ne",
+      "title_ne": "Ubiquitin‑like modifications manipulate cancer biology and confer therapeutic potential - Nature",
+      "summary_ne": "Ubiquitin‑like modifications manipulate cancer biology and confer therapeutic potential Nature"
     },
     {
-      "title_ne": "नासाको फर्मी तथ्याङ्कले पल्सार पत्ता लगाउने नयाँ विधि सम्भव बनायो",
-      "summary_ne": "नासाको फर्मी अभियानबाट खुला रूपमा उपलब्ध तथ्याङ्क प्रयोग गरेर वैज्ञानिकहरूले पल्सार खोज्ने नयाँ विधि विकास गरेका छन्। यस विधिले पहिलेको तुलनामा खोज प्रक्रिया करिब १० लाख गुणा छिटो बनाउन सक्ने जनाइएको छ।",
-      "url": "https://science.nasa.gov/open-science/fermi-data-pulsar-discovery/",
+      "title": "Engineers reveal the interlayer elastic limits of van der Waals crystals",
+      "summary": "A research team led by Professor Yang Lu from the Department of Mechanical Engineering in the Faculty of Engineering at The University of Hong Kong (HKU), in collaboration with Tsinghua University, has measured the interlayer elastic limits of graphite and hexagonal boron nitride, two representative van der Waals crystals, and revealed the physical mechanism that sets them. The work is published in the journal Nature Communications.",
+      "url": "https://phys.org/news/2026-11-reveal-interlayer-elastic-limits-van.html",
+      "source": "Phys.org",
+      "category": "Science",
+      "published": "2026-11-27T22:20:04+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Using a drone and a poop-sniffing dog, scientists perform health checks on endangered orcas",
+      "summary": "Every fall for the last few years, Deborah Giles starts her workday with one question in mind: Where are the orcas?",
+      "url": "https://phys.org/news/2026-11-drone-poop-sniffing-dog-scientists.html",
+      "source": "Phys.org",
+      "category": "Space",
+      "published": "2026-11-27T22:20:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "'That's when the chaos began': The fall of the Berlin Wall in the words of East and West Germans",
+      "summary": "Germany's far right is on the rise, with current polls suggesting the Alternative für Deutschland (AfD) has the backing of 28% of voters nationally. This makes it the most popular party in the country, ahead of German Chancellor Friedrich Merz's Christian Democrats at 20%.",
+      "url": "https://phys.org/news/2026-11-chaos-began-fall-berlin-wall.html",
+      "source": "Phys.org",
+      "category": "Biology",
+      "published": "2026-11-27T22:10:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Newly discovered barrier could explain why nucleic acid medicines remain trapped inside cells",
+      "summary": "Researchers from the Department of Chemistry at The University of Hong Kong (HKU) and their collaborators have discovered a barrier that may prevent some promising nucleic acid medicines from reaching their targets inside subcellular compartments. Published in Nature Cell Biology, the findings could help guide the development of more effective drug delivery strategies.",
+      "url": "https://phys.org/news/2026-11-newly-barrier-nucleic-acid-medicines.html",
+      "source": "Phys.org",
+      "category": "Biology",
+      "published": "2026-11-27T22:00:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Why a warmer atmosphere doesn't guarantee more water in rivers",
+      "summary": "Austria experienced an exceptional drought in 2026. From the start of the year until the end of October, rainfall was around a third lower than the long-term average. The consequences are low river flows and groundwater levels. But how is water availability linked to global warming? Shouldn't a warmer atmosphere, which can hold more water vapor, also lead to more rainfall?",
+      "url": "https://phys.org/news/2026-11-warmer-atmosphere-doesnt-rivers.html",
+      "source": "Phys.org",
+      "category": "Space",
+      "published": "2026-11-27T21:40:04+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Can storybook characters teach children about perseverance?",
+      "summary": "Many storybooks incorporate messages about not giving up when faced with a challenge—something that perhaps isn't surprising given that perseverance is an important factor for learning and long-term success.",
+      "url": "https://phys.org/news/2026-11-storybook-characters-children-perseverance.html",
+      "source": "Phys.org",
+      "category": "Science",
+      "published": "2026-11-27T21:40:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "AI could be used to write your child's report. Is this a problem?",
+      "summary": "For many families, it's that time of year when school reports land in parents' inboxes.",
+      "url": "https://phys.org/news/2026-11-ai-child-problem.html",
+      "source": "Phys.org",
+      "category": "Science",
+      "published": "2026-11-27T21:20:04+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Denisovan remains and an unknown archaic human lineage discovered in southern China",
+      "summary": "An international team of researchers, including first author Song Xing, a researcher affiliated with the Centro Nacional de Investigación sobre la Evolución Humana (CENIEH), has just published a study in the journal Nature that analyzed four fossil teeth recovered from two caves in southern China. The team has identified two possible human lineages dating to the Middle and Late Pleistocene: one with Denisovan affinities and another more primitive lineage whose evolutionary identity remains unclear.",
+      "url": "https://phys.org/news/2026-11-denisovan-unknown-archaic-human-lineage.html",
+      "source": "Phys.org",
+      "category": "Biology",
+      "published": "2026-11-27T21:20:01+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "The world is experiencing a string of abnormally hot days—and records are being shattered",
+      "summary": "We're becoming used to seeing records being broken whenever we look at data telling us about Earth's climate. Whether it's the amount of carbon dioxide in the atmosphere, heat in the ocean or shrinking sea ice around the poles, the signs of human-caused climate change are all around us.",
+      "url": "https://phys.org/news/2026-11-world-experiencing-abnormally-hot-days.html",
+      "source": "Phys.org",
+      "category": "Earth",
+      "published": "2026-11-27T21:00:05+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Artemis III Astronaut Andre Douglas Visits VAB",
+      "summary": "NASA astronaut Andre Douglas, Artemis III mission specialist, stands inside an RS-25 engine test article during a visit to the Vehicle Assembly Building at NASA’s Kennedy Space Center in Florida on Tuesday, Nov. 17, 2026. During Artemis III, four RS-25 engines will power the SLS (Space Launch System) rocket core stage to send the Orion […]",
+      "url": "https://www.nasa.gov/image-article/artemis-iii-astronaut-andre-douglas-visits-vab/",
       "source": "NASA",
-      "category_ne": "अन्तरिक्ष",
-      "published": "2026-11-19T15:33:55+00:00"
+      "category": "Space",
+      "published": "2026-11-27T15:01:00+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "परीक्षण गरिएका २१२ वनस्पतिमा आधारित खाद्य वस्तुमा ढुसीका विषाक्त पदार्थ भेटिए",
-      "summary_ne": "बेलायतमा बिक्री हुने वनस्पतिमा आधारित २१२ खाद्य तथा पेय पदार्थ परीक्षण गर्दा सबैमा कम्तीमा एउटा ढुसीबाट बन्ने विषाक्त पदार्थ भेटिएको अध्ययनले जनाएको छ। यस्ता पदार्थ खेती वा भण्डारणका क्रममा अन्न, गेडागुडी र बीउमा मिसिन सक्छन्।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261118073749.htm",
+      "title": "NASA’s NG-25 Mission to Launch Pioneering Space Crops Research",
+      "summary": "NASA experiments, including a first-of-its-kind space crop production system, will travel to the International Space Station aboard Northrop Grumman’s 25th Commercial Resupply Services mission for the agency. Investigations from NASA’s Biological and Physical Sciences Division will advance research that benefits life on Earth and future exploration, expanding knowledge of space crops and human health. Groundbreaking […]",
+      "url": "https://science.nasa.gov/science-research/biological-physical-sciences/nasas-ng-25-mission-to-launch-pioneering-space-crops-research/",
+      "source": "NASA",
+      "category": "Earth",
+      "published": "2026-11-27T14:22:00+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Why does your dog gets so pumped to see you? Biology. - Popular Science",
+      "summary": "Why does your dog gets so pumped to see you? Biology. Popular Science",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE54U25EdWE0SWd0ak5xQ2FNcnhyYnpQYkNiMW5EdDl4cl9ra1dBcGxEVEdVaXNOTklzZ0tqN19mVkRvWEVxRVZTb3ZyVkhSR0tjT19aN25NdGhSSng4MlpHb3JGTzdHdEF1SDB2LThQRHNRaUV0?oc=5",
+      "source": "नेपाली जीवविज्ञान समाचार",
+      "category": "Biology",
+      "published": "2026-11-27T12:46:40+00:00",
+      "language": "ne",
+      "title_ne": "Why does your dog gets so pumped to see you? Biology. - Popular Science",
+      "summary_ne": "Why does your dog gets so pumped to see you? Biology. Popular Science"
+    },
+    {
+      "title": "The narwhal’s legendary “unicorn horn” holds a remarkable engineering secret",
+      "summary": "The narwhal’s iconic spiral tusk, once prized in Europe as the horn of a mythical unicorn, conceals an extraordinary feat of natural engineering. Using advanced X-ray technology, an international team of scientists discovered that the tusk contains two intertwined microscopic spirals that twist in opposite directions.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261126063316.htm",
       "source": "ScienceDaily",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-19T11:13:29+00:00"
+      "category": "Science",
+      "published": "2026-11-27T10:01:39+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "६० लाख वर्ष पुरानो ह्वेलको अनुहार स्तनधारीमध्ये सबैभन्दा बाङ्गो हुन सक्ने",
-      "summary_ne": "पेरुमा भेटिएको करिब ६० लाख वर्ष पुरानो सानो स्पर्म ह्वेलको खोपडी असामान्य रूपमा बाङ्गो थियो। सुरुमा मृत्यु भएपछि बिग्रिएको ठानिएको संरचना वास्तवमा समुद्रको भुइँमा आहार खोज्न विकसित भएको विशेषता हुन सक्ने वैज्ञानिकको अनुमान छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261118065528.htm",
+      "title": "Scientists turn one of the world’s hardest-to-recycle plastics into high-performance lubricating oil",
+      "summary": "Virginia Tech scientists have discovered how to transform one of the world's hardest-to-recycle plastics into a valuable ingredient for high-performance engine oil. Their innovative process converts discarded PVC into a useful lubricant material in just three hours. The breakthrough could turn a major source of plastic pollution into a valuable industrial resource while making lubricant production more sustainable.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261126033501.htm",
       "source": "ScienceDaily",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-19T10:59:55+00:00"
+      "category": "Earth",
+      "published": "2026-11-27T09:52:24+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "गहिरो समुद्रका ‘सी पिग’ को छालामुनि अनौठो जीवाणु भेटियो",
-      "summary_ne": "गहिरो समुद्रमा बस्ने ‘सी पिग’ नामका जीवको छालामुनि सानो वंशाणुगत संरचना भएको जीवाणु भेटिएको छ। त्यो जीवाणु आफ्नो पोषणका लागि पाहुना जीवमा निर्भर हुन सक्ने भए पनि त्यसबाट सी पिगलाई के फाइदा हुन्छ भन्ने अझै अज्ञात छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261118065512.htm",
+      "title": "Breathing less oxygen tripled lifespan in mice with a deadly brain disorder",
+      "summary": "Oxygen is essential for life, but too much of it can become dangerously toxic, particularly in people with certain neurological and mitochondrial disorders. Scientists at Gladstone Institutes have discovered that defective proteins can disrupt the ability of mitochondria to consume oxygen, allowing harmful levels to accumulate in tissues. Remarkably, mice with a genetic disorder that causes motor neuron degeneration lived three times longer when they breathed air containing less oxygen.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261125045304.htm",
       "source": "ScienceDaily",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-19T10:33:03+00:00"
+      "category": "Biology",
+      "published": "2026-11-27T09:38:19+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "हाइड्रोजनको आगो कहिले सुन्तला रङको त कहिले लगभग अदृश्य किन हुन्छ?",
-      "summary_ne": "हाइड्रोजनको आगोमा हावामा रहेका अत्यन्त थोरै सोडियम कणले रङ परिवर्तन गराउन सक्छन्। त्यसैले आगो सुन्तला देखिन सक्छ वा लगभग आँखाले नदेखिने हुन सक्छ। यस खोजले भविष्यका हाइड्रोजन चुलोमा विशेष संवेदक प्रयोग गरी सुरक्षा बढाउन सहयोग गर्न सक्छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261118065509.htm",
+      "title": "One type of physical activity is linked to a 20% higher dementia risk",
+      "summary": "A massive study has revealed that exercising for pleasure and performing physical labor at work may have surprisingly different implications for brain health. While recreational exercise was linked to a 24% lower dementia risk, physically demanding work was associated with a 20% higher risk, suggesting that the context of movement matters.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261125045246.htm",
       "source": "ScienceDaily",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-19T10:10:24+00:00"
+      "category": "Science",
+      "published": "2026-11-27T08:45:06+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "अन्टार्कटिकाका बरफका भीर सोचेजति सजिलै भत्किन नपाउने नयाँ अध्ययन",
-      "summary_ne": "अन्टार्कटिकाका १५ हजारभन्दा बढी बरफका भीरको अध्ययनले एउटा भीर भत्किँदैमा निरन्तर ठूलो विनाशकारी शृङ्खला सुरु हुन्छ भन्ने छैन देखाएको छ। समुद्रमुनिका डाँडा, वरपरको पानी र टुक्रिएको बरफले थप भत्किनबाट रोक्न सक्ने अनुसन्धानकर्ताको भनाइ छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261117033925.htm",
+      "title": "APOD: 2026 November 27 – The Moon Watchers",
+      "summary": "APOD Science APOD APOD: 2026 November 27 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. The Moon Watchers […]",
+      "url": "https://science.nasa.gov/image-article/apod-2026-november-27-the-moon-watchers/",
+      "source": "NASA",
+      "category": "Space",
+      "published": "2026-11-27T05:05:00+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "Shivelyuch Socked In",
+      "summary": "A cloud layer encircled the flanks of the volcano on the Kamchatka Peninsula but left its restless summit caldera in view.",
+      "url": "https://science.nasa.gov/earth/earth-observatory/shivelyuch-socked-in/",
+      "source": "NASA",
+      "category": "Earth",
+      "published": "2026-11-27T05:01:00+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "A fat-burning molecule has an unexpected benefit for your muscles",
+      "summary": "Researchers have discovered that a naturally occurring molecule released during exercise helps muscles become stronger, resist fatigue, and withstand damage. The molecule, already available as a dietary supplement, could open new avenues for treating muscle deterioration associated with type 2 diabetes.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261126063315.htm",
       "source": "ScienceDaily",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-19T09:51:15+00:00"
+      "category": "Science",
+      "published": "2026-11-27T04:42:17+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "तौल घटाउने औषधिले सबैमा समान प्रभाव किन पार्दैन?",
-      "summary_ne": "तौल घटाउने औषधिले सबै मानिसमा समान नतिजा नदिनुको कारण शरीरको ऊर्जा बचत गर्ने प्रतिक्रिया हुन सक्ने वैज्ञानिकहरूले अध्ययन गरिरहेका छन्। यसले भविष्यमा व्यक्तिअनुसार फरक उपचार विकास गर्न मद्दत गर्न सक्छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261118065518.htm",
+      "title": "Scientists identify two ages when children may be most vulnerable to screen time",
+      "summary": "Scientists have identified two potentially critical periods when screen time may be especially detrimental to children's learning and memory: infancy and the start of formal schooling. Greater screen exposure during these developmental windows was linked to poorer academic performance and weaker working memory years later.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261126033220.htm",
       "source": "ScienceDaily",
-      "category_ne": "भौतिकशास्त्र",
-      "published": "2026-11-19T08:43:56+00:00"
+      "category": "Space",
+      "published": "2026-11-27T03:56:06+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "स्टोनहेन्जको छ टनको ढुङ्गाको रहस्य अझै गहिरियो",
-      "summary_ne": "स्टोनहेन्जको करिब छ टनको अल्टर स्टोन स्कटल्यान्डको उत्तरपूर्वी भागबाट आएको हुन सक्ने नयाँ अनुसन्धानले देखाएको छ। पहिले वेल्सबाट आएको ठानिए पनि यसको ठ्याक्कै स्रोत अझै पहिचान भएको छैन।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261117033914.htm",
+      "title": "Harvard’s tiny UV light chip could help shrink quantum computers",
+      "summary": "Harvard-led researchers have developed a microscopic device that generates 120 times more ultraviolet light than previous comparable approaches by efficiently converting red light into UV. The breakthrough could unlock smaller quantum computers, ultra-precise atomic clocks, and compact environmental sensors.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261126063333.htm",
       "source": "ScienceDaily",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-19T03:11:22+00:00"
+      "category": "Earth",
+      "published": "2026-11-27T03:22:20+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "आक्रामक प्रोस्टेट क्यान्सरसँग सम्बन्धित वंशाणुगत परिवर्तन पत्ता लाग्यो",
-      "summary_ne": "सीडीके१२ नामक जीनमा हुने दुर्लभ वंशाणुगत परिवर्तन आक्रामक प्रोस्टेट क्यान्सरसँग सम्बन्धित हुन सक्ने वैज्ञानिकहरूले पत्ता लगाएका छन्। यस खोजले जोखिम भएका परिवारमा वंशाणुगत परीक्षण र रोगको प्रारम्भिक पहिचानबारे थप अध्ययन गर्न सहयोग गर्न सक्छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261117033911.htm",
+      "title": "Scientists discover signs of a hidden extinction crisis deep beneath the ocean",
+      "summary": "The deep sea has long been considered a safe haven for marine life, but new genetic research suggests a hidden biodiversity crisis may be unfolding far beneath the waves. Scientists analyzing more than a decade of genetic data from five species of deep-sea fish and shrimp in the Gulf discovered troubling signs of extinction risk in every species examined.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261125045249.htm",
       "source": "ScienceDaily",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-19T02:31:02+00:00"
+      "category": "Earth",
+      "published": "2026-11-27T01:55:42+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "मानिसको स्वतन्त्र निर्णय भ्रम मात्रै हो? मस्तिष्कसम्बन्धी नयाँ अध्ययन",
-      "summary_ne": "नयाँ अनुसन्धानले मस्तिष्कले स्वतन्त्र निर्णय गर्दा र बाध्य भएर निर्णय गर्दा केही समान स्नायु प्रक्रिया प्रयोग गर्ने देखाएको छ। निर्णय हुनुअघि नै मस्तिष्कको गतिविधि बढ्ने भए पनि व्यक्तिगत अनुभव र रुचिले छनोटमा भूमिका खेल्ने अनुसन्धानकर्ताको भनाइ छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261118065524.htm",
+      "title": "These bizarre prehistoric mammals may have been misunderstood for 150 years",
+      "summary": "Giant horned mammals that emerged shortly after the extinction of the dinosaurs may have had far fewer physical differences between males and females than scientists once believed. The discovery challenges a classic example of sexual dimorphism and raises questions about how historical biases have shaped our understanding of extinct animals.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261125045310.htm",
       "source": "ScienceDaily",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-19T01:21:35+00:00"
+      "category": "Biology",
+      "published": "2026-11-27T01:05:56+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "डायनासोरभन्दा धेरै पहिले ३० करोड ९० लाख वर्षअघि अनौठो जीव बाँचेको थियो",
-      "summary_ne": "तीन करोड होइन, ३० करोड ९० लाख वर्षअघि अहिलेको सिकागो क्षेत्र दलदलयुक्त र न्यानो वातावरण थियो। त्यहाँ बाँचेको प्राचीन उभयचर पुर्खाको नयाँ प्रजाति पहिचान हुँदा भ्यागुता र सलामान्डरको विकासक्रमबारे थप प्रमाण प्राप्त भएको छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261117033928.htm",
+      "title": "This dietary supplement may have an unexpected benefit for the brain",
+      "summary": "A naturally derived dietary supplement called urolithin A may help the brain get more oxygen and nutrients when it needs them most. In a randomized clinical trial involving 50 middle-aged adults with obesity, researchers found that taking the supplement daily for four weeks increased blood flow to the brain during a challenging memory task, particularly in a region involved in working memory.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261125045311.htm",
       "source": "ScienceDaily",
-      "category_ne": "पृथ्वी तथा वातावरण",
-      "published": "2026-11-18T23:24:05+00:00"
+      "category": "Science",
+      "published": "2026-11-26T23:34:32+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "अत्यधिक व्यायामले मस्तिष्कलाई लामो समय सक्रिय अवस्थामा राख्न सक्ने",
-      "summary_ne": "लामो समयसम्म अत्यधिक व्यायाम गर्दा मुसाको मस्तिष्कको स्मरण र भावनासँग सम्बन्धित भागमा डोपामिनको मात्रा बढेको अध्ययनले देखाएको छ। यसले पर्याप्त आरामबिनाको कठोर अभ्यासपछि थकान वा निद्रासम्बन्धी समस्या किन हुन सक्छ भन्ने बुझ्न मद्दत गर्न सक्छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261117033923.htm",
+      "title": "For decades, scientists may have misunderstood how brain cells work",
+      "summary": "A major new study challenges a long-standing assumption about how the brain works, revealing that most neurons are versatile multitaskers rather than highly specialized workers. By analyzing recordings from 43 regions of the mouse brain, researchers discovered that although some neurons are dedicated to specific functions, most respond to a wide variety of information in remarkably distinct ways.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261125045302.htm",
       "source": "ScienceDaily",
-      "category_ne": "विज्ञान",
-      "published": "2026-11-18T21:28:29+00:00"
+      "category": "Biology",
+      "published": "2026-11-26T21:36:09+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "दुर्लभ रोगले रोगप्रतिरोधी प्रणालीको लुकेको कमजोरी देखायो",
-      "summary_ne": "वैज्ञानिकहरूले दुर्लभ सूजनसम्बन्धी रोगको कारण रोगप्रतिरोधी प्रणालीका केही कोषको खराब कार्य हुन सक्ने पत्ता लगाएका छन्। यसले तीन दशक पुरानो बुझाइ परिवर्तन गरेको छ र उपलब्ध औषधिबाट उपचार सम्भव हुन सक्ने सङ्केत दिएको छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261117035052.htm",
+      "title": "Common supplements rival antibiotics in treating severe gum disease",
+      "summary": "A combination of omega-3 and low-dose aspirin produced results comparable to antibiotics when used alongside standard treatment for severe gum disease, with benefits persisting long after supplementation ended. The surprising discovery could offer an alternative for some patients while reducing reliance on antibiotics.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261126033031.htm",
       "source": "ScienceDaily",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-18T12:33:09+00:00"
+      "category": "Science",
+      "published": "2026-11-26T11:43:30+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "भिटामिन बी१२ प्रयोग गरेर नयाँ पुनःचार्ज गर्न मिल्ने ब्याट्री बनाइयो",
-      "summary_ne": "भिटामिन बी१२ प्रयोग गरेर विद्युत् उत्पादन र भण्डारण गर्न सक्ने पुनःचार्ज गर्न मिल्ने ब्याट्रीको नमुना बनाइएको छ। प्रारम्भिक नमुनाले २५० पटकसम्म चार्ज चक्र पूरा गरेको र भविष्यमा वातावरणमैत्री विकल्प विकासमा सहयोग गर्न सक्ने बताइएको छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261117033909.htm",
+      "title": "Loneliness is making us sick, but we may be treating it all wrong",
+      "summary": "Loneliness can be surprisingly deadly, with previous research linking it to a roughly 30% increase in the risk of premature death. However, a new study warns that treating loneliness as a medical condition could distract from its deeper social causes. While healthcare professionals can offer support, lasting solutions may require rebuilding communities and fundamentally changing the way people live and work.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261124055906.htm",
       "source": "ScienceDaily",
-      "category_ne": "पृथ्वी तथा वातावरण",
-      "published": "2026-11-18T12:26:20+00:00"
+      "category": "Science",
+      "published": "2026-11-26T11:32:30+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "कोठाको तापक्रममै विद्युत् प्रतिरोधरहित प्रवाह रोक्ने बाधाबारे नयाँ खोज",
-      "summary_ne": "कोठाको तापक्रममा इलेक्ट्रोनका जोडी स्थिर रहन सक्ने प्रमाण भेटिएको अध्ययनले देखाएको छ। यसले प्रतिरोधरहित विद्युत् प्रवाह सम्भव बनाउने सुपरकन्डक्टर विकासमा अर्को कुन बाधा बाँकी छ भन्ने प्रश्नमा नयाँ दिशा दिएको छ।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261116023358.htm",
+      "title": "The surprising reason women seem better at multitasking than men",
+      "summary": "Men and women appear to be similarly capable of multitasking, but men are more than twice as likely to ignore conversation while juggling multiple activities. Researchers believe this unexpected difference may help explain why women are widely perceived as better multitaskers.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261125045306.htm",
       "source": "ScienceDaily",
-      "category_ne": "भौतिकशास्त्र",
-      "published": "2026-11-18T12:16:46+00:00"
+      "category": "Science",
+      "published": "2026-11-26T11:21:47+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "आन्द्राका जीवाणुले बनाउने गन्धयुक्त ग्यासका कारण दिसा त्यति गन्हाउने गर्छ",
-      "summary_ne": "आन्द्राका जीवाणुले खाना पचाउँदा थोरै मात्रामा सल्फरयुक्त ग्यास उत्पादन गर्छन्, जसले दिसाको गन्धमा ठूलो भूमिका खेल्छ। केही खानेकुराले गन्ध किन बढाउँछन् र मानिसको नाकले यस्ता गन्ध कसरी छुट्याउँछ भन्ने विषयमा वैज्ञानिकहरूले अध्ययन गरेका छन्।",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261118065521.htm",
+      "title": "Deep beneath Australia, hidden caves could unlock the secrets of alien worlds",
+      "summary": "Scientists have solved the mystery of strange trenches scattered across Australia’s vast Nullarbor Plain, revealing an extensive hidden world beneath the surface. These subtle landscape features are created as deeply buried cave systems slowly collapse upward over millions of years. The discovery could help researchers locate unexplored caves containing ancient environmental records and unusual life forms.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261124055901.htm",
       "source": "ScienceDaily",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-18T11:55:21+00:00"
+      "category": "Earth",
+      "published": "2026-11-26T11:06:15+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "गुरुत्वाकर्षण तरङ्ग: अन्तरिक्ष-समयमा फैलिने कम्पन",
-      "summary_ne": "Einstein ले भविष्यवाणी गरेका गुरुत्वाकर्षण तरङ्ग के हुन्, ब्ल्याक होल र न्यूट्रोन ताराको टक्करबाट कसरी उत्पन्न हुन्छन्, र LIGO ले तिनलाई कसरी पत्ता लगाउँछ भन्ने विस्तृत परिचय।",
-      "url": "https://novafacts.pages.dev/science-articles.html#waves",
-      "source": "NovaFacts",
-      "category_ne": "भौतिकशास्त्र",
-      "published": "2026-11-22"
+      "title": "This 345-million-year-old fossil had scientists fooled for decades",
+      "summary": "A famous 345-million-year-old fossil has turned out to be something entirely different from what scientists believed for decades. Advanced X-ray imaging revealed hidden gills and thousands of tiny teeth, exposing a primitive aquatic or amphibious creature rather than an early reptile. The discovery suggests that several adaptations associated with life on land actually evolved in animals still dependent on water.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261125045307.htm",
+      "source": "ScienceDaily",
+      "category": "Biology",
+      "published": "2026-11-26T10:46:17+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "ब्ल्याक होल: घटना क्षितिज, गुरुत्वाकर्षण र वैज्ञानिक प्रमाण",
-      "summary_ne": "ब्ल्याक होल कसरी बन्छन् र तिनलाई ताराको कक्षा, तातो ग्यास, प्रकाश र गुरुत्वाकर्षण तरङ्गबाट कसरी अध्ययन गरिन्छ भन्ने विस्तृत लेख।",
-      "url": "https://novafacts.pages.dev/black-holes.html",
-      "source": "NovaFacts",
-      "category_ne": "अन्तरिक्ष",
-      "published": "2026-11-22"
+      "title": "APOD: 2026 November 26 – Eye in the Sky: The Milky Way over Lençóis",
+      "summary": "APOD Science APOD APOD: 2026 November 26 – Eye… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Eye in […]",
+      "url": "https://science.nasa.gov/image-article/apod-2026-november-26-eye-in-the-sky-the-milky-way-over-lencois/",
+      "source": "NASA",
+      "category": "Space",
+      "published": "2026-11-26T05:05:00+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "Newton र Einstein: गुरुत्वाकर्षणबारे दुई महान् सोच",
-      "summary_ne": "Newton ले पृथ्वी र ग्रहको गतिलाई एउटै नियमले कसरी व्याख्या गरे र Einstein ले सापेक्षतामार्फत गुरुत्वाकर्षणको बुझाइ कसरी विस्तार गरे भन्ने इतिहास र विज्ञान।",
-      "url": "https://novafacts.pages.dev/science-articles.html#einstein",
-      "source": "NovaFacts",
-      "category_ne": "भौतिकशास्त्र",
-      "published": "2026-11-22"
+      "title": "Seeking Refuge on Resolution Island",
+      "summary": "New Zealanders have long envisioned the island as a predator-free zone for native birds, but swimming stoats have shown a resolve of their own.",
+      "url": "https://science.nasa.gov/earth/earth-observatory/seeking-refuge-on-resolution-island/",
+      "source": "NASA",
+      "category": "Science",
+      "published": "2026-11-26T05:01:00+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "विज्ञान, भगवान् र मानव विश्वास",
-      "summary_ne": "वैज्ञानिक विधि, धार्मिक आस्था र दर्शनले ब्रह्माण्ड, जीवनको अर्थ तथा भगवान्सम्बन्धी प्रश्नलाई कसरी हेर्छन् भन्ने सन्तुलित परिचय।",
-      "url": "https://novafacts.pages.dev/science-articles.html#faith",
-      "source": "NovaFacts",
-      "category_ne": "विज्ञान र दर्शन",
-      "published": "2026-11-22"
+      "title": "Too much of this common nutrient could be accelerating blood vessel aging",
+      "summary": "Researchers have uncovered a kidney protein that may hold an important key to vascular aging and longevity. The protein helps prevent excess phosphate from accumulating in the blood and gradually turning flexible blood vessels rigid. In animal models, a deficiency accelerated blood vessel aging and significantly shortened lifespan, while reducing dietary phosphate helped lessen the damage.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261124055847.htm",
+      "source": "ScienceDaily",
+      "category": "Biology",
+      "published": "2026-11-26T03:53:48+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "कम्प्युटर र मानव जीवन: सूचना कसरी प्रशोधन हुन्छ?",
-      "summary_ne": "CPU, RAM र Operating System तथा मानव मस्तिष्क, स्नायु प्रणाली र शरीरका अंगले सूचना कसरी प्रशोधन गर्छन् भन्ने तुलना।",
-      "url": "https://novafacts.pages.dev/science-articles.html#computer",
-      "source": "NovaFacts",
-      "category_ne": "प्रविधि र जीवविज्ञान",
-      "published": "2026-11-22"
+      "title": "Scientists discover mysterious lakes more than a mile beneath the Red Sea",
+      "summary": "More than a mile beneath the surface of the Red Sea, scientists have discovered rare underwater lakes that could reveal secrets about Earth's ancient oceans and the possibility of alien life. Known as brine pools, these extremely salty, oxygen-free environments are surprisingly teeming with microbial life, challenging our understanding of where living organisms can survive.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm",
+      "source": "ScienceDaily",
+      "category": "Earth",
+      "published": "2026-11-26T02:42:37+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "समय र अन्तरिक्षको रहस्य",
-      "summary_ne": "Einstein को सापेक्षताअनुसार गति र गुरुत्वाकर्षणले समयको मापनमा कसरी प्रभाव पार्छन् र अन्तरिक्ष-समयको अवधारणा के हो भन्ने व्याख्या।",
-      "url": "https://novafacts.pages.dev/science-articles.html#time",
-      "source": "NovaFacts",
-      "category_ne": "भौतिकशास्त्र",
-      "published": "2026-11-22"
+      "title": "Astronomers may have discovered a black hole born before the first stars",
+      "summary": "A mysterious object named Phoebe, detected when it briefly magnified a distant star, could be a primordial black hole formed just after the Big Bang. With an estimated mass only three times that of the Moon, it may be a 13-billion-year-old cosmic relic that offers new clues to the mystery of dark matter.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261122060346.htm",
+      "source": "ScienceDaily",
+      "category": "Space",
+      "published": "2026-11-26T02:00:33+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "मानव मस्तिष्क र चेतना",
-      "summary_ne": "न्युरोन, स्नायु सञ्जाल, स्मृति, भावना र चेतनाबारे वैज्ञानिक बुझाइ तथा अझै अनुत्तरित प्रश्नहरूको परिचय।",
-      "url": "https://novafacts.pages.dev/science-articles.html#brain",
-      "source": "NovaFacts",
-      "category_ne": "जीवविज्ञान",
-      "published": "2026-11-22"
+      "title": "World’s largest trial of robotic knee replacement reveals surprising results",
+      "summary": "Robot-assisted knee replacement surgery offers greater surgical precision, but a landmark clinical trial has revealed a surprising limitation. Despite the advanced technology, patients experienced no meaningful improvements in pain, mobility, or recovery compared with conventional surgery after one year.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261124055904.htm",
+      "source": "ScienceDaily",
+      "category": "AI",
+      "published": "2026-11-26T01:04:22+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     },
     {
-      "title_ne": "कृत्रिम बुद्धिमत्ताको भविष्य",
-      "summary_ne": "AI ले डेटाबाट ढाँचा कसरी सिक्छ, यसको उपयोग, सीमितता, गोपनीयता र जिम्मेवार प्रयोगका चुनौतीबारे लेख।",
-      "url": "https://novafacts.pages.dev/science-articles.html#ai",
-      "source": "NovaFacts",
-      "category_ne": "कृत्रिम बुद्धिमत्ता",
-      "published": "2026-11-22"
+      "title": "Scientists discover a surprising twist in how the body burns calories",
+      "summary": "Researchers have discovered that a drug can significantly increase the body's energy expenditure without clearly activating calorie-burning brown fat. The unexpected finding reveals a new challenge in developing obesity treatments that harness the body's natural fat-burning machinery.",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261124055856.htm",
+      "source": "ScienceDaily",
+      "category": "Physics",
+      "published": "2026-11-25T23:37:49+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "NASA Enhances Supplier Program, Announces Mentor-Protégé Agreement",
+      "summary": "How NASA works with small businesses is evolving, and as a result, the agency is strengthening the domestic aerospace industrial base to support future exploration missions through its recently renamed Small Business Supplier Development Program. As part of the program, NASA announced its latest Mentor-Protégé Agreement, this one signed between The Boeing Company and GRACE […]",
+      "url": "https://www.nasa.gov/organizations/osbp/nasa-enhances-supplier-program-announces-mentor-protege-agreement/",
+      "source": "NASA",
+      "category": "Space",
+      "published": "2026-11-25T19:06:56+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
+    },
+    {
+      "title": "NASA Eyes Crop Candidates for Future Menus",
+      "summary": "As NASA prepares for future missions to the Moon and Mars, researchers are studying crops that could provide astronauts with fresh food, nutrition, and variety far from Earth. Such crop variety can help with menus in deep space, something top of mind this week as the nation celebrates Thanksgiving. Recent testing points to strawberries, […]",
+      "url": "https://science.nasa.gov/directorates/smd/nasa-eyes-crop-candidates-for-future-menus/",
+      "source": "NASA",
+      "category": "Earth",
+      "published": "2026-11-25T17:53:42+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": ""
     }
-  ]
+  ],
+  "note": "English articles are collected from their original English RSS publishers. Nepali articles are collected directly from Nepali language RSS search results. Nepali articles are not machine translated. Read full stories at their original publishers."
 }
