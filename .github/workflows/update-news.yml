@@ -3,7 +3,8 @@ name: Update NovaFacts News
 on:
   workflow_dispatch:
   schedule:
-    - cron: "15 1,7,13,19 * * *"
+    # Runs daily at 07:00 Nepal time (01:15 UTC).
+    - cron: "15 1 * * *"
 
 permissions:
   contents: write
@@ -34,6 +35,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No news changes to commit."
           else
-            git commit -m "Update NovaFacts news"
+            git commit -m "Daily NovaFacts news update"
             git push
           fi
