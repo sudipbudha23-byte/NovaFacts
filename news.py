@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""
-NovaFacts RSS news updater.
-Fetches trusted science/space/technology RSS feeds and merges new items into news.json.
-Uses only Python standard-library modules.
-"""
+"""NovaFacts RSS news updater with Nepali translation."""
 from __future__ import annotations
 
 import datetime as dt
@@ -12,6 +8,7 @@ import html
 import json
 import re
 import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -20,8 +17,12 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent
 NEWS_FILE = ROOT / "news.json"
 MAX_ARTICLES = 120
-USER_AGENT = "NovaFactsNewsBot/1.0 (+https://novafacts.pages.dev/)"
-
+USER_AGENT = "NovaFactsNewsBot/1.1 (+https://novafacts.pages.dev/)"
+CATEGORY_NE = {
+    "Space": "अन्तरिक्ष", "Science": "विज्ञान", "Earth": "पृथ्वी तथा वातावरण",
+    "Biology": "जीवविज्ञान", "Technology": "प्रविधि", "AI": "कृत्रिम बुद्धिमत्ता",
+    "Physics": "भौतिक विज्ञान", "Health": "स्वास्थ्य"
+}
 FEEDS = [
     ("NASA", "अन्तरिक्ष", "https://www.nasa.gov/feed/"),
     ("NASA Science", "विज्ञान", "https://science.nasa.gov/feed/"),
@@ -33,9 +34,45 @@ FEEDS = [
 
 def clean(value: str) -> str:
     value = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", value or "", flags=re.I)
-    value = re.sub(r"<[^>]+>", " ", value)
-    value = html.unescape(value)
-    return re.sub(r"\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", value))).strip()
+
+def translate_ne(text: str) -> str:
+    """Translate a short article field to Nepali using Google's public translate endpoint."""
+    text = clean(text)
+    if not text:
+        return ""
+    query = urllib.parse.urlencode({
+        "client": "gtx", "sl": "auto", "tl": "ne", "dt": "t", "q": text[:4500]
+    })
+    request = urllib.request.Request(
+        "https://translate.googleapis.com/translate_a/single?" + query,
+        headers={"User-Agent": USER_AGENT}
+    )
+    with urllib.request.urlopen(request, timeout=25) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    translated = "".join(part[0] for part in payload[0] if part and part[0])
+    return clean(translated)
+
+def ensure_nepali(article: dict) -> bool:
+    """Fill Nepali fields; return True only when Nepali translation is available."""
+    title = article.get("title") or article.get("title_ne") or ""
+    summary = article.get("summary") or article.get("summary_ne") or title
+    if article.get("title_ne") and article.get("summary_ne"):
+        return True
+    try:
+        combined = title + "\n\n" + summary[:3000]
+        translated = translate_ne(combined)
+        parts = translated.split("\n", 1)
+        article["title_ne"] = parts[0].strip() or translate_ne(title)
+        article["summary_ne"] = parts[1].strip() if len(parts) > 1 else translate_ne(summary[:3000])
+        article["language"] = "ne"
+        return bool(article["title_ne"] and article["summary_ne"])
+    except Exception as exc:
+        print(f"[WARN] Nepali translation failed for {title[:70]!r}: {exc}")
+        article["title_ne"] = article.get("title_ne") or ""
+        article["summary_ne"] = article.get("summary_ne") or ""
+        article["language"] = "en"
+        return False
 
 def parse_date(value: str) -> str:
     if not value:
@@ -55,96 +92,97 @@ def fetch_feed(source: str, category: str, feed_url: str) -> list[dict]:
     })
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
-            raw = response.read(3_000_000)
-        root = ET.fromstring(raw)
+            root = ET.fromstring(response.read(3_000_000))
     except Exception as exc:
-        print(f"[WARN] {source}: {exc}")
+        print(f"[WARN] {source} RSS: {exc}")
         return []
 
-    entries = root.findall(".//item")
-    if not entries:
-        entries = root.findall(".//{http://www.w3.org/2005/Atom}entry")
-
+    entries = root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
     results = []
-    for entry in entries[:30]:
+    for entry in entries[:25]:
         def get_text(*names: str) -> str:
             for name in names:
                 node = entry.find(name)
                 if node is not None and (node.text or "").strip():
                     return node.text.strip()
             return ""
-
         title = clean(get_text("title", "{http://www.w3.org/2005/Atom}title"))
         link = get_text("link")
         if not link:
-            link_node = entry.find("{http://www.w3.org/2005/Atom}link")
-            if link_node is not None:
-                link = link_node.attrib.get("href", "")
-        summary = clean(get_text("description", "summary", "content:encoded",
-                                 "{http://www.w3.org/2005/Atom}summary",
+            node = entry.find("{http://www.w3.org/2005/Atom}link")
+            link = node.attrib.get("href", "") if node is not None else ""
+        summary = clean(get_text("description", "summary", "{http://www.w3.org/2005/Atom}summary",
                                  "{http://www.w3.org/2005/Atom}content"))
         published = get_text("pubDate", "published", "updated",
                              "{http://www.w3.org/2005/Atom}published",
                              "{http://www.w3.org/2005/Atom}updated")
-        if not title or not link:
-            continue
         parsed = urlparse(link)
-        if parsed.scheme != "https" or not parsed.netloc:
+        if not title or parsed.scheme != "https" or not parsed.netloc:
             continue
         results.append({
-            "title_ne": title,
-            "summary_ne": summary[:900] or title,
-            "url": link,
-            "source": source,
-            "category_ne": category,
-            "published": parse_date(published)
+            "title": title, "summary": summary[:3000] or title, "url": link,
+            "source": source, "category": category, "published": parse_date(published),
+            "language": "en", "title_ne": "", "summary_ne": "",
+            "category_ne": category
         })
     return results
 
 def load_existing() -> dict:
     if not NEWS_FILE.exists():
-        return {"updated_at": "", "article_count": 0, "articles": []}
+        return {"articles": []}
     try:
         data = json.loads(NEWS_FILE.read_text(encoding="utf-8"))
         if isinstance(data, list):
-            return {"updated_at": "", "article_count": len(data), "articles": data}
+            return {"articles": data}
         if not isinstance(data.get("articles"), list):
             data["articles"] = []
         return data
     except (json.JSONDecodeError, OSError) as exc:
-        raise RuntimeError(f"Could not safely read {NEWS_FILE}: {exc}") from exc
+        raise RuntimeError(f"Cannot safely read news.json: {exc}") from exc
 
 def main() -> None:
-    existing = load_existing()
-    old_articles = existing["articles"]
-    by_url = {}
-    for article in old_articles:
-        if isinstance(article, dict) and article.get("url"):
-            by_url[article["url"]] = article
-
+    data = load_existing()
+    by_url = {
+        article["url"]: article for article in data["articles"]
+        if isinstance(article, dict) and article.get("url")
+    }
     fetched = []
-    for source, category, url in FEEDS:
-        fetched.extend(fetch_feed(source, category, url))
-        time.sleep(0.25)
+    for source, category, feed_url in FEEDS:
+        fetched.extend(fetch_feed(source, category, feed_url))
+        time.sleep(0.3)
 
     added = 0
     for article in fetched:
-        key = article["url"]
-        if key not in by_url:
-            by_url[key] = article
+        if article["url"] not in by_url:
+            by_url[article["url"]] = article
             added += 1
 
-    articles = list(by_url.values())
-    articles.sort(key=lambda item: str(item.get("published", "")), reverse=True)
-    articles = articles[:MAX_ARTICLES]
+    articles = sorted(by_url.values(), key=lambda a: str(a.get("published", "")), reverse=True)[:MAX_ARTICLES]
+    translated = 0
+    for article in articles:
+        original_category = article.get("category", "")
+        article["category_ne"] = article.get("category_ne") or CATEGORY_NE.get(original_category, original_category or "समाचार")
+        if ensure_nepali(article):
+            translated += 1
+        time.sleep(0.12)
 
     output = {
         "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "article_count": len(articles),
-        "articles": articles
+        "nepali_count": translated,
+        "english_count": len(articles) - translated,
+        "news_stats": {
+            "total": len(articles),
+            "nepali_articles": translated,
+            "english_articles": len(articles) - translated,
+            "nepali_titles": sum(bool(a.get("title_ne")) for a in articles),
+            "nepali_summaries": sum(bool(a.get("summary_ne")) for a in articles)
+        },
+        "articles": articles,
+        "note": "समाचारका शीर्षक र सारांश नेपालीमा अनुवाद गरिएका छन्। मूल समाचार पढ्न स्रोतको लिङ्क खोल्नुहोस्। अनुवाद उपलब्ध नभए मूल भाषा सुरक्षित राखिन्छ।"
     }
     NEWS_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"NovaFacts: fetched {len(fetched)} items; added {added}; saved {len(articles)} articles.")
+    print(f"NovaFacts: {len(articles)} articles; {added} new; {translated} translated to Nepali.")
 
 if __name__ == "__main__":
     main()
