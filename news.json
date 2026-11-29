@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-11-29T09:09:53.205274+00:00",
+  "updated_at": "2026-11-29T09:12:17.931Z",
   "article_count": 80,
-  "nepali_count": 3,
-  "english_count": 77,
+  "nepali_count": 13,
+  "english_count": 67,
   "news_stats": {
     "total": 80,
-    "english_articles": 77,
-    "nepali_articles": 3,
-    "nepali_titles": 3,
-    "nepali_summaries": 3
+    "english_articles": 67,
+    "nepali_articles": 13,
+    "nepali_titles": 13,
+    "nepali_summaries": 13
   },
   "articles": [
     {
@@ -18,9 +18,10 @@
       "source": "NASA",
       "category": "Space",
       "published": "2026-11-29T05:05:00+00:00",
-      "language": "en",
-      "title_ne": "",
-      "summary_ne": ""
+      "language": "ne",
+      "title_ne": "बार्नार्ड ६८: अँध्यारो आणविक बादल",
+      "summary_ne": "नासाको आजको खगोल विज्ञान तस्बिरमा बार्नार्ड ६८ नामको अँध्यारो आणविक बादल देखाइएको छ। यस्तो बादलमा धुलो र ग्यास बाक्लो रूपमा जम्मा भएकाले यसको पछाडिका ताराहरूको प्रकाश छेकिन्छ।",
+      "category_ne": "अन्तरिक्ष"
     },
     {
       "title": "Earth’s tectonic engine may have switched on 2.5 billion years ago",
@@ -29,9 +30,10 @@
       "source": "ScienceDaily",
       "category": "Earth",
       "published": "2026-11-29T04:15:58+00:00",
-      "language": "en",
-      "title_ne": "",
-      "summary_ne": ""
+      "language": "ne",
+      "title_ne": "पृथ्वीको टेक्टोनिक गतिविधि २.५ अर्ब वर्षअघि सुरु भएको हुन सक्छ",
+      "summary_ne": "प्राचीन चट्टानमा भेटिएको रासायनिक सङ्केतले पृथ्वीको भूगर्भीय इतिहासमा करिब २.५ अर्ब वर्षअघि ठूलो परिवर्तन भएको देखाएको छ। पृथ्वीको प्रारम्भिक सतह कसरी विकसित भयो भन्ने बुझ्न यसले नयाँ प्रमाण दिएको छ।",
+      "category_ne": "पृथ्वी तथा वातावरण"
     },
     {
       "title": "Blackbirds may recognize venomous snakes without ever encountering them",
@@ -40,9 +42,10 @@
       "source": "ScienceDaily",
       "category": "Science",
       "published": "2026-11-29T03:18:11+00:00",
-      "language": "en",
-      "title_ne": "",
-      "summary_ne": ""
+      "language": "ne",
+      "title_ne": "कालो प्वाँखे चराले पहिले नभेटेका विषालु सर्प पनि चिन्न सक्छन्",
+      "summary_ne": "एक अध्ययनअनुसार रातो पखेटा भएका कालो चराले पहिले सामना नगरेका सर्पमध्ये विषालु र कम खतरनाक सर्प छुट्याउन सक्ने सम्भावना देखिएको छ। अनुसन्धानकर्ताहरूले चराहरूले सर्पका नमुनाप्रति देखाएको व्यवहारबाट यस्तो निष्कर्ष निकालेका हुन्।",
+      "category_ne": "विज्ञान"
     },
     {
       "title": "Why damaged nerves struggle to heal may come down to a single protein",
@@ -51,9 +54,10 @@
       "source": "ScienceDaily",
       "category": "Science",
       "published": "2026-11-29T00:58:19+00:00",
-      "language": "en",
-      "title_ne": "",
-      "summary_ne": ""
+      "language": "ne",
+      "title_ne": "क्षतिग्रस्त स्नायु निको हुन नसक्नुको कारण एउटा प्रोटिन हुन सक्छ",
+      "summary_ne": "माउन्ट सिनाइका वैज्ञानिकहरूले क्षतिग्रस्त स्नायुका रेशा पुनःविकास हुन रोक्ने एउटा अणुगत अवरोध पहिचान गरेका छन्। मुसामा गरिएको अध्ययनमा उक्त अवरोध हटाउँदा चालचलन र संवेदनासम्बन्धी सुधार देखिएको छ।",
+      "category_ne": "विज्ञान"
     },
     {
       "title": "Brain scans reveal that autistic brains are far more diverse than expected",
@@ -62,9 +66,10 @@
       "source": "ScienceDaily",
       "category": "Science",
       "published": "2026-11-28T23:51:04+00:00",
-      "language": "en",
-      "title_ne": "",
-      "summary_ne": ""
+      "language": "ne",
+      "title_ne": "मस्तिष्क स्क्यानले अटिजम भएका व्यक्तिको मस्तिष्कमा अपेक्षाभन्दा बढी विविधता देखायो",
+      "summary_ne": "चलचित्र हेर्दा मस्तिष्कले दृश्य कसरी प्रशोधन गर्छ भन्ने अध्ययनमा अटिजम भएका र नभएका व्यक्तिको औसत प्रतिक्रिया मिल्दोजुल्दो देखियो। तर व्यक्तिअनुसारको भिन्नता अटिजम भएका समूहमा धेरै थियो। यसले प्रत्येक व्यक्तिको मस्तिष्कीय भिन्नता बुझ्नु महत्त्वपूर्ण हुने देखाउँछ।",
+      "category_ne": "विज्ञान"
     },
     {
       "title": "Lab experiment shows how electrons gain energy during magnetic reconnection",
@@ -73,9 +78,10 @@
       "source": "Phys.org",
       "category": "Earth",
       "published": "2026-11-28T20:00:01+00:00",
-      "language": "en",
-      "title_ne": "",
-      "summary_ne": ""
+      "language": "ne",
+      "title_ne": "प्रयोगशालाको अध्ययनले चुम्बकीय पुनःजोडाइ हुँदा इलेक्ट्रोनले ऊर्जा कसरी पाउँछन् भन्ने देखायो",
+      "summary_ne": "प्लाज्मामा चुम्बकीय क्षेत्रका रेखा छुट्टिएर फेरि नयाँ ढाँचामा जोडिँदा सञ्चित चुम्बकीय ऊर्जा निस्कन्छ। यस प्रक्रियालाई चुम्बकीय पुनःजोडाइ भनिन्छ। यसले सूर्यका शक्तिशाली ज्वाला उत्पन्न गर्न सक्छ र पृथ्वीका प्रयोगशालामा पनि यसको अध्ययन गरिएको छ।",
+      "category_ne": "पृथ्वी तथा वातावरण"
     },
     {
       "title": "‘I thought I could outsmart biology’: more and more women are freezing their eggs – but what happens next? - The Guardian",
@@ -95,9 +101,10 @@
       "source": "Phys.org",
       "category": "Science",
       "published": "2026-11-28T18:20:01+00:00",
-      "language": "en",
-      "title_ne": "",
-      "summary_ne": ""
+      "language": "ne",
+      "title_ne": "सममितिको नयाँ उपायले लुकेका चुम्बकीय ढाँचा खोज्न सजिलो बनायो",
+      "summary_ne": "केही चुम्बकीय पदार्थमा परमाणुका स्पिनहरू व्यवस्थित भए पनि तिनका प्रभाव एकअर्कालाई काटेर पदार्थ समग्रमा चुम्बकीय नदेखिन सक्छ। सम्भावित स्पिन ढाँचा धेरै हुने भएकाले सबै परीक्षण गर्न कठिन हुन्छ। सममितिमा आधारित नयाँ उपायले यस्तो खोजलाई साँघुरो बनाउन मद्दत गर्छ।",
+      "category_ne": "विज्ञान"
     },
     {
       "title": "How learning on the land is bringing back traditional food knowledge and healing",
@@ -106,9 +113,10 @@
       "source": "Phys.org",
       "category": "Science",
       "published": "2026-11-28T17:40:01+00:00",
-      "language": "en",
-      "title_ne": "",
-      "summary_ne": ""
+      "language": "ne",
+      "title_ne": "भूमिसँग जोडिएको सिकाइले परम्परागत खाद्य ज्ञान र सीप पुनर्जीवित गर्दै",
+      "summary_ne": "खाना कहाँबाट आउँछ र कसरी उत्पादन हुन्छ भन्ने ज्ञानबारे एउटा पुरानो सर्वेक्षणले बहस सुरु गरेको थियो। नयाँ छलफलले मानिसहरूलाई खाद्य उत्पादन, खेतीपाती र परम्परागत खाद्य ज्ञानबारे कति जानकारी छ भन्ने प्रश्न उठाएको छ।",
+      "category_ne": "विज्ञान"
     },
     {
       "title": "Plant-inspired adhesive joins tiny blood vessels without stitches",
@@ -117,9 +125,10 @@
       "source": "Phys.org",
       "category": "Biology",
       "published": "2026-11-28T17:00:01+00:00",
-      "language": "en",
-      "title_ne": "",
-      "summary_ne": ""
+      "language": "ne",
+      "title_ne": "बिरुवाबाट प्रेरित टाँसिने पदार्थले साना रक्तनली जोड्न सहयोग गर्न सक्छ",
+      "summary_ne": "बिरुवाको जराबाट प्रेरित नयाँ टाँसिने पदार्थले अत्यन्त साना रक्तनली जोड्ने वैकल्पिक उपाय दिन सक्छ। मुसामा गरिएको परीक्षणमा यसले जोड्ने औसत समय घटाएको र रक्तनलीभित्र रगत बग्ने बाटो तुलनात्मक रूपमा सहज राखेको अनुसन्धानले जनाएको छ।",
+      "category_ne": "जीवविज्ञान"
     },
     {
       "title": "Snapping shrimp without their 'helmets' show signs of disorientation after a blast from a nearby neighbor",
@@ -128,9 +137,10 @@
       "source": "Phys.org",
       "category": "Science",
       "published": "2026-11-28T16:00:01+00:00",
-      "language": "en",
-      "title_ne": "",
-      "summary_ne": ""
+      "language": "ne",
+      "title_ne": "विशेष सुरक्षा आवरण नभएका पिस्तौल झिंगामा छिमेकीको धक्काबाट अस्थायी अन्योल देखियो",
+      "summary_ne": "पिस्तौल झिंगाले आफ्नो ठूलो चिम्टा छिटो बन्द गर्दा पानीमा शक्तिशाली सूक्ष्म बुलबुला र दबाबको तरङ्ग सिर्जना गर्छ। नयाँ अध्ययनले यस्तो दबाबको प्रभावबाट बचाउने प्राकृतिक सुरक्षा संरचनाको भूमिकाबारे अनुसन्धान गरेको छ।",
+      "category_ne": "विज्ञान"
     },
     {
       "title": "New agent framework facilitates biological database retrieval and integration",
@@ -892,5 +902,5 @@
       "summary_ne": ""
     }
   ],
-  "note": "English articles are collected from their original English RSS publishers. Nepali articles are collected directly from Nepali language RSS search results. Nepali articles are not machine translated. Read full stories at their original publishers."
+  "note": "नेपाली शीर्षक र सारांश नेपालीमा सम्पादन गरिएका छन्। बाँकी समाचारका लागि news.py ले अर्को GitHub Actions रनमा नेपाली अनुवाद भर्ने प्रयास गर्नेछ। अनुवाद उपलब्ध नभए मूल शीर्षक र सारांश सुरक्षित रहनेछन्।"
 }
