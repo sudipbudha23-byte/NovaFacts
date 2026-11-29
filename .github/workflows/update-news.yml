@@ -1,0 +1,39 @@
+name: Update NovaFacts News
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 1,7,13,19 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novafacts-news-update
+  cancel-in-progress: false
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate and validate news.json
+        run: |
+          python news.py
+          python -m json.tool news.json > /dev/null
+      - name: Commit updated news.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          if git diff --cached --quiet; then
+            echo "No news changes to commit."
+          else
+            git commit -m "Update NovaFacts news"
+            git push
+          fi
