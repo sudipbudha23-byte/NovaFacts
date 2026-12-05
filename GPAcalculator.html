@@ -2,9 +2,35 @@
 <html lang="ne"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f6f8">
+<meta name="description" content="नेपाल GPA Calculator: NovaFacts मा कक्षा १–१२ का विद्यार्थीका लागि GPA, grade र percentage अनुमान गर्नुहोस्। NEB GPA calculator, subject-wise marks र grade table सहितको निःशुल्क नेपाली grade calculator।">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://novafacts.pages.dev/GPAcalculator.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ne_NP">
+<meta property="og:site_name" content="NovaFacts">
+<meta property="og:title" content="नेपाल GPA Calculator | NEB Grade Calculator - NovaFacts">
+<meta property="og:description" content="कक्षा १–१२ का लागि GPA, grade र percentage अनुमान गर्ने निःशुल्क नेपाली GPA calculator।">
+<meta property="og:url" content="https://novafacts.pages.dev/GPAcalculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="नेपाल GPA Calculator | NovaFacts">
+<meta name="twitter:description" content="नेपाली विद्यार्थीका लागि GPA, grade र percentage calculator।">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"NovaFacts Nepal GPA Calculator",
+  "alternateName":["नेपाल GPA Calculator","NEB Grade Calculator","GPA Calculator Nepal"],
+  "url":"https://novafacts.pages.dev/GPAcalculator.html",
+  "applicationCategory":"EducationalApplication",
+  "operatingSystem":"Any",
+  "inLanguage":["ne","en"],
+  "description":"कक्षा १–१२ का विद्यार्थीका लागि विषयगत प्राप्ताङ्कबाट GPA र percentage अनुमान गर्ने नेपाली grade calculator।",
+  "isPartOf":{"@type":"WebSite","name":"NovaFacts","url":"https://novafacts.pages.dev/"}
+}
+</script>
 <script>
 (()=>{const key="novafacts_gpa_refresh_count",tokenKey="novafacts_study_token";const go=()=>location.replace("/Learn%20Study/register.html?gpa=1&next="+encodeURIComponent("/GPAcalculator.html"));const token=localStorage.getItem(tokenKey);if(token){fetch("/api/study-auth",{method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",body:JSON.stringify({action:"verify",token})}).then(r=>r.json()).then(x=>{if(x&&x.ok&&x.user){sessionStorage.removeItem(key);return}localStorage.removeItem(tokenKey);localStorage.removeItem("novafacts_study_logged_in");localStorage.removeItem("novafacts_study_user");check()}).catch(()=>check())}else check();function check(){const nav=performance.getEntriesByType("navigation")[0];if(nav&&nav.type==="reload"){const n=(Number(sessionStorage.getItem(key))||0)+1;sessionStorage.setItem(key,String(n));if(n>12)go()}}})();
-</script><title>GPA Calculator | NovaFacts</title>
+</script><title>नेपाल GPA Calculator | NEB Grade Calculator - NovaFacts</title>
 <link rel="stylesheet" href="mobile-nav.css"><script defer src="mobile-nav.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#202a36;font:15px Arial,sans-serif;line-height:1.5}
@@ -144,7 +170,7 @@ section.panel:last-of-type tbody tr:nth-child(8) td:nth-child(2){color:#8b5360}
 </style></head><body>
 <header><div class="brand">NovaFacts <small>GPA & Grade Calculator</small></div><strong>नेपाल 🇳🇵</strong></header>
 <main>
-<section class="panel"><h1>GPA Calculator</h1><p>कक्षा छान्नुहोस्, पूर्णाङ्क सेट गर्नुहोस् अनि प्रत्येक विषयको प्राप्ताङ्क लेख्नुहोस्।</p></section>
+<section class="panel"><h1>नेपाल GPA Calculator</h1><p>NovaFacts को निःशुल्क GPA Calculator प्रयोग गरेर कक्षा १–१२ का विषयगत प्राप्ताङ्कबाट GPA, grade र percentage अनुमान गर्नुहोस्। यो नेपाली विद्यार्थीका लागि बनाइएको NEB grade calculator हो; आधिकारिक नतिजाका लागि आफ्नो विद्यालय वा NEB को grade sheet नै मान्य हुन्छ।</p></section>
 <section class="panel"><h2>१. विद्यार्थी विवरण</h2><div class="grid">
 <div class="field"><label for="studentName">विद्यार्थीको नाम</label><input id="studentName" placeholder="यहाँ नाम लेख्नुहोस्"></div>
 <div class="field"><label for="classLevel">कक्षा छान्नुहोस्</label><select id="classLevel"></select></div>
