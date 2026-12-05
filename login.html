@@ -49,4 +49,6 @@ button.addEventListener("click",async()=>{
  }catch(error){console.error("NovaFacts sign-in:",error);show(error.code==="auth/unauthorized-domain"?"यो वेबसाइट Firebase मा Authorized domains मा थपिएको छैन। Firebase Console मा novafacts.pages.dev थप्नुहोस्।":error.message||"लगइन हुन सकेन। फेरि प्रयास गर्नुहोस्।","error");button.disabled=false;}
 });
 try{const result=await getRedirectResult(auth);if(result?.user){button.disabled=true;await finishLogin(result.user);}}catch(error){console.error("NovaFacts redirect sign-in:",error);show(error.message||"Google लगइन पूरा हुन सकेन।","error");button.disabled=false;}
-</script></body></html>
+</script>
+<script src="/ads-system.js" defer></script>
+</body></html>
