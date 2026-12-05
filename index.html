@@ -1681,7 +1681,7 @@ input:focus-visible {
   <div class="side-group">
     <a class="side-link active" href="index.html"><span class="side-icon">⌂</span><span class="side-label">Home</span></a>
     <a class="side-link" href="#latest"><span class="side-icon">▤</span><span class="side-label">Latest News</span></a>
-    <a class="side-link" href="#quiz"><span class="side-icon">✎</span><span class="side-label">Quiz</span></a>
+    <a class="side-link" href="Learn%20Study/virtual-labs.html"><span class="side-icon">🔬</span><span class="side-label">Science Lab</span></a>
   </div>
 
   <div class="side-group">
@@ -1697,7 +1697,7 @@ input:focus-visible {
     <a class="side-link" href="GPAcalculator.html"><span class="side-icon">▦</span><span class="side-label">GPA Calculator</span></a>
     <a class="side-link" href="Periodic%20Table.html"><span class="side-icon">⚛</span><span class="side-label">Periodic Table</span></a>
     <a class="side-link question-bank-link" href="question-bank.html"><span class="side-icon">✦</span><span class="side-label">Exam Question Generator</span></a>
-    <a class="side-link" href="#quiz"><span class="side-icon">☑</span><span class="side-label">Knowledge Quiz</span></a>
+    <a class="side-link" href="Learn%20Study/virtual-labs.html"><span class="side-icon">🔬</span><span class="side-label">Science Lab</span></a>
   </div>
 
   <div class="side-group">
@@ -1744,7 +1744,7 @@ input:focus-visible {
     </p>
     <div class="welcome-actions">
       <a href="#latest" class="primary-button">Explore Latest News →</a>
-      <a href="quiz.html" class="secondary-button">Try Knowledge Quiz →</a>
+      <a href="Learn%20Study/virtual-labs.html" class="secondary-button">🔬 Science Lab →</a><a href="Learn%20Study/index.html" class="secondary-button">📚 Student Study →</a>
       <a href="question-bank.html" class="primary-button question-bank-cta">✦ Exam Question Generator</a>
     </div>
     </div>
@@ -1757,8 +1757,8 @@ input:focus-visible {
   </section>
 
   <section class="mobile-learning-links" aria-label="Learning sections">
-    <a href="Learn%20Study/index.html"><span>📚</span><strong>Study</strong><small>Notes & learning</small></a>
-    <a href="Code%20Study.html"><span>💻</span><strong>Coding Study</strong><small>Learn to code</small></a>
+    <a href="Learn%20Study/virtual-labs.html"><span>🔬</span><strong>Science Lab</strong><small>Interactive experiments</small></a>
+    <a href="Learn%20Study/index.html"><span>📚</span><strong>Student Study</strong><small>Courses, tools & learning</small></a>
   </section>
 
   <!-- HILLTOP ADS -->
@@ -1780,19 +1780,8 @@ input:focus-visible {
     <div class="empty-message">Loading NovaFacts articles...</div>
   </div>
 
-  <!-- QUIZ -->
-  <section class="quiz-panel" id="quiz">
-    <h2>🧠 Test Your Knowledge</h2>
-    <p>Try a quick science question.</p>
-    <div class="quiz-question" id="quizQuestion"></div>
-    <div id="quizOptions"></div>
-    <div id="quiz-result" aria-live="polite"></div>
-    <button class="primary-button" id="nextQuestion" style="margin-top:12px">
-      Next Question →
-    </button>
-  </section>
-
-  <!-- FOOTER -->
+  <!-- Homepage quiz removed; use the dedicated quiz page if needed. -->
+<!-- FOOTER -->
   <footer class="footer">
     <div class="footer-links">
       <a href="about.html">About</a>
@@ -1815,7 +1804,7 @@ input:focus-visible {
     <a class="tool-link" href="GPAcalculator.html"><span>🎓</span><span>GPA Calculator</span></a>
     <a class="tool-link" href="Periodic%20Table.html"><span>⚛️</span><span>Periodic Table / आवर्त सारणी</span></a>
     <a class="tool-link question-bank-tool" href="question-bank.html"><span>✦</span><span>Exam Question Generator</span></a>
-    <a class="tool-link" href="quiz.html"><span>🧠</span><span>Knowledge Quiz</span></a>
+    <a class="tool-link" href="Learn%20Study/virtual-labs.html"><span>🔬</span><span>Science Lab</span></a>
     <a class="tool-link" href="about.html"><span>🌐</span><span>About NovaFacts</span></a>
     <a class="tool-link" href="my-information.html"><span>🌐</span><span>Our Information</span></a>
   </section>
@@ -1845,7 +1834,7 @@ input:focus-visible {
   <a class="mobile-nav-link mobile-coding-link" href="Code%20Study.html"><span>💻</span><span>Computer</span></a>
   <a class="mobile-nav-link dashboard-nav-link" href="dashboard.html"><span>📊</span><span>Dashboard</span></a>
   <a class="mobile-nav-link mobile-study-link" href="Learn%20Study/index.html"><span>📚</span><span>Study</span></a>
-  <a class="mobile-nav-link" href="quiz.html"><span>🧠</span><span>Quiz</span></a>
+  <a class="mobile-nav-link" href="Learn%20Study/virtual-labs.html"><span>🔬</span><span>Science Lab</span></a>
 </nav>
 
 <script>
@@ -2102,87 +2091,7 @@ document.getElementById("searchForm").addEventListener("submit", event => {
 });
 
 
-/* =====================================
-   KNOWLEDGE QUIZ
-===================================== */
-
-const questions = [
-  {
-    question:"Which planet is known as the Red Planet?",
-    options:["Earth","Mars","Jupiter","Venus"],
-    answer:1
-  },
-  {
-    question:"Which star is closest to Earth?",
-    options:["Sirius","Polaris","The Sun","Vega"],
-    answer:2
-  },
-  {
-    question:"What does AI stand for?",
-    options:[
-      "Automatic Internet",
-      "Artificial Intelligence",
-      "Advanced Information",
-      "Applied Innovation"
-    ],
-    answer:1
-  },
-  {
-    question:"Which particle has a negative electric charge?",
-    options:["Proton","Neutron","Electron","Photon"],
-    answer:2
-  },
-  {
-    question:"What is the center of our Solar System?",
-    options:["Earth","The Moon","The Sun","Mars"],
-    answer:2
-  }
-];
-
-let questionIndex = 0;
-let answered = false;
-
-function showQuestion() {
-  const item = questions[questionIndex];
-
-  answered = false;
-
-  document.getElementById("quizQuestion").textContent =
-    (questionIndex + 1) + ". " + item.question;
-
-  document.getElementById("quiz-result").textContent = "";
-
-  const optionsBox = document.getElementById("quizOptions");
-  optionsBox.innerHTML = "";
-
-  item.options.forEach((option, index) => {
-    const button = document.createElement("button");
-
-    button.className = "quiz-option";
-    button.textContent = option;
-
-    button.addEventListener("click", () => {
-      if (answered) return;
-
-      answered = true;
-
-      document.getElementById("quiz-result").textContent =
-        index === item.answer
-          ? "Correct! Great work. ✓"
-          : "Not quite. Correct answer: " + item.options[item.answer];
-
-      optionsBox.querySelectorAll("button").forEach(optionButton => {
-        optionButton.disabled = true;
-      });
-    });
-
-    optionsBox.appendChild(button);
-  });
-}
-
-document.getElementById("nextQuestion").addEventListener("click", () => {
-  questionIndex = (questionIndex + 1) % questions.length;
-  showQuestion();
+/* Homepage quiz removed; dedicated quiz.html remains unchanged. */
 });
 
 showQuestion();
