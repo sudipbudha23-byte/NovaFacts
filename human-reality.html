@@ -737,7 +737,8 @@ footer a:hover {
         rgba(35,5,80,.55)
       ),
       url("logo1.png")
-      center center / cover no-repeat fixed;
+      center center / cover no-repeat;
+    background-attachment: scroll;
   }
 
   nav {
@@ -816,16 +817,18 @@ footer a:hover {
     padding: 30px 17px;
   }
 
+  /* Keep chat controls above the shared mobile bottom navigation. */
   #nova-chat-button {
     width: 55px;
     height: 55px;
     right: 15px;
-    bottom: 15px;
+    bottom: calc(102px + env(safe-area-inset-bottom));
   }
 
   #nova-chat {
     right: 12px;
-    bottom: 82px;
+    bottom: calc(166px + env(safe-area-inset-bottom));
+    max-height: min(70vh, 560px);
   }
 }
 
