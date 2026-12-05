@@ -24,6 +24,17 @@ footer{text-align:center;color:#758092;font-size:12px;padding:20px}
 @media(max-width:560px){.choice-grid{grid-template-columns:1fr}main{width:calc(100% - 20px);margin:12px auto 35px}.panel{padding:13px}.grid{grid-template-columns:1fr;gap:5px}.apply-fields{grid-template-columns:1fr 1fr}.mark-grid{gap:7px}.mark-box{padding:8px}.subject{padding:10px}.subject-title{align-items:flex-start}.subject-title input{min-height:42px}.subject-title button{padding:8px}.result-grid{grid-template-columns:1fr 1fr}.result-card:last-child{grid-column:1/-1}h1{font-size:22px}}
 @media print{header,.buttons,button{display:none!important}body{background:white}.panel{break-inside:avoid;border:1px solid #bbb}}
 
+/* Prominent GPA action placed immediately above the result cards */
+.calculate-hero{width:100%;min-height:66px;margin:0 0 13px;padding:10px 17px;display:flex;align-items:center;gap:13px;text-align:left;border:0;border-radius:14px;background:linear-gradient(105deg,#315bd6 0%,#7650c8 55%,#a34fbb 100%);color:#fff;box-shadow:0 8px 20px #5b56c43b;transition:transform .18s,box-shadow .18s,filter .18s}
+.calculate-hero:hover{transform:translateY(-2px);filter:saturate(1.12);box-shadow:0 12px 25px #5b56c44d}
+.calculate-hero:active{transform:scale(.99)}
+.calculate-hero .calc-icon{width:39px;height:39px;display:grid;place-items:center;flex:0 0 39px;border-radius:12px;background:#ffffff25;font-size:23px}
+.calculate-hero strong,.calculate-hero small{display:block}
+.calculate-hero strong{font-size:17px;letter-spacing:.1px;color:#fff}
+.calculate-hero small{margin-top:2px;font-size:10px;font-weight:500;color:#f0edff}
+.calculate-hero .calc-arrow{margin-left:auto;font-size:25px;font-weight:400;color:#fff}
+@media(max-width:560px){.calculate-hero{min-height:62px;padding:9px 13px;border-radius:12px}.calculate-hero .calc-icon{width:35px;height:35px;flex-basis:35px;font-size:20px}.calculate-hero strong{font-size:16px}.calculate-hero small{font-size:9px}}
+
 /* NovaFacts GPA — compact, colourful, polished responsive UI */
 :root{--ink:#202b45;--muted:#71809a;--line:#e5eaf3;--blue:#4169d8;--violet:#7954c8;--teal:#159b91;--gold:#d49a32}
 body{background:linear-gradient(145deg,#f5f7ff 0%,#f8faff 48%,#f4fbfa 100%);color:var(--ink);font-size:13px;line-height:1.45}
@@ -96,10 +107,10 @@ footer{font-size:10px;color:#9aa4b6;padding:14px}
 <div class="subject-picker"><b>आफ्ना विषयमा टिक लगाउनुहोस्</b><p class="hint">नपढ्ने विषयको टिक हटाउनुहोस्।</p><div id="subjectChoices" class="choice-grid"></div></div><div id="subjects"></div><div class="buttons"><button type="button" id="addSubject">＋ विषय थप्नुहोस्</button><button type="button" id="resetSubjects">विषय सूची फेरि राख्नुहोस्</button></div>
 <p class="hint">प्रत्येक विषयमा थ्योरी र प्र्याक्टिकलको प्राप्ताङ्क मात्र लेख्नुहोस्। माथिको पूर्णाङ्क सबै विषयमा लागू हुन्छ। प्र्याक्टिकल नभएको विषयमा ० राख्नुहोस्।</p>
 </section>
-<section class="panel"><h2>३. नतिजा</h2><div class="result-grid">
+<section class="panel"><h2>३. नतिजा</h2><button class="calculate-hero" type="button" id="calculate"><span class="calc-icon">✦</span><span><strong>Calculate GPA</strong><small>तपाईंको GPA र नतिजा हेर्नुहोस्</small></span><span class="calc-arrow">→</span></button><div class="result-grid">
 <div class="result-card">GPA (अनुमान)<strong id="gpa">—</strong></div><div class="result-card">कुल प्रतिशत<strong id="percent">—</strong></div><div class="result-card">विषय संख्या<strong id="count">०</strong></div></div>
 <div class="message" id="message">प्रत्येक विषयको थ्योरी र प्र्याक्टिकल प्राप्ताङ्क भरेर Calculate थिच्नुहोस्।</div>
-<div class="buttons"><button class="primary" type="button" id="calculate">GPA निकाल्नुहोस्</button><button type="button" id="print">Print / PDF</button><button type="button" id="resetAll">सबै मेटाउनुहोस्</button></div></section>
+<div class="buttons"><button type="button" id="print">Print / PDF</button><button type="button" id="resetAll">सबै मेटाउनुहोस्</button></div></section>
 <section class="panel"><h2>विषयगत नतिजा</h2><div style="overflow-x:auto"><table><thead><tr><th>विषय</th><th>थ्योरी</th><th>प्र्याक्टिकल</th><th>कुल</th><th>प्रतिशत</th><th>ग्रेड</th></tr></thead><tbody id="report"><tr><td colspan="6">नतिजा निकालिएपछि यहाँ देखिन्छ।</td></tr></tbody></table></div></section>
 <section class="panel"><h2>ग्रेड तालिका</h2><div style="overflow-x:auto"><table><thead><tr><th>प्रतिशत</th><th>ग्रेड</th><th>Grade Point</th></tr></thead><tbody>
 <tr><td>९०% वा बढी</td><td>A+</td><td>4.0</td></tr><tr><td>८०% देखि ९०% भन्दा कम</td><td>A</td><td>3.6</td></tr><tr><td>७०% देखि ८०% भन्दा कम</td><td>B+</td><td>3.2</td></tr><tr><td>६०% देखि ७०% भन्दा कम</td><td>B</td><td>2.8</td></tr><tr><td>५०% देखि ६०% भन्दा कम</td><td>C+</td><td>2.4</td></tr><tr><td>४०% देखि ५०% भन्दा कम</td><td>C</td><td>2.0</td></tr><tr><td>३५% देखि ४०% भन्दा कम</td><td>D</td><td>1.6</td></tr><tr><td>३५% भन्दा कम</td><td>NG</td><td>—</td></tr>
