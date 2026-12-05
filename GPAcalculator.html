@@ -1,74 +1,50 @@
 <!DOCTYPE html>
-<html lang="ne">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f6f8">
-<title>GPA Calculator | NovaFacts</title>
-<meta name="description" content="NovaFacts GPA and grade calculator for Classes 1 to 12 in Nepal.">
-<link rel="stylesheet" href="mobile-nav.css">
-<script defer src="mobile-nav.js"></script>
-<script defer src="Learn Study/study-session.js"></script>
+<html lang="ne"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6f8"><title>GPA Calculator | NovaFacts</title>
+<link rel="stylesheet" href="mobile-nav.css"><script defer src="mobile-nav.js"></script><script defer src="Learn Study/study-session.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#202938;font:15px Arial,sans-serif;line-height:1.5}
-header{background:#fff;border-bottom:1px solid #dfe4ea;padding:14px max(4%,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:700;font-size:20px;color:#172b4d}.brand small{display:block;font-size:12px;font-weight:400;color:#64748b}
-main{width:min(94%,900px);margin:24px auto 50px}.intro,.panel{background:#fff;border:1px solid #dfe4ea;border-radius:10px;padding:20px;margin-bottom:16px}
-h1{font-size:26px;margin:0 0 6px}h2{font-size:18px;margin:0 0 16px}p{margin:5px 0;color:#5b6573}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}input,select{width:100%;padding:10px 11px;border:1px solid #cbd5df;border-radius:6px;background:#fff;color:#202938;font:inherit;min-height:42px}
-.field{margin-bottom:12px}.subject{border:1px solid #dfe4ea;border-radius:8px;padding:14px;margin:10px 0}.subject-head{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}.subject-head input{font-weight:700;max-width:65%}.subject-fields{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:10px}
-button{border:1px solid #b9c4d0;background:#f8fafc;border-radius:6px;padding:10px 14px;font-weight:700;cursor:pointer;color:#243247}
-button.primary{background:#2457a6;color:white;border-color:#2457a6}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.result{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.result article{background:#f7f9fc;border:1px solid #e1e7ee;border-radius:8px;padding:14px;text-align:center}.result strong{display:block;font-size:25px;margin-top:4px}
-.note{font-size:12px;color:#64748b}.warn{padding:10px;background:#fff8e6;border:1px solid #f0d99c;border-radius:7px;color:#70551b;margin-top:12px}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border-bottom:1px solid #e2e8f0;padding:9px}th{background:#f7f9fc}
-footer{text-align:center;padding:20px;color:#667085;font-size:12px}
-@media(max-width:650px){main{margin:14px auto 35px}.grid{grid-template-columns:1fr}.subject-fields{grid-template-columns:1fr 1fr}.result{grid-template-columns:1fr 1fr}.result article:last-child{grid-column:1/-1}.intro,.panel{padding:15px}h1{font-size:22px}}
-</style>
-</head>
-<body>
-<header><div class="brand">NovaFacts <small>Student GPA & Grade Calculator</small></div><strong>नेपाल 🇳🇵</strong></header>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#202a36;font:15px Arial,sans-serif;line-height:1.5}
+header{background:#fff;border-bottom:1px solid #e1e5ea;padding:13px max(4%,calc((100% - 920px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-weight:700;font-size:20px}.brand small{display:block;font-size:12px;color:#687384;font-weight:400}
+main{width:min(94%,850px);margin:18px auto 45px}.panel{background:#fff;border:1px solid #e0e5eb;border-radius:9px;padding:17px;margin-bottom:14px}
+h1{font-size:24px;margin:0 0 5px}h2{font-size:18px;margin:0 0 13px}p{color:#5f6b79;margin:4px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{margin-bottom:10px}label{display:block;font-weight:700;font-size:13px;margin-bottom:5px}.hint{font-size:12px;color:#697586}
+input,select{width:100%;min-width:0;min-height:44px;border:1px solid #cbd3dd;border-radius:6px;padding:10px;background:white;color:#202a36;font:inherit}
+.apply-box{background:#f8fafc;border:1px solid #dfe5eb;border-radius:8px;padding:13px;margin-bottom:14px}.apply-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.subject{border:1px solid #dce2e9;border-radius:8px;padding:13px;margin:11px 0}.subject-title{display:flex;align-items:center;gap:8px;margin-bottom:11px}.subject-title input{font-weight:700;flex:1}.subject-title button{flex:0 0 auto}
+.mark-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mark-box{background:#fafbfd;border:1px solid #e6eaf0;border-radius:7px;padding:10px}.mark-box label{font-size:12px}.total-line{display:flex;justify-content:space-between;gap:8px;padding-top:10px;margin-top:10px;border-top:1px solid #e5e9ef;font-size:13px}
+button{border:1px solid #c5ced8;background:#f8fafc;color:#253244;border-radius:6px;padding:10px 13px;font:inherit;font-weight:700;cursor:pointer;min-height:42px}button.primary{background:#2457a6;border-color:#2457a6;color:#fff}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.result-card{background:#f8fafc;border:1px solid #e3e8ee;border-radius:7px;text-align:center;padding:12px}.result-card strong{display:block;font-size:23px;margin-top:3px}
+.message{background:#f8fafc;border:1px solid #e2e7ed;padding:10px;border-radius:7px;margin-top:12px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;border-bottom:1px solid #e5e9ef;padding:9px}th{background:#f7f9fb}
+footer{text-align:center;color:#758092;font-size:12px;padding:20px}
+@media(max-width:560px){main{width:calc(100% - 20px);margin:12px auto 35px}.panel{padding:13px}.grid{grid-template-columns:1fr;gap:5px}.apply-fields{grid-template-columns:1fr 1fr}.mark-grid{gap:7px}.mark-box{padding:8px}.subject{padding:10px}.subject-title{align-items:flex-start}.subject-title input{min-height:42px}.subject-title button{padding:8px}.result-grid{grid-template-columns:1fr 1fr}.result-card:last-child{grid-column:1/-1}h1{font-size:22px}}
+@media print{header,.buttons,button{display:none!important}body{background:white}.panel{break-inside:avoid;border:1px solid #bbb}}
+</style></head><body>
+<header><div class="brand">NovaFacts <small>GPA & Grade Calculator</small></div><strong>नेपाल 🇳🇵</strong></header>
 <main>
-<section class="intro"><h1>GPA Calculator</h1><p>कक्षा १ देखि १२ सम्मका विषय, पूर्णाङ्क र प्राप्ताङ्क राखेर ग्रेड तथा GPA को अनुमान निकाल्नुहोस्।</p></section>
-<section class="panel">
-<h2>विद्यार्थी विवरण</h2>
-<div class="grid">
-<div class="field"><label for="studentName">विद्यार्थीको नाम</label><input id="studentName" placeholder="नाम लेख्नुहोस्"></div>
-<div class="field"><label for="classLevel">कक्षा</label><select id="classLevel"></select></div>
-<div class="field" id="streamWrap"><label for="stream">संकाय / विषय समूह</label><select id="stream"><option value="science">Science</option><option value="management">Management</option><option value="humanities">Humanities</option><option value="education">Education</option><option value="law">Law</option></select></div>
-<div class="field"><label for="term">परीक्षा / शैक्षिक सत्र (वैकल्पिक)</label><input id="term" placeholder="जस्तै: वार्षिक परीक्षा २०८३"></div>
-</div>
-<p class="note">विषय सूची विद्यालय/स्थानीय पाठ्यक्रमअनुसार फरक हुन सक्छ। विषयको नाम सम्पादन गर्न वा नयाँ विषय थप्न सक्नुहुन्छ।</p>
+<section class="panel"><h1>GPA Calculator</h1><p>कक्षा छान्नुहोस्, पूर्णाङ्क सेट गर्नुहोस् अनि प्रत्येक विषयको प्राप्ताङ्क लेख्नुहोस्।</p></section>
+<section class="panel"><h2>१. विद्यार्थी विवरण</h2><div class="grid">
+<div class="field"><label for="studentName">विद्यार्थीको नाम</label><input id="studentName" placeholder="यहाँ नाम लेख्नुहोस्"></div>
+<div class="field"><label for="classLevel">कक्षा छान्नुहोस्</label><select id="classLevel"></select></div>
+<div class="field" id="streamWrap"><label for="stream">संकाय / समूह</label><select id="stream"><option value="science">Science</option><option value="management">Management</option><option value="humanities">Humanities</option><option value="education">Education</option><option value="law">Law</option></select></div>
+<div class="field"><label for="term">परीक्षा / वर्ष (वैकल्पिक)</label><input id="term" placeholder="जस्तै: वार्षिक परीक्षा"></div></div></section>
+<section class="panel"><h2>२. सबै विषयको पूर्णाङ्क एकैपटक राख्नुहोस्</h2>
+<div class="apply-box"><p><b>सबै विषयमा लागू हुने पूर्णाङ्क</b></p><p class="hint">थ्योरी र प्र्याक्टिकलको पूर्णाङ्क यहाँ राख्नुहोस्। सबै विषयमा लागू हुन्छ।</p>
+<div class="apply-fields"><div class="field"><label for="allTheoryFull">थ्योरी पूर्णाङ्क</label><input id="allTheoryFull" type="number" min="0" value="75"></div><div class="field"><label for="allPracticalFull">प्र्याक्टिकल पूर्णाङ्क</label><input id="allPracticalFull" type="number" min="0" value="25"></div></div>
+<button type="button" id="applyAll">सबै विषयमा लागू गर्नुहोस्</button></div>
+<div id="subjects"></div><div class="buttons"><button type="button" id="addSubject">＋ विषय थप्नुहोस्</button><button type="button" id="resetSubjects">विषय सूची फेरि राख्नुहोस्</button></div>
+<p class="hint">प्रत्येक विषयमा थ्योरी र प्र्याक्टिकलको प्राप्ताङ्क मात्र लेख्नुहोस्। माथिको पूर्णाङ्क सबै विषयमा लागू हुन्छ। प्र्याक्टिकल नभएको विषयमा ० राख्नुहोस्।</p>
 </section>
-<section class="panel">
-<h2>विषय र पूर्णाङ्क</h2>
-<div id="subjects"></div>
-<div class="buttons"><button type="button" id="addSubject">＋ विषय थप्नुहोस्</button><button type="button" id="resetSubjects">विषय पुनःलोड</button></div>
-<p class="note">हरेक विषयमा प्राप्ताङ्क, पूर्णाङ्क र Credit Hour भर्नुहोस्। पूर्णाङ्क विषयअनुसार फरक राख्न सकिन्छ। Credit Hour थाहा नभए विद्यालयको grade sheet हेर्नुहोस्; सामान्य अनुमानका लागि १ राखिएको छ।</p>
-</section>
-<section class="panel">
-<h2>नतिजा</h2>
-<div class="result">
-<article>GPA (अनुमान)<strong id="gpa">—</strong></article>
-<article>कुल प्रतिशत<strong id="percent">—</strong></article>
-<article>विषय संख्या<strong id="count">0</strong></article>
-</div>
-<div id="message" class="warn">सबै विषयका प्राप्ताङ्क भरेर Calculate थिच्नुहोस्।</div>
-<div class="buttons"><button class="primary" type="button" id="calculate">GPA Calculate</button><button type="button" id="print">Print / Save PDF</button><button type="button" id="resetAll">सबै Reset</button></div>
-</section>
-<section class="panel">
-<h2>विषयगत नतिजा</h2>
-<div style="overflow-x:auto"><table><thead><tr><th>विषय</th><th>प्राप्ताङ्क</th><th>पूर्णाङ्क</th><th>प्रतिशत</th><th>ग्रेड</th><th>Grade Point</th></tr></thead><tbody id="report"><tr><td colspan="6">अहिलेसम्म नतिजा छैन।</td></tr></tbody></table></div>
-</section>
-<section class="panel">
-<h2>ग्रेड निर्धारण तालिका</h2>
-<div style="overflow-x:auto"><table><thead><tr><th>प्रतिशत</th><th>ग्रेड</th><th>Grade Point</th><th>व्याख्या</th></tr></thead><tbody>
-<tr><td>९०% वा बढी</td><td>A+</td><td>4.0</td><td>सर्वोत्तम</td></tr><tr><td>८०% देखि ९०% भन्दा कम</td><td>A</td><td>3.6</td><td>अत्युत्तम</td></tr><tr><td>७०% देखि ८०% भन्दा कम</td><td>B+</td><td>3.2</td><td>उत्कृष्ट</td></tr><tr><td>६०% देखि ७०% भन्दा कम</td><td>B</td><td>2.8</td><td>उत्तम</td></tr><tr><td>५०% देखि ६०% भन्दा कम</td><td>C+</td><td>2.4</td><td>सन्तोषजनक</td></tr><tr><td>४०% देखि ५०% भन्दा कम</td><td>C</td><td>2.0</td><td>ग्राह्य</td></tr><tr><td>३५% देखि ४०% भन्दा कम</td><td>D</td><td>1.6</td><td>आधारभूत</td></tr><tr><td>३५% भन्दा कम</td><td>NG</td><td>—</td><td>अवर्गीकृत</td></tr>
-</tbody></table></div>
-<p class="note">यो २०८३ को Letter Grading Directive मा प्रकाशित ग्रेड सीमामा आधारित छ। GPA लाई credit-hour weighted अनुमानका रूपमा देखाइन्छ; विद्यालय/NEB को आधिकारिक grade sheet नै अन्तिम प्रमाण हो।</p>
-</section>
-</main>
-<footer>© <span id="year"></span> NovaFacts · Student Tools</footer>
+<section class="panel"><h2>३. नतिजा</h2><div class="result-grid">
+<div class="result-card">GPA (अनुमान)<strong id="gpa">—</strong></div><div class="result-card">कुल प्रतिशत<strong id="percent">—</strong></div><div class="result-card">विषय संख्या<strong id="count">०</strong></div></div>
+<div class="message" id="message">प्रत्येक विषयको थ्योरी र प्र्याक्टिकल प्राप्ताङ्क भरेर Calculate थिच्नुहोस्।</div>
+<div class="buttons"><button class="primary" type="button" id="calculate">GPA निकाल्नुहोस्</button><button type="button" id="print">Print / PDF</button><button type="button" id="resetAll">सबै मेटाउनुहोस्</button></div></section>
+<section class="panel"><h2>विषयगत नतिजा</h2><div style="overflow-x:auto"><table><thead><tr><th>विषय</th><th>थ्योरी</th><th>प्र्याक्टिकल</th><th>कुल</th><th>प्रतिशत</th><th>ग्रेड</th></tr></thead><tbody id="report"><tr><td colspan="6">नतिजा निकालिएपछि यहाँ देखिन्छ।</td></tr></tbody></table></div></section>
+<section class="panel"><h2>ग्रेड तालिका</h2><div style="overflow-x:auto"><table><thead><tr><th>प्रतिशत</th><th>ग्रेड</th><th>Grade Point</th></tr></thead><tbody>
+<tr><td>९०% वा बढी</td><td>A+</td><td>4.0</td></tr><tr><td>८०% देखि ९०% भन्दा कम</td><td>A</td><td>3.6</td></tr><tr><td>७०% देखि ८०% भन्दा कम</td><td>B+</td><td>3.2</td></tr><tr><td>६०% देखि ७०% भन्दा कम</td><td>B</td><td>2.8</td></tr><tr><td>५०% देखि ६०% भन्दा कम</td><td>C+</td><td>2.4</td></tr><tr><td>४०% देखि ५०% भन्दा कम</td><td>C</td><td>2.0</td></tr><tr><td>३५% देखि ४०% भन्दा कम</td><td>D</td><td>1.6</td></tr><tr><td>३५% भन्दा कम</td><td>NG</td><td>—</td></tr>
+</tbody></table></div><p class="hint">यो साधारण अनुमान हो। कक्षा, विषय, practical weighting तथा आधिकारिक परीक्षा निकायका नियम फरक हुन सक्छन्। अन्तिम नतिजा आधिकारिक grade sheet अनुसार हुन्छ।</p></section>
+</main><footer>© <span id="year"></span> NovaFacts</footer>
 <script>
 const presets={
 1:["नेपाली","English","गणित","मेरो सेरोफेरो","सिर्जनात्मक कला"],
@@ -97,14 +73,20 @@ law:["नेपाली","English","Social Studies and Life Skills","Legal Stud
 const grades=[{min:90,g:"A+",p:4},{min:80,g:"A",p:3.6},{min:70,g:"B+",p:3.2},{min:60,g:"B",p:2.8},{min:50,g:"C+",p:2.4},{min:40,g:"C",p:2},{min:35,g:"D",p:1.6},{min:0,g:"NG",p:null}];
 const $=id=>document.getElementById(id);let rows=[];
 for(let n=1;n<=12;n++)$("classLevel").add(new Option("कक्षा "+n,String(n)));
-function names(){let c=+$("classLevel").value,s=$("stream").value;return Array.isArray(presets[c])?presets[c]:presets[c][s]||presets[c].science}
-function resetSubjects(){rows=names().map((name)=>({name,mark:"",full:"100",credit:"1"}));render();clearResult()}
-function render(){const root=$("subjects");root.innerHTML="";rows.forEach((r,i)=>{const el=document.createElement("div");el.className="subject";el.innerHTML='<div class="subject-head"><input aria-label="विषयको नाम" data-i="'+i+'" data-k="name" value="'+esc(r.name)+'"><button type="button" data-remove="'+i+'">हटाउनुहोस्</button></div><div class="subject-fields"><div><label>प्राप्ताङ्क</label><input type="number" min="0" step="any" data-i="'+i+'" data-k="mark" value="'+esc(r.mark)+'" placeholder="0"></div><div><label>पूर्णाङ्क</label><input type="number" min="0.01" step="any" data-i="'+i+'" data-k="full" value="'+esc(r.full)+'"></div><div><label>Credit Hour</label><input type="number" min="0.01" step="any" data-i="'+i+'" data-k="credit" value="'+esc(r.credit)+'"></div><div><label>ग्रेड</label><input readonly value="Calculate पछि" aria-label="ग्रेड"></div></div>';root.appendChild(el)});root.querySelectorAll("[data-i]").forEach(x=>x.addEventListener("input",()=>{rows[+x.dataset.i][x.dataset.k]=x.value;clearResult()}));root.querySelectorAll("[data-remove]").forEach(x=>x.addEventListener("click",()=>{rows.splice(+x.dataset.remove,1);render();clearResult()}))}
+function subjectNames(){let c=+$("classLevel").value,s=$("stream").value;return Array.isArray(presets[c])?presets[c]:(presets[c][s]||presets[c].science)}
+function resetSubjects(){rows=subjectNames().map(name=>({name,theory:"",practical:""}));render();clearResult()}
+function render(){const root=$("subjects");root.innerHTML="";rows.forEach((r,i)=>{const el=document.createElement("div");el.className="subject";el.innerHTML='<div class="subject-title"><input aria-label="विषयको नाम" data-i="'+i+'" data-k="name" value="'+esc(r.name)+'"><button type="button" data-remove="'+i+'">हटाउनुहोस्</button></div><div class="mark-grid"><div class="mark-box"><label>थ्योरीमा कति अंक आयो?</label><input type="number" min="0" step="any" inputmode="decimal" placeholder="जस्तै: ६०" data-i="'+i+'" data-k="theory" value="'+esc(r.theory)+'"></div><div class="mark-box"><label>प्र्याक्टिकलमा कति अंक आयो?</label><input type="number" min="0" step="any" inputmode="decimal" placeholder="जस्तै: २०" data-i="'+i+'" data-k="practical" value="'+esc(r.practical)+'"></div></div><div class="total-line"><span>यस विषयको जम्मा प्राप्ताङ्क</span><b id="subjectTotal'+i+'">—</b></div>';root.appendChild(el)});
+root.querySelectorAll("[data-i]").forEach(x=>x.addEventListener("input",()=>{rows[+x.dataset.i][x.dataset.k]=x.value;clearResult()}));root.querySelectorAll("[data-remove]").forEach(x=>x.addEventListener("click",()=>{rows.splice(+x.dataset.remove,1);render();clearResult()}))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function clearResult(){$("gpa").textContent="—";$("percent").textContent="—";$("count").textContent="0";$("message").textContent="सबै विषयका प्राप्ताङ्क भरेर Calculate थिच्नुहोस्।";$("report").innerHTML='<tr><td colspan="6">अहिलेसम्म नतिजा छैन।</td></tr>'}
-function calculate(){if(!rows.length){$("message").textContent="कम्तीमा एउटा विषय राख्नुहोस्।";return}let weighted=0,credits=0,total=0,max=0,ng=false,results=[];for(const r of rows){let m=Number(r.mark),f=Number(r.full),c=Number(r.credit);if(r.mark===""||!Number.isFinite(m)||!Number.isFinite(f)||!Number.isFinite(c)||f<=0||c<=0||m<0||m>f){$("message").textContent="सबै विषयको प्राप्ताङ्क, पूर्णाङ्क र Credit Hour सही भर्नुहोस्।";return}let pct=m/f*100,g=grades.find(x=>pct>=x.min);if(g.p===null)ng=true;else{weighted+=g.p*c;credits+=c}total+=m;max+=f;results.push({name:r.name,mark:m,full:f,pct,g:g.g,p:g.p})}
-$("gpa").textContent=ng?"NG":(weighted/credits).toFixed(2);$("percent").textContent=(total/max*100).toFixed(2)+"%";$("count").textContent=rows.length;$("message").textContent=ng?"कम्तीमा एउटा विषय NG भएकाले GPA देखाइएको छैन। यो गणना अनुमान हो; आधिकारिक नतिजा grade sheet अनुसार हुन्छ।":"ग्रेड र credit-hour weighted GPA को अनुमान तयार भयो।";$("report").innerHTML="";results.forEach(r=>{const tr=document.createElement("tr");[r.name,r.mark,r.full,r.pct.toFixed(2)+"%",r.g,r.p===null?"—":r.p.toFixed(1)].forEach(v=>{let td=document.createElement("td");td.textContent=v;tr.appendChild(td)});$("report").appendChild(tr)})}
-$("classLevel").addEventListener("change",()=>{$("streamWrap").style.display=+$("classLevel").value>=11?"block":"none";resetSubjects()});$("stream").addEventListener("change",resetSubjects);$("addSubject").addEventListener("click",()=>{rows.push({name:"नयाँ विषय",mark:"",full:"100",credit:"1"});render();clearResult()});$("resetSubjects").addEventListener("click",resetSubjects);$("calculate").addEventListener("click",calculate);$("print").addEventListener("click",()=>window.print());$("resetAll").addEventListener("click",()=>{$("studentName").value="";$("term").value="";resetSubjects()});$("year").textContent=new Date().getFullYear();$("streamWrap").style.display="none";resetSubjects();
-</script>
-<script src="ads-system.js" defer></script>
-</body></html>
+function fullMarks(){return {theory:Number($("allTheoryFull").value),practical:Number($("allPracticalFull").value)}}
+function clearResult(){$("gpa").textContent="—";$("percent").textContent="—";$("count").textContent="०";$("message").textContent="प्रत्येक विषयको थ्योरी र प्र्याक्टिकल प्राप्ताङ्क भरेर Calculate थिच्नुहोस्।";$("report").innerHTML='<tr><td colspan="6">नतिजा निकालिएपछि यहाँ देखिन्छ।</td></tr>'}
+function calculate(){if(!rows.length){$("message").textContent="कम्तीमा एउटा विषय राख्नुहोस्।";return}const f=fullMarks();if(f.theory<0||f.practical<0||f.theory+f.practical<=0||!Number.isFinite(f.theory+f.practical)){$("message").textContent="माथि थ्योरी र प्र्याक्टिकलको पूर्णाङ्क सही राख्नुहोस्।";return}
+let totalObt=0,totalFull=0,gpSum=0,ng=false,results=[];
+for(const r of rows){const t=r.theory===""?0:Number(r.theory),p=r.practical===""?0:Number(r.practical);if(!Number.isFinite(t)||!Number.isFinite(p)||t<0||p<0||t>f.theory||p>f.practical){$("message").textContent="कुनै विषयको प्राप्ताङ्क तोकिएको पूर्णाङ्कभन्दा बढी वा गलत छ। कृपया फेरि जाँच्नुहोस्।";return}
+const got=t+p,full=f.theory+f.practical,pct=got/full*100,g=grades.find(x=>pct>=x.min);if(g.p===null)ng=true;else gpSum+=g.p;totalObt+=got;totalFull+=full;results.push({name:r.name,t,p,got,pct,g:g.g})}
+$("gpa").textContent=ng?"NG":(gpSum/rows.length).toFixed(2);$("percent").textContent=(totalObt/totalFull*100).toFixed(2)+"%";$("count").textContent=String(rows.length);$("message").textContent="थ्योरी र प्र्याक्टिकल दुवैको प्राप्ताङ्क जोडेर विषयगत नतिजा निकालिएको छ। GPA अनुमानित हो।";$("report").innerHTML="";
+results.forEach(r=>{const tr=document.createElement("tr");[r.name,r.t,r.p,r.got,r.pct.toFixed(2)+"%",r.g].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});$("report").appendChild(tr)})}
+$("classLevel").addEventListener("change",()=>{$("streamWrap").style.display=+$("classLevel").value>=11?"block":"none";resetSubjects()});$("stream").addEventListener("change",resetSubjects);
+$("applyAll").addEventListener("click",()=>{const f=fullMarks();if(f.theory<0||f.practical<0||f.theory+f.practical<=0||!Number.isFinite(f.theory+f.practical)){alert("थ्योरी र प्र्याक्टिकलको पूर्णाङ्क सही राख्नुहोस्।");return}clearResult();$("message").textContent="सबै विषयमा थ्योरी "+f.theory+" र प्र्याक्टिकल "+f.practical+" पूर्णाङ्क लागू भयो।"});
+$("addSubject").addEventListener("click",()=>{rows.push({name:"नयाँ विषय",theory:"",practical:""});render();clearResult()});$("resetSubjects").addEventListener("click",resetSubjects);$("calculate").addEventListener("click",calculate);$("print").addEventListener("click",()=>window.print());$("resetAll").addEventListener("click",()=>{$("studentName").value="";$("term").value="";$("allTheoryFull").value=75;$("allPracticalFull").value=25;resetSubjects()});$("year").textContent=new Date().getFullYear();$("streamWrap").style.display="none";resetSubjects();
+</script><script src="ads-system.js" defer></script></body></html>
