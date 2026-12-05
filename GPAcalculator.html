@@ -23,6 +23,63 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;b
 footer{text-align:center;color:#758092;font-size:12px;padding:20px}
 @media(max-width:560px){.choice-grid{grid-template-columns:1fr}main{width:calc(100% - 20px);margin:12px auto 35px}.panel{padding:13px}.grid{grid-template-columns:1fr;gap:5px}.apply-fields{grid-template-columns:1fr 1fr}.mark-grid{gap:7px}.mark-box{padding:8px}.subject{padding:10px}.subject-title{align-items:flex-start}.subject-title input{min-height:42px}.subject-title button{padding:8px}.result-grid{grid-template-columns:1fr 1fr}.result-card:last-child{grid-column:1/-1}h1{font-size:22px}}
 @media print{header,.buttons,button{display:none!important}body{background:white}.panel{break-inside:avoid;border:1px solid #bbb}}
+
+/* NovaFacts GPA — compact, colourful, polished responsive UI */
+:root{--ink:#202b45;--muted:#71809a;--line:#e5eaf3;--blue:#4169d8;--violet:#7954c8;--teal:#159b91;--gold:#d49a32}
+body{background:linear-gradient(145deg,#f5f7ff 0%,#f8faff 48%,#f4fbfa 100%);color:var(--ink);font-size:13px;line-height:1.45}
+header{padding:9px max(4%,calc((100% - 920px)/2));background:#ffffffeb;backdrop-filter:blur(12px);border-bottom:1px solid #e8ecf5}
+.brand{font-size:17px;letter-spacing:-.4px;color:#334b9c}.brand small{font-size:10px;color:#8490a6}
+header strong{font-size:11px;color:#bd8427;background:#fff7e7;border:1px solid #f2e2bd;padding:5px 9px;border-radius:20px}
+main{width:min(94%,790px);margin:13px auto 30px}
+.panel{background:#ffffffed;border:1px solid #e7eaf4;border-radius:13px;padding:13px;margin-bottom:10px;box-shadow:0 5px 18px #263a6610}
+h1{font-size:20px;letter-spacing:-.6px;color:#344eaa;margin:0 0 3px}
+h2{font-size:14px;letter-spacing:-.2px;color:#5363b5;margin:0 0 9px}
+p{font-size:12px;color:#74819a;margin:3px 0}
+.grid{gap:8px}.field{margin-bottom:7px}
+label{font-size:11px;color:#53617b;margin-bottom:4px}
+.hint{font-size:10px;color:#8994a8}
+input,select{min-height:36px;padding:7px 9px;border:1px solid #dce3ef;border-radius:8px;font-size:12px;background:#fbfcff;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus{outline:none;border-color:#7189e5;box-shadow:0 0 0 3px #7189e51c;background:#fff}
+.apply-box{padding:10px;border-radius:10px;background:linear-gradient(120deg,#f2f6ff,#f5f1ff);border:1px solid #e1e7fb;margin-bottom:10px}
+.apply-box p b{color:#5265bd;font-size:12px}.apply-fields{gap:8px}
+button{min-height:33px;padding:7px 10px;border-radius:8px;font-size:11px;border-color:#dce3f1;background:#f7f9ff;color:#53628a;transition:transform .16s,box-shadow .16s,filter .16s}
+button:hover{transform:translateY(-1px);box-shadow:0 4px 12px #334b9c18}
+button.primary{background:linear-gradient(115deg,#4267d5,#7957c9);border:0;color:#fff;box-shadow:0 5px 13px #5368c333}
+.subject{padding:9px;margin:8px 0;border:1px solid #e4e8f2;border-left:3px solid var(--subject-color,#7185d8);border-radius:10px;background:linear-gradient(110deg,var(--subject-bg,#fafbff),#fff 78%)}
+.subject-title{gap:6px;margin-bottom:7px}.subject-title input{font-size:12px;font-weight:700;color:var(--subject-color,#435caa);min-height:33px}
+.subject-title button{min-height:29px;padding:5px 8px;font-size:10px;color:#c15c65;background:#fff7f7;border-color:#f4dddd}
+.mark-grid{gap:7px}.mark-box{padding:7px;border-radius:8px;background:#ffffffb8;border-color:#e8ebf3}
+.mark-box label{font-size:10px;color:#65718a}.mark-box input{min-height:32px;font-size:12px}
+.total-line{padding-top:6px;margin-top:7px;font-size:11px;border-color:#e9edf5}.total-line span{color:#77849a}.total-line b{color:#159b83}
+.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+.subject-choice{display:flex;align-items:center;gap:6px;min-height:31px;padding:5px 7px;border:1px solid #e5e9f3;border-radius:8px;background:var(--bg,#f7f8ff);font-size:10px;color:var(--c,#5364a8);cursor:pointer}
+.subject-choice input{width:13px;height:13px;min-height:0;margin:0;accent-color:var(--c,#5364a8)}
+.result-grid{gap:7px}.result-card{padding:9px;border-radius:10px;background:linear-gradient(145deg,#f4f6ff,#fff);border:1px solid #e5e9f5;color:#71809a;font-size:10px}
+.result-card:nth-child(1){background:linear-gradient(145deg,#edf1ff,#fff);color:#5867bd}
+.result-card:nth-child(2){background:linear-gradient(145deg,#eafaf6,#fff);color:#168c7d}
+.result-card:nth-child(3){background:linear-gradient(145deg,#fff6e8,#fff);color:#b7832b}
+.result-card strong{font-size:21px;margin-top:2px;color:#344b9c}
+.message{padding:8px 10px;border-radius:8px;background:#f4f7ff;border-color:#e3e9fa;color:#63739b;font-size:11px}
+table{font-size:11px}td,th{padding:7px 8px}th{background:#f0f3ff;color:#5968ae}td{color:#58647b}
+footer{font-size:10px;color:#9aa4b6;padding:14px}
+@media(max-width:560px){
+ main{width:calc(100% - 16px);margin:9px auto 24px}.panel{padding:10px;border-radius:11px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .grid .field{min-width:0}.grid input,.grid select{font-size:11px}
+ .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .subject-choice{font-size:10px;min-height:30px;padding:5px}
+ .apply-fields{grid-template-columns:1fr 1fr;gap:6px}
+ .mark-grid{grid-template-columns:1fr 1fr;gap:6px}
+ .result-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .result-card{padding:7px 4px;font-size:9px}.result-card strong{font-size:18px}
+ .result-card:last-child{grid-column:auto}
+ .buttons{gap:6px}.buttons button{flex:1 1 auto}
+ h1{font-size:19px}h2{font-size:13px}
+}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.choice-grid{grid-template-columns:1fr 1fr}.result-card strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media print{body{background:#fff}.panel{box-shadow:none}}
+
 </style></head><body>
 <header><div class="brand">NovaFacts <small>GPA & Grade Calculator</small></div><strong>नेपाल 🇳🇵</strong></header>
 <main>
