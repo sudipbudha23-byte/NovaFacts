@@ -243,6 +243,88 @@ body{background:var(--nf-paper);color:#202642}
 @media(max-width:1100px){.workspace-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.top{align-items:center}.top-heading{min-width:0}.top-subtitle{display:none}.profile{gap:7px}.top-user-label{display:none}.country-chip{padding:7px 9px}.profile strong#studyUserName{max-width:100px}.workspace-shortcuts{gap:9px}}
 @media(max-width:480px){.workspace-shortcut{min-height:95px;padding:11px;gap:8px}.shortcut-icon{width:35px;height:35px;flex-basis:35px;border-radius:11px;font-size:19px}.workspace-shortcut strong{font-size:10px}.workspace-shortcut em{font-size:8px}.country-chip{font-size:9px}.profile strong#studyUserName{max-width:75px}}
+
+/* Reference-inspired clean academic dashboard */
+:root{--bg:#f7f7fc;--ink:#28283b;--muted:#85859b;--line:#ececf4;--white:#fff;--blue:#7762d8}
+body{background:#f7f7fb!important;color:#29293a!important}
+.app{background:#f7f7fb!important;grid-template-columns:205px minmax(0,1fr)!important}
+.sidebar{background:#fff!important;border-right:1px solid #eeeef4!important;box-shadow:none!important;padding:24px 13px!important}
+.logo{color:#7762d8!important;font-size:20px!important}.logo span{color:#333348!important}
+.student-profile{background:#faf9ff!important;border:1px solid #eeebfa!important;box-shadow:none!important}
+.student-identity strong{color:#303047!important}.student-identity span{color:#89899c!important}
+.nav-label{color:#a0a0b2!important}.nav a{color:#77778c!important;border-radius:8px!important}
+.nav a:hover,.nav a.active{background:#eeeaff!important;color:#705bd0!important;box-shadow:none!important}
+.main{padding:0 25px 36px!important}.top{height:70px!important;border-color:#ededf3!important}
+.top h1{font-size:19px!important;color:#29293a!important}.top-subtitle{color:#9999aa!important}
+.profile{color:#66667a!important}.profile strong#studyUserName{color:#343449!important}
+.country-chip{background:#f1efff!important;color:#5e50b4!important;border-color:#e5e0ff!important}
+.avatar{background:#e9e4ff!important;color:#6656c4!important}
+.profile-dropdown{background:#fff!important;color:#333!important;border-color:#eceaf4!important}
+.profile-dropdown-head{background:#f5f2ff!important}.profile-dropdown-head strong,.profile-option{color:#38384c!important}
+.profile-dropdown-head>span{color:#77778b!important}.profile-dropdown-footer{border-color:#eee!important}
+.profile-dropdown-footer button{background:#f0edff!important;color:#5d4db5!important;border-color:#ded8ff!important}
+.reference-dashboard{max-width:1400px;margin:0 auto 22px;display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:22px;align-items:start}
+.reference-main-column,.reference-side-column{min-width:0}
+.reference-section-heading{display:flex;align-items:end;justify-content:space-between;margin:4px 0 13px}
+.reference-section-heading small{font-size:8px;letter-spacing:1.4px;font-weight:900;color:#8b7ad9}
+.reference-section-heading h2{font-size:18px;letter-spacing:-.35px;color:#303047;margin:5px 0 0}
+.reference-section-heading>a{font-size:10px;color:#7664cf;font-weight:800}
+.reference-course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.reference-course{position:relative;min-height:145px;border-radius:13px;padding:13px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;overflow:hidden;box-shadow:0 5px 15px #34345a0b;transition:transform .2s,box-shadow .2s}
+.reference-course:hover{transform:translateY(-3px);box-shadow:0 12px 25px #34345a18}
+.course-geography{background:#fff0e5;border:1px solid #ffe2cc}.course-code{background:#f0eaff;border:1px solid #e3d8ff}.course-photo{background:#e7f3ff;border:1px solid #d8eaff}
+.reference-course-art{width:48px;height:48px;display:grid;place-items:center;background:#ffffffb8;border-radius:12px;font-size:26px;color:#6956c5}
+.course-code .reference-course-art{font-size:29px}
+.reference-course strong{font-size:11px;color:#303047}.reference-course small{font-size:9px;color:#77778c;margin-top:-8px}
+.course-arrow{position:absolute;right:12px;bottom:12px;width:23px;height:23px;display:grid;place-items:center;background:#fff9;border-radius:7px;color:#6554c2;font-weight:900}
+.my-course-heading{margin-top:25px}
+.reference-course-list{background:#fff;border:1px solid #ededf4;border-radius:13px;padding:4px 14px;box-shadow:0 5px 18px #33334a08}
+.reference-course-list>a{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #f0f0f5;min-width:0}
+.reference-course-list>a:last-child{border-bottom:0}
+.reference-list-icon{width:34px;height:34px;flex:0 0 34px;border-radius:9px;display:grid;place-items:center;font-size:16px}
+.reference-list-icon.lilac{background:#f0eaff;color:#755fd0}.reference-list-icon.blue{background:#e7f3ff;color:#4c91d2}.reference-list-icon.pink{background:#ffedf4;color:#d16c9a}.reference-list-icon.orange{background:#fff1e4;color:#d48b45}.reference-list-icon.green{background:#e8f7ef;color:#4caa7d}
+.reference-course-list>a>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
+.reference-course-list strong{font-size:10px;color:#38384d}.reference-course-list small{font-size:8px;color:#9696a8}
+.reference-course-list em{font-size:9px;font-style:normal;color:#7563cf;font-weight:800}
+.reference-side-column{display:grid;gap:12px}
+.reference-profile-card,.reference-calendar-card,.reference-progress-card{background:#fff;border:1px solid #ededf4;border-radius:13px;padding:15px;box-shadow:0 5px 18px #33334a08}
+.reference-profile-card{display:flex;align-items:center;flex-direction:column;text-align:center;gap:5px;padding:18px}
+.reference-profile-avatar{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f1d9b6,#e5b5a1);color:#654d75;font-size:22px;font-weight:900;border:3px solid #fff;box-shadow:0 2px 9px #51416b20}
+.reference-profile-card strong{font-size:11px;color:#303047}.reference-profile-card>small{font-size:8px;color:#9696a8}
+.reference-country{font-size:9px;font-weight:800;color:#6e5bc5;background:#f1eeff;padding:5px 9px;border-radius:20px;margin-top:3px}
+.reference-widget-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.reference-widget-heading strong{font-size:11px;color:#333349}.reference-widget-heading span{font-size:14px;color:#8b79d6}
+.reference-calendar-month{font-size:9px;font-weight:800;color:#6b5bc1;margin-bottom:9px}
+.reference-calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.reference-calendar-grid span{font-size:8px;color:#85859a;padding:5px 0;border-radius:6px}
+.reference-calendar-grid span.weekday{font-size:7px;color:#aaaabd;font-weight:900}
+.reference-calendar-grid span.today{background:#7764d3;color:#fff;font-weight:900}
+.reference-progress-card>a{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid #f1f0f5}
+.reference-progress-card>a>i{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#f1edff;color:#7661d1;font-style:normal}
+.reference-progress-card>a>span{display:grid;gap:3px;flex:1;min-width:0}
+.reference-progress-card>a strong{font-size:9px;color:#39394d}.reference-progress-card>a small{font-size:8px;color:#9999aa}.reference-progress-card>a>b{color:#8b7ad1}
+.student-home-greeting{background:#fff;border:1px solid #ededf4;border-radius:13px;padding:16px 18px;margin:0 auto 18px;max-width:1400px}
+.student-home-greeting h2{color:#303047!important}.student-home-greeting p{color:#89899c!important}
+.workspace-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.workspace-shortcut{background:#fff!important;border:1px solid #ededf4!important;box-shadow:0 4px 14px #34345a0a!important;border-radius:12px!important;min-height:88px;padding:12px!important}
+.workspace-shortcut:hover{border-color:#cfc5ff!important;box-shadow:0 9px 20px #51419a12!important}
+.shortcut-icon{background:#f0edff!important;color:#7662cf!important;width:36px;height:36px;flex-basis:36px}
+.workspace-shortcut small{color:#8c7bd3!important}.workspace-shortcut strong{color:#343449!important}.workspace-shortcut em{color:#9292a4!important}.workspace-shortcut>b{color:#806ed0!important}
+.game-hub{background:#fff!important;border:1px solid #ededf4!important;box-shadow:0 7px 22px #33334a0b!important}
+.game-welcome h2,.game-card h3,.game-stat strong{color:#333349!important}.game-welcome p,.game-card p,.game-stat small{color:#85859a!important}
+.game-stat,.game-card{background:#fff!important;border-color:#ededf4!important;box-shadow:none!important}
+.game-stat>span{color:#8b7bd1!important}.game-cta{background:#7662d1!important;color:#fff!important}
+.rank-card{background:#f1edff!important;border-color:#e6e0ff!important}.rank-card h3{color:#39364f!important}.rank-card p,.rank-card small{color:#77718e!important}
+.subject-grid a,.activity-grid>div,.recent-row{background:#faf9ff!important;border-color:#efedf7!important}
+.subject-grid span,.recent-copy strong{color:#38384d!important}.subject-grid small,.recent-copy small{color:#9292a4!important}
+.banner{background:linear-gradient(110deg,#7967d6,#a18ee8)!important;border:0!important;box-shadow:0 10px 25px #7866d522!important}
+.banner h2,.banner p{color:#fff!important}.white-btn{background:#fff!important;color:#6958c1!important}
+.panel,.right-panel{background:#fff!important;border:1px solid #ededf4!important;color:#333!important}
+.panel-head h2,.right-panel h3{color:#333349!important}.lesson,.exam{background:#fff!important;border-color:#ededf4!important;color:#333!important}
+.lesson h3,.exam-top{color:#38384d!important}.lesson p,.exam small{color:#9292a4!important}
+@media(max-width:1120px){.reference-dashboard{grid-template-columns:minmax(0,1fr) 230px;gap:14px}.workspace-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.app{grid-template-columns:1fr!important}.sidebar{position:relative;height:auto;min-height:0;padding:12px 14px!important}.reference-dashboard{grid-template-columns:1fr}.reference-side-column{grid-template-columns:repeat(2,minmax(0,1fr))}.reference-progress-card{grid-column:1/-1}.main{padding:0 15px 28px!important}}
+@media(max-width:560px){.reference-course-grid{grid-template-columns:1fr}.reference-course{min-height:112px}.reference-side-column{grid-template-columns:1fr}.reference-progress-card{grid-column:auto}.workspace-shortcuts{grid-template-columns:1fr 1fr}.main{padding:0 11px 24px!important}.top{gap:8px}.top h1{font-size:16px!important}.profile strong#studyUserName{max-width:80px}}
 </style>
 
 <link rel="stylesheet" href="../mobile-nav.css">
@@ -295,6 +377,29 @@ body{background:var(--nf-paper);color:#202642}
  <a class="workspace-shortcut lab-shortcut" href="virtual-labs.html"><span class="shortcut-icon">⚗</span><span><small>HANDS-ON LEARNING</small><strong>Virtual Labs</strong><em>Explore interactive experiments</em></span><b>↗</b></a>
  <a class="workspace-shortcut paper-shortcut" href="../question-bank.html"><span class="shortcut-icon">▤</span><span><small>EXAM PREPARATION</small><strong>Question Paper Generator</strong><em>Build practice papers</em></span><b>↗</b></a>
  <a class="workspace-shortcut ai-shortcut" href="../AI-Learning.html"><span class="shortcut-icon">✧</span><span><small>SMART STUDY</small><strong>AI Study Assistant</strong><em>Learn concepts step by step</em></span><b>↗</b></a>
+</section>
+<section class="reference-dashboard" aria-label="Study overview inspired by the reference design">
+ <div class="reference-main-column">
+  <div class="reference-section-heading"><div><small>LEARN SOMETHING NEW</small><h2>New Courses</h2></div><a href="#lessons">View all</a></div>
+  <div class="reference-course-grid">
+   <a class="reference-course course-geography" href="../index.html"><span class="reference-course-art">🌍</span><strong>Science & Space</strong><small>Explore discoveries</small><span class="course-arrow">↗</span></a>
+   <a class="reference-course course-code" href="../AI-Learning.html"><span class="reference-course-art">⌘</span><strong>AI & Technology</strong><small>Learn new skills</small><span class="course-arrow">↗</span></a>
+   <a class="reference-course course-photo" href="virtual-labs.html"><span class="reference-course-art">🧪</span><strong>Virtual Labs</strong><small>Interactive science</small><span class="course-arrow">↗</span></a>
+  </div>
+  <div class="reference-section-heading my-course-heading"><div><small>YOUR LEARNING LIBRARY</small><h2>My Courses & Tools</h2></div><a href="#lessons">View all</a></div>
+  <div class="reference-course-list">
+   <a href="../Periodic%20Table.html"><span class="reference-list-icon lilac">⚛</span><span><strong>Periodic Table Explorer</strong><small>Chemistry · 118 elements</small></span><em>Open</em></a>
+   <a href="virtual-labs.html"><span class="reference-list-icon blue">⚗</span><span><strong>Virtual Science Labs</strong><small>Physics · Chemistry · Biology</small></span><em>Explore</em></a>
+   <a href="../quiz.html"><span class="reference-list-icon pink">✦</span><span><strong>Quiz Center</strong><small>Practice by subject</small></span><em>Start</em></a>
+   <a href="../question-bank.html"><span class="reference-list-icon orange">▤</span><span><strong>Question Paper Generator</strong><small>Exam preparation</small></span><em>Create</em></a>
+   <a href="../AI-Learning.html"><span class="reference-list-icon green">✧</span><span><strong>AI Study Assistant</strong><small>Concepts and explanations</small></span><em>Learn</em></a>
+  </div>
+ </div>
+ <aside class="reference-side-column">
+  <div class="reference-profile-card"><div class="reference-profile-avatar" id="referenceProfileAvatar">S</div><strong id="referenceProfileName">Student</strong><small id="referenceProfileClass">NovaFacts Student</small><span class="reference-country">🇳🇵 Nepal</span></div>
+  <div class="reference-calendar-card"><div class="reference-widget-heading"><strong>Study Calendar</strong><span>📅</span></div><div class="reference-calendar-month" id="referenceCalendarMonth"></div><div class="reference-calendar-grid" id="referenceCalendarGrid"></div></div>
+  <div class="reference-progress-card"><div class="reference-widget-heading"><strong>Learning Progress</strong><span>↗</span></div><a href="../quiz.html"><i>✦</i><span><strong>Quiz practice</strong><small>Build your knowledge</small></span><b>›</b></a><a href="virtual-labs.html"><i>⚗</i><span><strong>Virtual experiments</strong><small>Explore science concepts</small></span><b>›</b></a><a href="../question-bank.html"><i>▤</i><span><strong>Exam preparation</strong><small>Practice question papers</small></span><b>›</b></a></div>
+ </aside>
 </section>
 <section class="student-home-greeting" aria-label="Student welcome"><div><small>WELCOME TO NOVAFACTS STUDY</small><h2>Hi, <span id="homeStudentName">Student</span> 👋</h2><p>What would you like to learn today?</p></div><span class="student-notice" aria-label="Notifications">♧</span></section>
 <section class="course-discovery" aria-label="Course discovery">
@@ -455,7 +560,23 @@ document.querySelectorAll("[data-student-avatar]").forEach(btn=>btn.addEventList
   refreshStudentProfile();
 }));
 refreshStudentProfile();
-window.addEventListener("storage",event=>{if(event.key==="novafacts_study_user")refreshStudentProfile()});
+function renderReferenceCalendar(){
+ const month=document.getElementById("referenceCalendarMonth"),grid=document.getElementById("referenceCalendarGrid");if(!month||!grid)return;
+ const now=new Date(),year=now.getFullYear(),m=now.getMonth();month.textContent=now.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+ const labels=["S","M","T","W","T","F","S"];grid.replaceChildren();
+ labels.forEach(v=>{const s=document.createElement("span");s.className="weekday";s.textContent=v;grid.append(s)});
+ const first=new Date(year,m,1).getDay(),count=new Date(year,m+1,0).getDate();
+ for(let i=0;i<first;i++){const s=document.createElement("span");s.textContent="";grid.append(s)}
+ for(let day=1;day<=count;day++){const s=document.createElement("span");s.textContent=day;if(day===now.getDate())s.className="today";grid.append(s)}
+}
+function refreshReferenceProfile(){
+ let u={};try{u=JSON.parse(localStorage.getItem("novafacts_study_user")||"{}")}catch{}
+ const name=String(u.name||u.fullName||u.full_name||u.email||"Student");
+ const avatar=document.getElementById("referenceProfileAvatar"),label=document.getElementById("referenceProfileName");
+ if(avatar)avatar.textContent=(name.trim()[0]||"S").toUpperCase();if(label)label.textContent=name;
+}
+renderReferenceCalendar();refreshReferenceProfile();
+window.addEventListener("storage",event=>{if(event.key==="novafacts_study_user"){refreshStudentProfile();refreshReferenceProfile()}});
 </script>
 
 <script src="/ads-system.js" defer></script>
