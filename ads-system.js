@@ -119,11 +119,29 @@
 
     // Ensure every page that loads this shared script receives at least one ad slot.
     // Pages with their own placements above keep those placements unchanged.
-    if (!document.querySelector(".nf-ad-slot")) {
+    // A rail slot is intentionally hidden on mobile and narrow screens.
+    // Do not count it as the page's only advertisement.
+    function ensureVisibleAd() {
+      if (document.querySelector(".nf-ad-slot:not(.nf-ad-slot--rail)")) return;
       const main = document.querySelector("main") || document.querySelector(".main-layout") || document.querySelector(".container");
-      const target = main && (main.querySelector("h1") || main.firstElementChild || main);
-      if (target && target.parentNode) after(slot("horizontal", true), target);
-      else document.body.insertBefore(slot("horizontal", true), document.body.firstChild);
+      const footer = document.querySelector("footer");
+      const ad = slot("horizontal", true);
+      if (footer && footer.parentNode) footer.parentNode.insertBefore(ad, footer);
+      else if (main) main.appendChild(ad);
+      else document.body.appendChild(ad);
+    }
+    ensureVisibleAd();
+
+    // Some pages finish rendering after DOMContentLoaded. Re-check after load
+    // and when page scripts replace content, without duplicating an existing slot.
+    if (!window.__nfAdKeepAlive) {
+      window.__nfAdKeepAlive = true;
+      window.addEventListener("load", ensureVisibleAd, { once: true });
+      window.addEventListener("pageshow", ensureVisibleAd);
+      const observer = new MutationObserver(() => {
+        if (!document.querySelector(".nf-ad-slot:not(.nf-ad-slot--rail)")) ensureVisibleAd();
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
