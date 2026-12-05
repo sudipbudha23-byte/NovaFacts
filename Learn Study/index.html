@@ -508,6 +508,11 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
 .reference-profile-card>small{font-size:11px!important;color:#8d8a9d!important}
 .reference-profile-card .reference-country{font-size:10px!important;color:#89869a!important;background:#f5f3fb!important;border-radius:20px!important;padding:5px 10px!important;margin-top:3px!important}
 .profile-coins-card{display:none!important}
+
+/* Explicitly respect hidden on profile image/fallback; prevent duplicate initials below a real photo */
+.reference-profile-card [hidden],.reference-profile-avatar[hidden],.reference-profile-fallback[hidden]{display:none!important}
+.reference-profile-avatar.locked-avatar:not([hidden]){display:block!important}
+.reference-profile-fallback:not([hidden]){display:grid!important}
 </style>
 
 <link rel="stylesheet" href="../mobile-nav.css">
