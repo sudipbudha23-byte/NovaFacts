@@ -202,9 +202,23 @@ body.intro-lock{display:grid;padding:28px;overflow:auto}
  .form-top h1{font-size:24px}
 }
 @media(max-width:360px){.journey-panel.welcome-banner{padding:23px 18px}.welcome-banner h2{font-size:25px}.form-side{padding-left:18px;padding-right:18px}}
+
+/* Compact sign-up/sign-in view when opened from the GPA calculator. */
+html.gpa-auth-compact body{display:grid;place-items:center;min-height:100vh;padding:18px;background:radial-gradient(ellipse at 15% 10%,#344b91 0,transparent 42%),#101a39}
+html.gpa-auth-compact .layout{width:min(440px,100%);min-height:0;display:block;border-radius:22px;overflow:hidden;box-shadow:0 22px 70px #07122f70}
+html.gpa-auth-compact .form-side{padding:30px 28px;display:flex;grid-column:auto;grid-row:auto}
+html.gpa-auth-compact .journey-panel,html.gpa-auth-compact .story,html.gpa-auth-compact .study-video-intro,html.gpa-auth-compact .welcome-intro{display:none!important}
+html.gpa-auth-compact .form-wrap{max-width:100%}
+html.gpa-auth-compact .brand{margin-bottom:18px}
+html.gpa-auth-compact .tabs{grid-template-columns:1fr 1fr}
+html.gpa-auth-compact .footnote{margin-top:14px}
+html.gpa-auth-compact .home{display:none}
+@media(max-width:560px){html.gpa-auth-compact body{padding:14px}html.gpa-auth-compact .layout{width:100%;min-height:0;border-radius:20px}html.gpa-auth-compact .form-side{padding:25px 20px}}
+
 </style>
 </head>
 <body>
+<script>if(new URLSearchParams(location.search).get("gpa")==="1")document.documentElement.classList.add("gpa-auth-compact");</script>
 
 <div class="study-video-intro" id="videoIntro" hidden aria-label="NovaFacts Study welcome video">
   <video id="introVideo" autoplay muted playsinline controls preload="metadata">
@@ -365,6 +379,7 @@ body.intro-lock{display:grid;padding:28px;overflow:auto}
           return;
         }
         localStorage.setItem(TOKEN_KEY, loginResult.token);
+        sessionStorage.removeItem("novafacts_gpa_refresh_count");
         localStorage.setItem(SESSION_KEY, "true");
         localStorage.setItem(USER_KEY, JSON.stringify(loginResult.user));
         $("password").value = "";
@@ -375,6 +390,7 @@ body.intro-lock{display:grid;padding:28px;overflow:auto}
         if (!result.ok) { showMessage(result.error || "Email वा Password मिलेन।", "error"); return; }
         if (!result.token || !result.user) throw new Error("Server ले session token पठाएन।");
         localStorage.setItem(TOKEN_KEY, result.token);
+        sessionStorage.removeItem("novafacts_gpa_refresh_count");
         localStorage.setItem(SESSION_KEY, "true");
         localStorage.setItem(USER_KEY, JSON.stringify(result.user));
         showMessage("Login सफल भयो। Study खोलिँदैछ…", "success");
@@ -407,6 +423,6 @@ body.intro-lock{display:grid;padding:28px;overflow:auto}
 })();
 </script>
 
-<script src="/ads-system.js" defer></script>
+
 </body>
 </html>
