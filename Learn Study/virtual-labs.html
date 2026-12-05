@@ -2,101 +2,63 @@
 <html lang="ne">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f7fa"><title>Virtual Labs | NovaFacts Study</title>
-<meta name="description" content="Hands-on virtual science and mathematics laboratories for NovaFacts Study students.">
+<meta name="theme-color" content="#1477b9">
+<title>Virtual Science Labs | NovaFacts</title>
+<meta name="description" content="Explore interactive science simulations in NovaFacts Study.">
 <link rel="icon" href="../favicon.png">
 <style>
-:root{--bg:#f4f6f8;--ink:#172536;--muted:#69798b;--line:#e5eaf0;--blue:#245f9e;--card:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,Arial,sans-serif}a{color:inherit;text-decoration:none}
-header{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(4%,calc((100% - 1180px)/2));position:sticky;top:0;z-index:3}
-.brand{font-weight:900;letter-spacing:-.5px}.brand span{color:var(--blue)}.back{font-size:13px;color:var(--blue);font-weight:750}
-main{width:min(1180px,92%);margin:35px auto 70px}.intro{margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:1.8px;color:var(--blue);font-weight:850}.intro h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1.8px;line-height:1.1;margin:9px 0}.intro p{max-width:680px;color:var(--muted);margin:0}
-.featured{display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 25px #1725360b;margin:26px 0 35px}.feature-art{min-height:260px;background:radial-gradient(circle at 70% 25%,#e6f3ff,transparent 34%),linear-gradient(135deg,#122b45,#28649b);display:grid;place-items:center;color:white;font-size:clamp(70px,12vw,130px)}.feature-copy{padding:clamp(22px,4vw,38px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.tag{display:inline-flex;padding:5px 9px;border-radius:5px;background:#eaf2fb;color:#245f9e;font-size:10px;letter-spacing:.8px;font-weight:850}.feature-copy h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:13px 0 8px;letter-spacing:-.8px}.feature-copy p{color:var(--muted);margin:0 0 18px}.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-size:12px;color:var(--muted)}.open{background:#1d5d9c;color:white;border-radius:8px;padding:10px 16px;font-weight:800;font-size:12px;display:inline-flex}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 0 14px}.section-head h2{font-size:22px;margin:0;letter-spacing:-.5px}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.lab{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #17253608;transition:transform .2s,box-shadow .2s}.lab:hover{transform:translateY(-4px);box-shadow:0 12px 28px #17253614}.cover{height:145px;display:grid;place-items:center;font-size:58px;background:linear-gradient(135deg,#e9f2fa,#f8fafc)}.lab-body{padding:16px}.lab h3{font-size:17px;line-height:1.25;margin:10px 0 6px}.lab p{font-size:13px;color:var(--muted);margin:0 0 17px;min-height:40px}.lab .meta{padding-top:12px;border-top:1px solid var(--line)}.level{font-weight:750;color:#56677a}.coming{opacity:.82}.coming .open{background:#e9eef4;color:#526477}
-footer{text-align:center;color:#8996a4;font-size:12px;margin-top:38px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured{grid-template-columns:1fr}.feature-art{min-height:190px}}
-@media(max-width:520px){main{width:calc(100% - 28px);margin-top:25px}.grid{grid-template-columns:1fr}.cover{height:155px}.section-head{align-items:start;flex-direction:column}.featured{margin-top:20px}.feature-art{min-height:160px}}
-
-/* NovaFacts Virtual Labs — premium academic portal */
-:root{--bg:#f5f4fa;--ink:#25243a;--muted:#77778e;--line:#e9e6f1;--blue:#7563cf;--card:#fff}
-html{scroll-behavior:smooth}body{min-height:100vh;background:radial-gradient(ellipse at 8% 0%,#e9e4fb 0,transparent 34%),#f7f6fb;color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-header{height:76px;padding:0 max(4%,calc((100% - 1480px)/2));background:#ffffffed;border-bottom:1px solid #e9e6f1;box-shadow:0 5px 24px #37305b08;backdrop-filter:blur(18px)}
-.brand{font-size:18px;letter-spacing:-.6px;color:#27263b}.brand span{color:#7967d5}.brand small{font-size:10px!important;letter-spacing:1.3px!important;color:#89869d!important}
-.back{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid #e8e3f7;border-radius:10px;background:#f6f3ff;color:#6d5ac6;font-size:12px;transition:.2s}
-.back:hover{background:#eee9ff;transform:translateY(-1px)}
-main{width:min(1480px,92%);margin:clamp(35px,5vw,72px) auto 80px}
-.intro{position:relative;padding:clamp(26px,4vw,54px);border:1px solid #e7e1f7;border-radius:24px;background:linear-gradient(115deg,#fff 0%,#f7f4ff 58%,#eeebff 100%);box-shadow:0 18px 55px #51438e0d;overflow:hidden;margin-bottom:22px}
-.intro:after{content:"⚗";position:absolute;right:5%;top:50%;transform:translateY(-50%) rotate(-12deg);font-size:clamp(110px,16vw,210px);color:#806ed1;opacity:.075;pointer-events:none}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #e8e1ff;border-radius:999px;background:#fff;color:#7562cb;font-size:9px;letter-spacing:1.6px;font-weight:900}
-.intro h1{position:relative;z-index:1;font-size:clamp(36px,5vw,66px);line-height:1.04;letter-spacing:-2.6px;margin:17px 0 12px;color:#28263d;font-weight:850}
-.intro p{position:relative;z-index:1;max-width:710px;font-size:clamp(13px,1.1vw,16px);line-height:1.8;color:#77758c;margin:0}
-.lab-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 clamp(30px,4vw,52px)}
-.lab-overview>div{display:flex;align-items:center;gap:12px;padding:15px 18px;background:#fff;border:1px solid #ebe8f2;border-radius:13px;box-shadow:0 6px 20px #38305b08}
-.lab-overview strong{font-size:clamp(20px,2vw,28px);letter-spacing:-1px;color:#7563cf}
-.lab-overview span{font-size:10px;color:#858399;font-weight:650}
-.featured{grid-template-columns:1.02fr 1fr;border:1px solid #e6e1f2;border-radius:20px;box-shadow:0 14px 38px #3d326b12;margin:0 0 clamp(36px,4vw,58px);transition:transform .25s,box-shadow .25s}
-.featured:hover{transform:translateY(-3px);box-shadow:0 22px 48px #3d326b1c}
-.feature-art{min-height:clamp(240px,24vw,360px);background:radial-gradient(circle at 50% 40%,#b8aaf5 0,#7867d0 32%,transparent 68%),linear-gradient(135deg,#29264b,#5546a0);font-size:clamp(90px,12vw,150px)}
-.feature-copy{padding:clamp(25px,4vw,55px)}
-.tag{background:#f0edff;color:#705cc6;border:1px solid #e8e2ff;border-radius:999px;padding:6px 10px;font-size:9px;letter-spacing:1px}
-.feature-copy h2{font-size:clamp(25px,3vw,39px);letter-spacing:-1.2px;color:#29273f;margin:17px 0 11px}
-.feature-copy p{font-size:13px;line-height:1.8;color:#7b798f}
-.meta{font-size:11px;color:#88869b}
-.open{border-radius:9px;background:#7664cf;padding:11px 17px;font-size:11px;box-shadow:0 6px 14px #7664cf26;transition:.2s}
-.open:hover{background:#6250bd;transform:translateY(-1px)}
-.section-head{margin:clamp(32px,4vw,55px) 0 17px}
-.section-head h2{font-size:clamp(21px,2vw,28px);letter-spacing:-.8px;color:#2d2b43;font-weight:800}
-.section-head p{font-size:12px;color:#9290a3}
-.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.lab{border:1px solid #ebe8f2;border-radius:16px;box-shadow:0 7px 22px #38305b09;transition:transform .22s,border-color .22s,box-shadow .22s}
-.lab:hover{transform:translateY(-5px);border-color:#d8cff8;box-shadow:0 17px 35px #38305b15}
-.cover{height:clamp(145px,13vw,190px);font-size:clamp(55px,5vw,76px);background:linear-gradient(145deg,#f0edff,#e9f3ff);position:relative}
-.lab:nth-child(3n+2) .cover{background:linear-gradient(145deg,#e8f4ff,#eff0ff)}
-.lab:nth-child(3n+3) .cover{background:linear-gradient(145deg,#fff0e8,#f7edff)}
-.lab-body{padding:19px}
-.lab h3{font-size:clamp(15px,1.2vw,18px);letter-spacing:-.3px;color:#302e46;margin:12px 0 7px}
-.lab p{font-size:12px;line-height:1.75;color:#858398;min-height:43px}
-.lab .meta{padding-top:14px}
-.level{color:#77738f;font-size:10px}
-.coming{opacity:.9}
-.coming .open{background:#f0eef6;color:#858096;box-shadow:none}
-footer{padding:28px 0;border-top:1px solid #e9e6f1;color:#9996a8;font-size:11px;letter-spacing:.2px}
-@media(min-width:1700px){main{width:min(1560px,90%)}.grid{gap:22px}.lab-body{padding:23px}}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured{grid-template-columns:1fr}.feature-art{min-height:210px}.intro:after{right:2%;opacity:.045}}
-@media(max-width:560px){header{height:64px;padding:0 15px}.brand{font-size:15px}.brand small{display:none}main{width:calc(100% - 26px);margin:24px auto 48px}.intro{padding:25px 20px;border-radius:17px}.intro h1{letter-spacing:-1.6px}.intro:after{font-size:110px;right:-10px}.lab-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lab-overview>div{padding:11px;gap:8px}.lab-overview span{font-size:9px}.grid{grid-template-columns:1fr;gap:13px}.cover{height:155px}.section-head{margin-top:30px}.featured{border-radius:16px}.feature-art{min-height:170px}.feature-copy{padding:22px}.meta{align-items:center}}
+:root{--blue:#1479b9;--blue2:#08649f;--ink:#263746;--muted:#657786;--line:#dce5eb;--bg:#f4f8fb;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+.top{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1240px)/2));position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:#253b4b;letter-spacing:-.5px}.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--blue);color:white;display:grid;place-items:center;font-weight:900}.brand small{font-size:10px;color:#748797;letter-spacing:1px;font-weight:700}
+.back{font-size:13px;color:var(--blue);font-weight:700}
+main{width:min(1240px,94%);margin:28px auto 60px}
+.hero{background:linear-gradient(110deg,#e6f4fc,#f8fcff);border:1px solid #d5e8f4;border-radius:12px;padding:25px 28px;margin-bottom:22px}
+.hero h1{font-size:clamp(25px,4vw,36px);margin:0 0 5px;color:#24465d;letter-spacing:-.8px}.hero p{margin:0;color:#60798a;font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.tabs a{padding:8px 15px;border-radius:5px;background:#fff;border:1px solid var(--line);color:#526878;font-size:13px;font-weight:700}
+.tabs a.active,.tabs a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.section{margin:24px 0 32px}.section-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}.section-head h2{font-size:20px;margin:0;color:#304b5d}.section-head:before{content:"";width:4px;height:23px;border-radius:4px;background:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lab{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden;min-height:205px;transition:border-color .18s,box-shadow .18s,transform .18s}
+.lab:hover{border-color:#8bc3e5;box-shadow:0 7px 20px #1b5e8714;transform:translateY(-2px)}
+.art{height:112px;display:grid;place-items:center;background:#e8f4fb;color:var(--blue);font-size:49px}
+.lab:nth-child(3n+2) .art{background:#edf1fb}.lab:nth-child(3n+3) .art{background:#eef7ed}
+.info{padding:13px 14px;display:flex;flex:1;flex-direction:column}.info h3{font-size:15px;margin:0 0 5px;color:#2c4353}.info p{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}.launch{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:var(--blue);font-size:12px;font-weight:800}.launch span:last-child{font-size:18px}
+.lab.disabled{opacity:.62}.lab.disabled .launch{color:#8998a3}
+footer{text-align:center;color:#8494a0;font-size:11px;padding:24px 0;border-top:1px solid var(--line);margin-top:35px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.top{height:58px;padding:0 14px}.brand{font-size:16px}.brand small{display:none}main{width:calc(100% - 26px);margin:18px auto 40px}.hero{padding:20px 17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{height:100px;font-size:42px}.lab{min-height:190px}.info{padding:11px}.info h3{font-size:14px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}}
 </style>
 <script defer src="study-session.js"></script>
 </head>
 <body>
-<header><a class="brand" href="index.html">NOVA<span>FACTS</span> <small style="font-size:11px;color:#78899b;font-weight:600"> / VIRTUAL LABS</small></a><a class="back" href="index.html">← Study Dashboard</a></header>
+<header class="top"><a class="brand" href="index.html"><span class="brand-mark">N</span><span>NOVAFACTS <small>SCIENCE LABS</small></span></a><a class="back" href="index.html">← Study Dashboard</a></header>
 <main>
-<section class="intro"><div class="eyebrow">LEARN BY DOING · INTERACTIVE SIMULATIONS</div><h1>Virtual Laboratories</h1><p>अनुभव गरेर सिक्नुहोस्। Physics, Chemistry, Biology, Mathematics र Computer Science का प्रयोग तथा simulation एउटै ठाउँमा।</p></section><section class="lab-overview" aria-label="Laboratory overview">
- <div><strong>05</strong><span>Learning areas</span></div><div><strong>16+</strong><span>Lab topics</span></div><div><strong>24/7</strong><span>Learn anytime</span></div><div><strong>100%</strong><span>Browser based</span></div>
-</section>
-<a class="featured" href="virtual-labs/physics/projectile.html"><div class="feature-art" aria-hidden="true">🚀</div><div class="feature-copy"><span class="tag">FEATURED · PHYSICS</span><h2>Projectile Motion Lab</h2><p>प्रक्षेप्यको कोण, प्रारम्भिक गति र गुरुत्वाकर्षण परिवर्तन गरी गति, दूरी र उचाइको सम्बन्ध बुझ्नुहोस्।</p><div class="meta"><span>Difficulty · Beginner</span><span class="open">Open Lab →</span></div></div></a>
-<section><div class="section-head"><div><h2>Physics</h2><p>Motion, energy, electricity and the universe</p></div></div><div class="grid">
-<article class="lab"><div class="cover">🚀</div><div class="lab-body"><span class="tag">PHYSICS</span><h3>Projectile Motion</h3><p>Explore projectile paths and understand how launch conditions affect motion.</p><div class="meta"><span class="level">Beginner</span><a class="open" href="virtual-labs/physics/projectile.html">Open Lab</a></div></div></article>
-<article class="lab"><div class="cover">⚖️</div><div class="lab-body"><span class="tag">PHYSICS · INTERACTIVE</span><h3>Collision Lab</h3><p>Drag two balls, change mass and velocity, and measure momentum and kinetic energy.</p><div class="meta"><span class="level">Beginner</span><a class="open" href="virtual-labs/physics/collision.html">Open Lab</a></div></div></article>
-<article class="lab coming"><div class="cover">🧲</div><div class="lab-body"><span class="tag">PHYSICS</span><h3>Force & Motion</h3><p>Explore Newton's laws, friction and acceleration.</p><div class="meta"><span class="level">Beginner</span><span class="open">Coming soon</span></div></div></article>
-<article class="lab coming"><div class="cover">🕰️</div><div class="lab-body"><span class="tag">PHYSICS</span><h3>Pendulum & Free Fall</h3><p>Investigate oscillation, gravity and falling objects.</p><div class="meta"><span class="level">Beginner</span><span class="open">Coming soon</span></div></div></article>
-<article class="lab coming"><div class="cover">🔌</div><div class="lab-body"><span class="tag">PHYSICS</span><h3>Electric Circuits</h3><p>Connect components and study voltage, current and resistance.</p><div class="meta"><span class="level">Intermediate</span><span class="open">Coming soon</span></div></div></article>
-<article class="lab coming"><div class="cover">〰️</div><div class="lab-body"><span class="tag">PHYSICS</span><h3>Waves, Sound & Light</h3><p>Explore wave motion, reflection, refraction and lenses.</p><div class="meta"><span class="level">Intermediate</span><span class="open">Coming soon</span></div></div></article>
-<article class="lab coming"><div class="cover">🪐</div><div class="lab-body"><span class="tag">PHYSICS</span><h3>Solar System & Universe</h3><p>Explore gravity, orbits, galaxies and cosmic expansion.</p><div class="meta"><span class="level">Advanced</span><span class="open">Coming soon</span></div></div></article>
+<section class="hero"><h1>Virtual Science Labs</h1><p>छानेर प्रयोग खोल्नुहोस् र आफैँ अभ्यास गरेर विज्ञान सिक्नुहोस्।</p></section>
+<nav class="tabs" aria-label="Lab subjects"><a class="active" href="#physics">Physics</a><a href="#chemistry">Chemistry</a><a href="#biology">Biology</a><a href="#mathematics">Mathematics</a><a href="#computer">Computer</a></nav>
+<section class="section" id="physics"><div class="section-head"><h2>Physics Simulations</h2></div><div class="grid">
+<a class="lab" href="virtual-labs/physics/projectile.html"><div class="art">🚀</div><div class="info"><h3>Projectile Motion</h3><p>Angle, speed and gravity</p><div class="launch"><span>Open Simulation</span><span>›</span></div></div></a>
+<a class="lab" href="virtual-labs/physics/collision.html"><div class="art">⚖️</div><div class="info"><h3>Collision Lab</h3><p>Momentum and energy</p><div class="launch"><span>Open Simulation</span><span>›</span></div></div></a>
+<a class="lab disabled" href="#physics"><div class="art">🧲</div><div class="info"><h3>Force & Motion</h3><p>Newton's laws and friction</p><div class="launch"><span>Coming soon</span><span>·</span></div></div></a>
+<a class="lab disabled" href="#physics"><div class="art">〰️</div><div class="info"><h3>Waves & Sound</h3><p>Wave motion and sound</p><div class="launch"><span>Coming soon</span><span>·</span></div></div></a>
 </div></section>
-<section><div class="section-head"><div><h2>Chemistry</h2><p>Virtual experiments with mixtures, reactions and indicators</p></div></div><div class="grid">
-<article class="lab coming"><div class="cover">🧪</div><div class="lab-body"><span class="tag">CHEMISTRY</span><h3>Mixing & Reactions</h3><p>Combine virtual samples and observe modeled colour and gas changes.</p><div class="meta"><span class="level">Beginner</span><span class="open">Coming soon</span></div></div></article>
-<article class="lab coming"><div class="cover">⚗️</div><div class="lab-body"><span class="tag">CHEMISTRY</span><h3>Acids, Bases & pH</h3><p>Use a digital indicator to compare common solution types.</p><div class="meta"><span class="level">Beginner</span><span class="open">Coming soon</span></div></div></article>
-<article class="lab coming"><div class="cover">🔥</div><div class="lab-body"><span class="tag">CHEMISTRY</span><h3>Heating & States of Matter</h3><p>Model temperature changes and changes of state.</p><div class="meta"><span class="level">Intermediate</span><span class="open">Coming soon</span></div></div></article>
+<section class="section" id="chemistry"><div class="section-head"><h2>Chemistry Simulations</h2></div><div class="grid">
+<a class="lab disabled" href="#chemistry"><div class="art">🧪</div><div class="info"><h3>Acids & Bases</h3><p>Explore pH and indicators</p><div class="launch"><span>Coming soon</span><span>·</span></div></div></a>
+<a class="lab disabled" href="#chemistry"><div class="art">⚗️</div><div class="info"><h3>States of Matter</h3><p>Temperature and particles</p><div class="launch"><span>Coming soon</span><span>·</span></div></div></a>
 </div></section>
-<section><div class="section-head"><div><h2>Biology</h2><p>Explore living systems from cells to ecosystems</p></div></div><div class="grid">
-<article class="lab coming"><div class="cover">🔬</div><div class="lab-body"><span class="tag">BIOLOGY</span><h3>Microscope & Cell Explorer</h3><p>Inspect cell structures through an interactive microscope model.</p><div class="meta"><span class="level">Beginner</span><span class="open">Coming soon</span></div></div></article>
-<article class="lab coming"><div class="cover">🧬</div><div class="lab-body"><span class="tag">BIOLOGY</span><h3>Genetics Simulator</h3><p>Build simple genetic crosses and observe possible outcomes.</p><div class="meta"><span class="level">Intermediate</span><span class="open">Coming soon</span></div></div></article>
-<article class="lab coming"><div class="cover">🌱</div><div class="lab-body"><span class="tag">BIOLOGY</span><h3>Ecosystem Explorer</h3><p>Study food webs, populations and ecosystem balance.</p><div class="meta"><span class="level">Intermediate</span><span class="open">Coming soon</span></div></div></article>
+<section class="section" id="biology"><div class="section-head"><h2>Biology Simulations</h2></div><div class="grid">
+<a class="lab disabled" href="#biology"><div class="art">🔬</div><div class="info"><h3>Cell Explorer</h3><p>Explore cell structures</p><div class="launch"><span>Coming soon</span><span>·</span></div></div></a>
+<a class="lab disabled" href="#biology"><div class="art">🧬</div><div class="info"><h3>Genetics</h3><p>Learn basic inheritance</p><div class="launch"><span>Coming soon</span><span>·</span></div></div></a>
 </div></section>
-<section><div class="section-head"><div><h2>Mathematics</h2><p>Visual tools for mathematical ideas</p></div></div><div class="grid">
-<article class="lab coming"><div class="cover">📈</div><div class="lab-body"><span class="tag">MATHEMATICS</span><h3>Graph Plotter</h3><p>Plot equations and compare functions on a coordinate plane.</p><div class="meta"><span class="level">Beginner</span><span class="open">Coming soon</span></div></div></article>
-<article class="lab coming"><div class="cover">📐</div><div class="lab-body"><span class="tag">MATHEMATICS</span><h3>Geometry Lab</h3><p>Construct shapes and explore angles, area and volume.</p><div class="meta"><span class="level">Beginner</span><span class="open">Coming soon</span></div></div></article>
-<article class="lab coming"><div class="cover">🎲</div><div class="lab-body"><span class="tag">MATHEMATICS</span><h3>Probability Simulator</h3><p>Run virtual trials and compare experimental probability.</p><div class="meta"><span class="level">Intermediate</span><span class="open">Coming soon</span></div></div></article>
+<section class="section" id="mathematics"><div class="section-head"><h2>Mathematics Tools</h2></div><div class="grid">
+<a class="lab disabled" href="#mathematics"><div class="art">📈</div><div class="info"><h3>Graph Plotter</h3><p>Plot and compare equations</p><div class="launch"><span>Coming soon</span><span>·</span></div></div></a>
+<a class="lab disabled" href="#mathematics"><div class="art">📐</div><div class="info"><h3>Geometry Lab</h3><p>Explore shapes and angles</p><div class="launch"><span>Coming soon</span><span>·</span></div></div></a>
 </div></section>
-<section><div class="section-head"><div><h2>Computer Science</h2><p>Write, run and experiment with code</p></div></div><div class="grid"><article class="lab"><div class="cover">💻</div><div class="lab-body"><span class="tag">COMPUTER SCIENCE</span><h3>Coding Studio</h3><p>Practice HTML, CSS, JavaScript and Python in your browser.</p><div class="meta"><span class="level">All levels</span><a class="open" href="../Code%20Study.html">Open Studio</a></div></div></article></div></section>
-<footer>NovaFacts Study · Virtual Laboratories · Educational simulations</footer>
-</main></body></html>
+<section class="section" id="computer"><div class="section-head"><h2>Computer Science</h2></div><div class="grid">
+<a class="lab" href="../Code%20Study.html"><div class="art">💻</div><div class="info"><h3>Coding Studio</h3><p>HTML, CSS, JavaScript and Python</p><div class="launch"><span>Open Studio</span><span>›</span></div></div></a>
+</div></section>
+<footer>NovaFacts Study · Interactive Science Simulations</footer>
+</main>
+</body></html>
