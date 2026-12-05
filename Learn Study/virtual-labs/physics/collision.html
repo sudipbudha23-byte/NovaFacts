@@ -15,9 +15,26 @@ body.immersive .bottomnav{padding-bottom:env(safe-area-inset-bottom)}
 @media(max-width:600px) and (orientation:portrait){.scene-area{min-height:175px}.controls-area{max-height:34dvh}.controls-grid{grid-template-columns:1fr 1fr}.controls-grid .box:first-child{grid-column:1/-1}.checkrow{font-size:12px}}
 @media(max-width:900px) and (orientation:landscape){.topbar{height:38px;flex-basis:38px}.scene-area{padding:4px 8px}.scene-title{padding-bottom:3px}.controls-area{max-height:27vh;padding:5px 8px}.controls-grid{grid-template-columns:1.1fr 1fr 1fr}.box{padding:6px 8px}.box h3{margin-bottom:4px}.checkrow{margin:3px 0;font-size:10px}.bottomnav{height:45px;flex-basis:45px}.navitem strong{font-size:16px}}
 
+
+/* NovaFacts branded loading intro, matching Projectile Motion Lab */
+#novaSplash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:radial-gradient(ellipse at 50% 42%,#123b5b 0%,#081b2d 48%,#030b14 100%);color:#f2fbff;transition:opacity .55s ease,visibility .55s ease}
+#novaSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#novaSplash .nova-mark{font-size:clamp(32px,8vw,62px);font-weight:950;letter-spacing:.16em;text-shadow:0 0 28px #32c8ff88;animation:novaGlow 1.6s ease-in-out infinite alternate}
+#novaSplash .nova-sub{font-size:clamp(10px,2.5vw,14px);letter-spacing:.32em;color:#63d8ff;font-weight:800}
+#novaSplash .nova-orbit{width:74px;height:74px;border:1px solid #49cfff55;border-radius:50%;position:relative;margin:8px 0}
+#novaSplash .nova-orbit:before{content:"";position:absolute;inset:9px;border:2px solid transparent;border-top-color:#54d8ff;border-right-color:#54d8ff;border-radius:50%;animation:novaSpin 1.2s linear infinite}
+#novaSplash .nova-orbit:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:24px;text-shadow:0 0 15px #48d9ff}
+#novaSplash .load-track{width:min(310px,70vw);height:5px;border-radius:9px;background:#234157;overflow:hidden;box-shadow:0 0 20px #21bff533}
+#novaSplash .load-fill{height:100%;width:0;background:linear-gradient(90deg,#18a9e5,#7be8ff);border-radius:9px;animation:novaLoad 2.25s cubic-bezier(.2,.7,.2,1) forwards;box-shadow:0 0 12px #48d9ff}
+#novaSplash .load-label{font-size:10px;letter-spacing:.2em;color:#a9c7d8}
+#novaSplash .load-label:after{content:"";animation:novaDots 1s steps(4,end) infinite}
+@keyframes novaSpin{to{transform:rotate(360deg)}}@keyframes novaLoad{0%{width:0}15%{width:17%}55%{width:63%}85%{width:88%}100%{width:100%}}@keyframes novaGlow{to{text-shadow:0 0 38px #32c8ffcc,0 0 65px #32c8ff55}}@keyframes novaDots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
+.app{opacity:0;visibility:hidden;transition:opacity .45s ease}.app.ready{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){#novaSplash .nova-mark,#novaSplash .nova-orbit:before,#novaSplash .load-fill{animation-duration:.01ms;animation-iteration-count:1}}
 </style>
 </head>
 <body>
+<div id="novaSplash" role="status" aria-label="NovaFacts is loading the collision simulation"><div class="nova-mark">NOVAFACTS</div><div class="nova-sub">VIRTUAL PHYSICS LAB</div><div class="nova-orbit"></div><div class="load-track"><div class="load-fill"></div></div><div class="load-label">LOADING COLLISION LAB</div></div>
 <div class="app" id="app">
 <header class="topbar"><a class="iconbtn" href="../../virtual-labs.html" style="text-decoration:none">‹ Labs</a><div class="brand">NOVA<span>FACTS</span> · COLLISION</div><div class="top-actions"><button class="iconbtn" id="full">⛶</button><button class="iconbtn" id="resetTop">↻</button></div></header>
 <main class="scene-area"><div class="scene-title"><span id="modeTitle">INTRO · COLLISION</span><span class="hint">Drag either ball to move it</span></div><div class="scene"><canvas id="world"></canvas></div></main>
@@ -78,5 +95,15 @@ document.querySelectorAll('.navitem').forEach(btn=>btn.onclick=()=>{document.que
 $('closeSheet').onclick=()=>$('overlay').classList.remove('show');$('sheetApply').onclick=()=>$('overlay').classList.remove('show');
 window.addEventListener('resize',resize);document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){document.body.classList.remove('immersive');$('full').textContent='⛶'}setTimeout(resize,100)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('immersive')){document.body.classList.remove('immersive');$('full').textContent='⛶'}});resize();init();
 })();
+</script>
+<script>
+window.addEventListener("load",()=>{
+  window.setTimeout(()=>{
+    const app=document.getElementById("app");
+    const splash=document.getElementById("novaSplash");
+    if(app) app.classList.add("ready");
+    if(splash){splash.classList.add("hide");window.setTimeout(()=>splash.remove(),650);}
+  },2350);
+});
 </script>
 </body></html>
