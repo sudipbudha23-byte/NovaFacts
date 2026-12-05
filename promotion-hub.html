@@ -47,4 +47,6 @@ el('copyPost').onclick=async()=>{if(!el('post').value)generatePost();if(!el('pos
 const checks=[...document.querySelectorAll('[data-k]')];function update(){checks.forEach(c=>localStorage.setItem('nf-promo-'+c.dataset.k,c.checked?'1':'0'));el('progress').textContent=checks.filter(c=>c.checked).length+' / '+checks.length}
 checks.forEach(c=>{c.checked=localStorage.getItem('nf-promo-'+c.dataset.k)==='1';c.onchange=update});update();prepareProfile();generatePost();
 el('reset').onclick=()=>{if(confirm('Clear checklist?')){checks.forEach(c=>c.checked=false);update()}};
-</script></body></html>
+</script>
+<script src="/ads-system.js" defer></script>
+</body></html>
