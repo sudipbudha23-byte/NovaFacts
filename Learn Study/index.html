@@ -494,6 +494,9 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
 .profile-coins-card span{font-size:9px;color:#9b865e}
 .reference-progress-card{margin-top:1px}
 @media(max-width:850px){.reference-side-column{grid-template-columns:1fr!important}.reference-progress-card{grid-column:auto}}
+
+/* Quiz area is temporarily disabled in the Study dashboard */
+.workspace-shortcut.quiz-shortcut,.course-category[href*="quiz.html"],a[href*="quiz.html"]{display:none!important}
 </style>
 
 <link rel="stylesheet" href="../mobile-nav.css">
@@ -542,7 +545,6 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
 </div></div></header>
 
 <section class="workspace-shortcuts" aria-label="Learning shortcuts">
- <a class="workspace-shortcut quiz-shortcut" href="../quiz.html"><span class="shortcut-icon">✦</span><span><small>PRACTICE & TEST</small><strong>Quiz Center</strong><em>Challenge your knowledge</em></span><b>↗</b></a>
  <a class="workspace-shortcut lab-shortcut" href="virtual-labs.html"><span class="shortcut-icon">⚗</span><span><small>HANDS-ON LEARNING</small><strong>Virtual Labs</strong><em>Explore interactive experiments</em></span><b>↗</b></a>
  <a class="workspace-shortcut paper-shortcut" href="../question-bank.html"><span class="shortcut-icon">▤</span><span><small>EXAM PREPARATION</small><strong>Question Paper Generator</strong><em>Build practice papers</em></span><b>↗</b></a>
  <a class="workspace-shortcut ai-shortcut" href="../AI-Learning.html"><span class="shortcut-icon">✧</span><span><small>SMART STUDY</small><strong>AI Study Assistant</strong><em>Learn concepts step by step</em></span><b>↗</b></a>
@@ -559,7 +561,6 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
   <div class="reference-course-list">
    <a href="../Periodic%20Table.html"><span class="reference-list-icon lilac">⚛</span><span><strong>Periodic Table Explorer</strong><small>Chemistry · 118 elements</small></span><em>Open</em></a>
    <a href="virtual-labs.html"><span class="reference-list-icon blue">⚗</span><span><strong>Virtual Science Labs</strong><small>Physics · Chemistry · Biology</small></span><em>Explore</em></a>
-   <a href="../quiz.html"><span class="reference-list-icon pink">✦</span><span><strong>Quiz Center</strong><small>Practice by subject</small></span><em>Start</em></a>
    <a href="../question-bank.html"><span class="reference-list-icon orange">▤</span><span><strong>Question Paper Generator</strong><small>Exam preparation</small></span><em>Create</em></a>
    <a href="../AI-Learning.html"><span class="reference-list-icon green">✧</span><span><strong>AI Study Assistant</strong><small>Concepts and explanations</small></span><em>Learn</em></a>
   </div>
@@ -568,7 +569,7 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
   <div class="reference-profile-card"><div class="reference-profile-title">Profile <span class="profile-lock" title="Profile photo is fixed">🔒</span></div><img class="reference-profile-avatar locked-avatar" id="referenceProfileAvatar" src="data:image/webp;base64,UklGRroJAABXRUJQVlA4IK4JAAAQOQCdASqiAKIAPjEWiEKiISEWHAXQIAMEsoBpFi/JtlcXB/XcKyZ6x964dxM4e7QTY5msHC/yR9Y3J6Z2IhdjerPW9kJy2shw5mftA4j4VDOCfW0Fp+iMDBB54lHJeb70GXhjp1f+VKsIUHF45Dbem2YvxIs1eROwaJ4PsbodWR4Bb8WdrdfOf2xy3NAndYkOL7Wr6lNdZLvf/ke+F8hgM93ek9OJE+uQHpdt18xS7SIqV1GqWqn6+3lWBPcTuaHYIDHJfL+rKcbzI3oSViGBvjGtIYdgojmkuhwvatpDN08YJ3DVtMZl0GDW1wjnazGHkFaVjLMlrsdkXiANk+jeNT1pWR0HDFj2Dj7qUDUxWZwF3+dOF93dGWQlg12kz3L7nIxsYUbQ8SPFSLHKXG5TUg5aQ/8lQ4ATKpGNBfF0N+y+9LbQ8ZZP6OJg0jBK+B6SDB2aN2gMc9enCeYciWLzzNYtNVuIbxcBE4ddGVymenit21Z5z/9JJ8l84F+CYY+OpnDhGpft4PMjrO1kDWjRhFHc8Ij+C4DhMUxhLAzQfue+QCPlLC+wpfkOZ+W8ThXxwtzt4m8gVxWxjG1Ql1f363SKABEo3JB5Ynick+MkHIAA/v7xAylGfDDEK/lg0IHv37Gmju//skSH/OiY7MM0GBTvz7fzUkBU8F23FwMJt4PJ2pxFmeHD1/k5z8Imcl8FPNL84mgrsQmBeTcj4ECOLmxxChaGOUY500z8wF4sOOLQgBGyUBAlXZ9tBM5npohhmMTU31l1fVAulVnfSlgRJ1jPL2l6O4VNPjjR8GXlldSGM5FZuyVoTojXWECFlCs5bW2f8iiBdMAcP8G83ZwTOEx/KOynoMjd4BvdR+DFVW4xcLZekDDciCbTn8hl19lEw3Ezm1PC7WAAO3bJVhf3ou6wImWaNUdUALLkjssJQm3O9VSWKM4KuXeSxaUvvc4F+3SnGxlkgOkPiWhWywJT0Xrs9VVBvvo2PWU2CIX14Yffm6ylBjIJKdM/JVgEPpcyd8UMVdaJcuqDT6iV1Dzhoc586rPvKgtJVxdN9UbSYe61OEd4SuZ8z2NWAzN+NK+5f9wRh1PkcVrJlAFVDE77DjhnZ9xtrAzZe3YxETzD0+wdDdBBbmKIfE5CsnUVIKm1S9E5h" alt="Fixed NovaFacts student avatar" draggable="false"><strong class="verified-profile-name"><span id="referenceProfileName">Student</span><span class="verified-check" aria-label="Verified profile">✓</span></strong><small id="referenceProfileClass">Student</small><span class="reference-country">🇳🇵 Nepal</span></div>
   <div class="profile-coins-card" aria-label="Student coin balance"><div class="profile-coins-icon">🪙</div><div><small>MY COINS</small><strong id="gameCoins">0</strong><span>Earn coins by answering quizzes</span></div></div>
  <div class="reference-calendar-card"><div class="reference-widget-heading"><strong>Calendar</strong><span>📅</span></div><div class="reference-calendar-nav"><strong class="reference-calendar-month" id="referenceCalendarMonth"></strong><div><button type="button" id="calendarPrev" aria-label="Previous month">‹</button><button type="button" id="calendarNext" aria-label="Next month">›</button></div></div><div class="reference-calendar-grid" id="referenceCalendarGrid"></div></div>
-  <div class="reference-progress-card"><div class="reference-widget-heading"><strong>Learning Progress</strong><span>↗</span></div><a href="../quiz.html"><i>✦</i><span><strong>Quiz practice</strong><small>Build your knowledge</small></span><b>›</b></a><a href="virtual-labs.html"><i>⚗</i><span><strong>Virtual experiments</strong><small>Explore science concepts</small></span><b>›</b></a><a href="../question-bank.html"><i>▤</i><span><strong>Exam preparation</strong><small>Practice question papers</small></span><b>›</b></a></div>
+  <div class="reference-progress-card"><div class="reference-widget-heading"><strong>Learning Progress</strong><span>↗</span></div><a href="virtual-labs.html"><i>⚗</i><span><strong>Virtual experiments</strong><small>Explore science concepts</small></span><b>›</b></a><a href="../question-bank.html"><i>▤</i><span><strong>Exam preparation</strong><small>Practice question papers</small></span><b>›</b></a></div>
  </aside>
 </section>
 <section class="student-home-greeting" aria-label="Student welcome"><div><small>WELCOME TO NOVAFACTS STUDY</small><h2>Hi, <span id="homeStudentName">Student</span> 👋</h2><p>What would you like to learn today?</p></div><span class="student-notice" aria-label="Notifications">♧</span></section>
@@ -576,9 +577,7 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
  <div class="course-hero"><div class="course-hero-head"><div><small>NOVAFACTS STUDY • LEARN EVERY DAY</small><h2>Find your next favorite course</h2><p>Explore subjects, practise skills and keep moving forward.</p></div><div class="course-hero-avatar" id="courseHeroAvatar" aria-label="Student profile">S</div></div>
   <label class="course-search"><span>⌕</span><input id="courseSearch" type="search" placeholder="Search courses and learning tools..." aria-label="Search courses and learning tools"></label>
  </div>
- <div class="course-section"><div class="course-section-head"><h2>Explore Categories</h2><a href="#lessons">View all</a></div><div class="course-categories">
-  <a class="course-category" href="../quiz.html?course=Physics"><b>⚛</b>Physics</a><a class="course-category" href="../quiz.html?course=Chemistry"><b>🧪</b>Chemistry</a><a class="course-category" href="../quiz.html?course=Biology"><b>🧬</b>Biology</a><a class="course-category" href="../quiz.html?course=Mathematics"><b>📐</b>Mathematics</a>
- </div></div>
+ 
  <div class="course-section"><div class="course-section-head"><h2>Trending Learning Tools</h2><a href="#lessons">See all</a></div><div class="course-trending">
   <article class="course-tile"><div class="course-tile-art">🧪</div><div class="course-tile-body"><small>SCIENCE LAB</small><h3>Virtual Science Lab</h3><p>Explore interactive science activities</p><a href="virtual-labs.html">Explore Virtual Labs</a></div></article>
   <article class="course-tile"><div class="course-tile-art">📝</div><div class="course-tile-body"><small>EXAM PRACTICE</small><h3>Question Bank</h3><p>Prepare with practice questions</p><a href="../question-bank.html">Start practice</a></div></article>
@@ -586,30 +585,6 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
  </div><p class="course-note">Pick a subject or tool to continue learning at your own pace.</p></div>
 </section>
 
-<section class="game-hub" id="gameHub" aria-label="Learning game dashboard">
- <div class="game-welcome"><div><span class="game-kicker">NOVAfacts • LEARN & LEVEL UP</span><h2>Your learning adventure</h2><p>Study a little every day. Earn XP, collect coins and build your knowledge.</p></div><div class="game-trophy">🏆</div></div>
- <div class="game-stats">
-  <article class="game-stat"><span>⚡ TOTAL XP</span><strong id="gameXP">0</strong><small id="gameLevel">Level 1 · Beginner</small><div class="xp-track"><i id="gameXPBar"></i></div></article>
-  
-  <article class="game-stat"><span>🎯 QUIZZES</span><strong id="gameQuizzes">0</strong><small>Completed quiz sets</small></article>
-  <article class="game-stat"><span>🔥 DAILY STREAK</span><strong id="gameStreak">0 days</strong><small id="gameAccuracy">0% accuracy</small></article>
- </div>
- <div class="game-layout">
-  <div class="game-card daily-card"><div class="game-card-top"><span class="game-kicker">TODAY'S MISSION</span><span class="mission-tag">DAILY</span></div><h3>⚡ Daily Quiz Challenge</h3><p>Answer 10 mixed questions. Complete today's challenge to earn bonus XP and coins.</p><div class="mission-reward">🎁 Reward: <b>+25 XP</b> <b>+5 Coins</b></div><a class="game-cta" href="../quiz.html?mode=daily">Start Daily Challenge →</a></div>
-  <div class="game-card rank-card" id="ranking" tabindex="-1" aria-label="My Ranking"><div class="game-card-top"><span class="game-kicker">YOUR JOURNEY</span><span>🏅</span></div><h3 id="gameRankTitle">Beginner Learner</h3><p id="gameRankText">Start solving quizzes to unlock your next learning level.</p><div class="rank-progress"><span id="rankProgressBar"></span></div><small id="rankProgressText">0 XP earned</small></div>
- </div>
- <div class="game-card subject-card"><div class="game-card-top"><div><span class="game-kicker">PRACTICE ARENA</span><h3>Choose your subject</h3></div><a href="../quiz.html">All quizzes ↗</a></div>
-  <div class="subject-grid">
-   <a href="../quiz.html?course=Physics"><b>⚛️</b><span>Physics</span><small>Concepts & numericals</small></a>
-   <a href="../quiz.html?course=Chemistry"><b>🧪</b><span>Chemistry</span><small>Reactions & concepts</small></a>
-   <a href="../quiz.html?course=Biology"><b>🧬</b><span>Biology</span><small>Life science practice</small></a>
-   <a href="../quiz.html?course=Mathematics"><b>📐</b><span>Mathematics</span><small>Problem solving</small></a>
-   <a href="../quiz.html?course=Computer%20Science"><b>💻</b><span>Computer Science</span><small>Logic & programming</small></a>
-  </div>
- </div>
- <div class="game-card activity-card"><div class="game-card-top"><div><span class="game-kicker">YOUR RECORD</span><h3>Learning statistics</h3></div><span>📊</span></div><div class="activity-grid"><div><strong id="gameAnswered">0</strong><small>Questions answered</small></div><div><strong id="gameCorrect">0</strong><small>Correct answers</small></div><div><strong id="gameBadges">0</strong><small>Milestones unlocked</small></div><div><strong id="gameActiveDays">0</strong><small>Active challenge days</small></div></div><p class="game-note">Your progress is saved in this browser for this account. A shared worldwide leaderboard needs a secure server-side score database and is not enabled yet.</p><div class="game-card activity-card"><div class="game-card-top"><div><span class="game-kicker">RECENT PRACTICE</span><h3>Quiz activity</h3></div><a href="../quiz.html">Practice more ↗</a></div><div id="gameRecentActivity" class="recent-activity"><p class="game-note">Your answered questions will appear here after you start practising.</p></div></div>
-</div>
-</section>
 <section class="student-feature-photo" aria-label="Student inspiration image">
   <!-- Replace this placeholder URL with your own student portrait or learning photo. -->
   <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1400&q=85" alt="Student portrait for the NovaFacts Study welcome banner">
