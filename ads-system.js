@@ -116,6 +116,15 @@
       before(slot("horizontal", true), paper);
       addRailToAside(document.querySelector(".layout aside"));
     }
+
+    // Ensure every page that loads this shared script receives at least one ad slot.
+    // Pages with their own placements above keep those placements unchanged.
+    if (!document.querySelector(".nf-ad-slot")) {
+      const main = document.querySelector("main") || document.querySelector(".main-layout") || document.querySelector(".container");
+      const target = main && (main.querySelector("h1") || main.firstElementChild || main);
+      if (target && target.parentNode) after(slot("horizontal", true), target);
+      else document.body.insertBefore(slot("horizontal", true), document.body.firstChild);
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
