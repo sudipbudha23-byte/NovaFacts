@@ -215,6 +215,47 @@ html.gpa-auth-compact .footnote{margin-top:14px}
 html.gpa-auth-compact .home{display:none}
 @media(max-width:560px){html.gpa-auth-compact body{padding:14px}html.gpa-auth-compact .layout{width:100%;min-height:0;border-radius:20px}html.gpa-auth-compact .form-side{padding:25px 20px}}
 
+
+/* Mobile: keep the existing desktop split-screen design, but simplify phones to account access only. */
+@media(max-width:760px){
+  body{position:relative;isolation:isolate;background:#f4f6fc!important;padding:14px!important;min-height:100svh}
+  body:before{
+    content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;
+    background-image:url("https://novafacts.pages.dev/logo.png");
+    background-repeat:no-repeat;background-position:center 42%;background-size:min(72vw,330px);
+    opacity:.055;filter:grayscale(1);
+  }
+  .layout{position:relative;z-index:1;width:100%;min-height:0;display:block!important;
+    border-radius:22px!important;overflow:hidden!important;background:#ffffffed;
+    box-shadow:0 14px 42px #1b2c5918!important}
+  .journey-panel,.welcome-banner,.story,.study-video-intro,.welcome-intro{display:none!important}
+  .form-side{display:flex!important;grid-column:auto!important;grid-row:auto!important;
+    width:100%;padding:28px 22px 32px!important;align-items:center!important;justify-content:center}
+  .form-wrap{width:100%;max-width:420px!important}
+  .brand{margin:0 auto 25px!important;justify-content:center;font-size:18px}
+  .brand-icon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;
+    color:transparent!important;font-size:0!important;
+    background:#fff url("https://novafacts.pages.dev/logo.png") center/contain no-repeat!important;
+    border:1px solid #e7ebf4;box-shadow:0 4px 12px #1d35601a}
+  .form-top{text-align:center;margin-bottom:17px}
+  .form-top .eyebrow{font-size:9px}
+  .form-top h1{font-size:24px;margin:7px 0 5px}
+  .form-top p{font-size:11px}
+  .tabs{margin:17px 0 18px;padding:4px}
+  .tab{min-height:39px;font-size:12px}
+  .field{margin:12px 0}
+  .field label{font-size:10px}
+  .field input{height:45px;font-size:13px}
+  .submit{height:46px;font-size:12px}
+  .message{font-size:11px}
+  .footnote{font-size:9px}
+}
+@media(max-width:380px){
+  body{padding:8px!important}
+  .layout{border-radius:17px!important}
+  .form-side{padding:23px 17px 28px!important}
+  .brand{margin-bottom:21px!important}
+}
 </style>
 </head>
 <body>
