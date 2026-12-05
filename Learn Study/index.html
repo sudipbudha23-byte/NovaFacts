@@ -403,6 +403,69 @@ body{background:#d9d5e8!important;padding:9px 0!important;font-family:Inter,"Seg
 @media(max-width:1000px){.app{width:calc(100% - 24px);grid-template-columns:155px minmax(0,1fr)}.main{padding:0 17px 28px!important}.reference-dashboard{grid-template-columns:minmax(0,1fr) 190px!important;gap:16px!important}.top{gap:12px!important}.reference-course{height:175px!important;min-height:175px!important}.reference-course-art{height:100px!important;flex-basis:100px!important}}
 @media(max-width:760px){body{padding:0!important}.app{width:100%;margin:0;border-radius:0;grid-template-columns:1fr;overflow:visible}.sidebar{min-height:0!important;padding:12px 15px!important}.logo{padding:0 6px 12px!important}.nav{overflow-x:auto}.nav a{white-space:nowrap}.main{padding:0 14px 25px!important}.top{height:68px!important;grid-template-columns:1fr minmax(100px,145px) auto!important;gap:10px!important;margin-bottom:18px!important}.reference-profile-heading{display:none}.reference-dashboard{grid-template-columns:1fr!important}.reference-side-column{grid-template-columns:1fr 1fr!important;align-items:start}.reference-progress-card{grid-column:1/-1}.reference-course{height:175px!important;min-height:175px!important}}
 @media(max-width:480px){.reference-course-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}.reference-course{height:145px!important;min-height:145px!important;padding:6px!important}.reference-course-art{height:75px!important;flex-basis:75px!important;font-size:35px!important}.course-code .reference-course-art{font-size:38px!important}.reference-course strong{font-size:9px!important}.reference-course small{font-size:7px!important}.reference-side-column{grid-template-columns:1fr!important}.reference-progress-card{grid-column:auto}.top-heading h1{font-size:18px!important}.profile strong#studyUserName{max-width:70px!important}}
+
+/* Final premium full-viewport, high-resolution dashboard polish */
+html,body{width:100%;min-height:100%;margin:0}
+body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.app{width:100%!important;max-width:none!important;min-height:100vh!important;height:auto!important;margin:0!important;border-radius:0!important;grid-template-columns:clamp(190px,15vw,260px) minmax(0,1fr)!important;overflow:visible!important;box-shadow:none!important}
+.sidebar{height:100vh!important;min-height:100vh!important;position:sticky!important;top:0!important;padding:clamp(25px,3vw,48px) clamp(14px,1.5vw,25px)!important;border-right:1px solid #efedf5!important}
+.main{width:100%;min-width:0;padding:0 clamp(24px,3vw,58px) 48px!important}
+.top{height:clamp(82px,7vw,112px)!important;grid-template-columns:minmax(160px,1fr) minmax(180px,250px) auto auto!important;gap:clamp(16px,2vw,34px)!important;margin-bottom:clamp(24px,2.5vw,38px)!important}
+.top-heading h1{font-size:clamp(22px,1.8vw,32px)!important;letter-spacing:-.8px!important;font-weight:750!important}
+.reference-header-search{height:clamp(40px,3.2vw,50px)!important;padding:0 15px!important}
+.reference-header-search input{font-size:clamp(11px,.8vw,14px)!important}
+.reference-profile-heading{font-size:clamp(16px,1.2vw,21px)!important}
+.profile{gap:11px!important}
+.profile strong#studyUserName{font-size:clamp(12px,.9vw,15px)!important;max-width:220px!important;display:inline-flex;align-items:center;gap:6px}
+.profile strong#studyUserName:after{content:"✓";display:inline-grid;place-items:center;width:16px;height:16px;flex:0 0 16px;border-radius:50%;background:#8068d4;color:#fff;font-size:10px;font-weight:900;box-shadow:0 1px 3px #5541a533}
+.profile .country-chip{display:inline-flex!important;align-items:center!important;font-size:11px!important;padding:8px 11px!important}
+.profile .top-user-label{display:none!important}
+.profile-menu-trigger{width:42px!important;height:42px!important;flex-basis:42px!important}
+.reference-dashboard{width:100%!important;max-width:none!important;grid-template-columns:minmax(0,1fr) clamp(245px,20vw,330px)!important;gap:clamp(24px,2.5vw,42px)!important;margin:0 auto clamp(30px,3vw,48px)!important}
+.reference-section-heading h2{font-size:clamp(20px,1.45vw,26px)!important;letter-spacing:-.5px!important}
+.reference-section-heading>a{font-size:clamp(10px,.75vw,13px)!important}
+.reference-course-grid{gap:clamp(13px,1.2vw,20px)!important}
+.reference-course{height:clamp(205px,17vw,275px)!important;min-height:clamp(205px,17vw,275px)!important;padding:clamp(10px,1vw,16px)!important;border-radius:14px!important}
+.reference-course-art{height:clamp(120px,10vw,165px)!important;flex-basis:clamp(120px,10vw,165px)!important;font-size:clamp(54px,4.5vw,76px)!important}
+.reference-course strong{font-size:clamp(12px,.95vw,16px)!important;margin-top:10px!important}
+.reference-course small{font-size:clamp(9px,.7vw,12px)!important}
+.course-arrow{width:clamp(25px,2vw,34px)!important;height:clamp(25px,2vw,34px)!important;font-size:15px!important}
+.my-course-heading{margin-top:clamp(30px,2.5vw,42px)!important}
+.reference-course-list{padding:0 5px!important}
+.reference-course-list>a{padding:clamp(11px,.95vw,16px) 0!important;gap:14px!important}
+.reference-list-icon{width:clamp(38px,3vw,50px)!important;height:clamp(38px,3vw,50px)!important;flex-basis:clamp(38px,3vw,50px)!important;font-size:19px!important}
+.reference-course-list strong{font-size:clamp(11px,.85vw,14px)!important}
+.reference-course-list small{font-size:clamp(9px,.68vw,11px)!important}
+.reference-course-list em{font-size:clamp(9px,.7vw,12px)!important}
+.reference-side-column{gap:clamp(20px,2vw,32px)!important}
+.reference-profile-card{padding-bottom:clamp(14px,1.5vw,24px)!important}
+.reference-profile-avatar{width:clamp(70px,6vw,96px)!important;height:clamp(70px,6vw,96px)!important;font-size:30px!important}
+.reference-profile-card strong{font-size:clamp(12px,.95vw,16px)!important}
+.reference-profile-card>small,.reference-country{font-size:clamp(9px,.7vw,12px)!important}
+.reference-widget-heading strong{font-size:clamp(16px,1.2vw,20px)!important}
+.reference-calendar-grid{gap:5px!important}
+.reference-calendar-grid span{font-size:clamp(10px,.8vw,13px)!important;padding:clamp(7px,.7vw,11px) 0!important}
+.reference-calendar-grid span.weekday{font-size:clamp(8px,.65vw,11px)!important}
+.reference-progress-card>a{padding:clamp(12px,1vw,17px)!important;margin-top:9px!important}
+.reference-progress-card>a>i{width:36px!important;height:36px!important;font-size:16px!important}
+.reference-progress-card>a strong{font-size:clamp(10px,.78vw,13px)!important}
+.reference-progress-card>a small{font-size:clamp(9px,.65vw,11px)!important}
+.game-hub,#lessons.panel{width:100%!important;max-width:none!important;border-radius:16px!important;margin-top:26px!important;padding:clamp(18px,1.8vw,30px)!important}
+.game-welcome h2{font-size:clamp(22px,1.6vw,28px)!important}
+.game-welcome p,.game-card p{font-size:clamp(11px,.8vw,14px)!important}
+.game-stat strong{font-size:clamp(25px,2vw,34px)!important}
+.game-stat>span,.game-stat small{font-size:clamp(9px,.7vw,12px)!important}
+.game-card h3{font-size:clamp(14px,1vw,18px)!important}
+.subject-grid span{font-size:clamp(10px,.78vw,13px)!important}
+#lessons .panel-head h2{font-size:clamp(17px,1.25vw,22px)!important}
+#lessons .lesson{min-height:125px!important;padding:16px!important}
+#lessons .lesson h3{font-size:clamp(12px,.9vw,15px)!important}
+#lessons .lesson p{font-size:clamp(9px,.7vw,12px)!important}
+#lessons .lesson .enroll{font-size:clamp(9px,.7vw,12px)!important}
+@media(min-width:1900px){.reference-dashboard{grid-template-columns:minmax(0,1fr) 360px!important}.reference-course{height:300px!important;min-height:300px!important}.reference-course-art{height:180px!important;flex-basis:180px!important}}
+@media(max-width:1100px){.app{grid-template-columns:175px minmax(0,1fr)!important}.main{padding:0 18px 30px!important}.reference-dashboard{grid-template-columns:minmax(0,1fr) 210px!important}.top{grid-template-columns:minmax(130px,1fr) minmax(130px,190px) auto auto!important;gap:10px!important}}
+@media(max-width:760px){.app{grid-template-columns:1fr!important}.sidebar{position:relative!important;height:auto!important;min-height:0!important}.main{padding:0 14px 28px!important}.top{height:68px!important;grid-template-columns:minmax(0,1fr) minmax(95px,140px) auto!important;gap:8px!important}.reference-profile-heading{display:none!important}.reference-dashboard{grid-template-columns:1fr!important}.reference-side-column{grid-template-columns:repeat(2,minmax(0,1fr))!important}.reference-progress-card{grid-column:1/-1}.reference-course{height:190px!important;min-height:190px!important}.reference-course-art{height:105px!important;flex-basis:105px!important}}
+@media(max-width:480px){.main{padding:0 10px 22px!important}.top{grid-template-columns:1fr auto!important}.reference-header-search{display:none!important}.profile .country-chip{display:none!important}.profile strong#studyUserName{max-width:100px!important}.reference-course-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}.reference-course{height:145px!important;min-height:145px!important;padding:6px!important}.reference-course-art{height:75px!important;flex-basis:75px!important;font-size:35px!important}.reference-course strong{font-size:9px!important}.reference-course small{font-size:7px!important}.reference-side-column{grid-template-columns:1fr!important}.reference-progress-card{grid-column:auto}.game-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 
 <link rel="stylesheet" href="../mobile-nav.css">
