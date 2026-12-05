@@ -1,68 +1,58 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f7fb"><title>Projectile Cannon Lab | NovaFacts</title>
-<meta name="description" content="Interactive projectile motion simulation. Change launch angle, speed and gravity, then observe the trajectory and measurements.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#eef7ff"><title>Projectile Motion Lab · NovaFacts</title>
 <link rel="icon" href="../../../favicon.png">
 <style>
-:root{--bg:#f3f6fa;--ink:#172638;--muted:#64758a;--line:#e1e8f0;--blue:#1f69ad;--panel:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,Arial,sans-serif}a{color:inherit;text-decoration:none}
-header{height:62px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(4%,calc((100% - 1120px)/2));position:sticky;top:0;z-index:2}.brand{font-weight:900}.brand span{color:var(--blue)}.back{font-size:12px;color:var(--blue);font-weight:800}
-main{width:min(1120px,92%);margin:28px auto 60px}.eyebrow{font-size:10px;letter-spacing:1.7px;color:var(--blue);font-weight:900}.heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.heading h1{font-size:clamp(27px,4vw,38px);letter-spacing:-1px;margin:5px 0}.heading p{color:var(--muted);margin:0}.level{font-size:11px;color:#64758a;background:#e9eef5;padding:7px 10px;border-radius:20px;white-space:nowrap}
-.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 5px 18px #152b4308}.scene-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.scene-head h2,.controls h2{font-size:15px;margin:0}.scene-head span{font-size:11px;color:var(--muted)}canvas{display:block;width:100%;height:auto;aspect-ratio:860/420;border-radius:10px;background:#dceeff;border:1px solid #d5e4f2}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.metric{background:#f4f8fc;border:1px solid #e7eef5;border-radius:9px;padding:11px}.metric small{display:block;color:var(--muted);font-size:10px}.metric strong{display:block;font-size:20px;color:#1f5f9b;margin-top:3px}.metric em{font-size:10px;color:var(--muted);font-style:normal}
-.controls{display:grid;gap:17px}.control{display:grid;gap:7px}.control label{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:750}.control output{color:var(--blue);font-variant-numeric:tabular-nums}.control input{width:100%;accent-color:var(--blue)}.scale{display:flex;justify-content:space-between;color:#8290a0;font-size:10px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #cbd6e2;border-radius:8px;background:#fff;color:#33475d;padding:10px 14px;font-weight:800;cursor:pointer}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn:hover{filter:brightness(.97)}.btn:focus-visible,input:focus-visible{outline:3px solid #70b5ed;outline-offset:2px}
-.note{margin-top:14px;padding:13px;border-radius:9px;background:#f0f6fc;color:#4d6176;font-size:12px}.theory{margin-top:16px}.theory h2{font-size:15px;margin:0 0 7px}.theory p,.theory li{font-size:12px;color:var(--muted)}.theory ul{padding-left:18px;margin:8px 0}.equation{background:#f4f8fc;border:1px solid #e7eef5;border-radius:8px;padding:10px;font-family:Georgia,serif;font-size:16px;text-align:center;color:#234e75;margin-top:9px}
-.status{font-size:11px;color:var(--muted);margin-top:9px;min-height:17px}
-@media(max-width:820px){.layout{grid-template-columns:1fr}.controls{grid-template-columns:repeat(3,minmax(0,1fr))}.actions{grid-column:1/-1}}
-@media(max-width:560px){main{width:calc(100% - 24px);margin-top:20px}.heading{align-items:flex-start;flex-direction:column}.card{padding:13px}.controls{grid-template-columns:1fr}.metrics{gap:6px}.metric{padding:9px 7px}.metric strong{font-size:17px}.scene-head{align-items:flex-start;flex-direction:column}}
+:root{--blue:#2589df;--cyan:#22cbd0;--ink:#142333;--muted:#607386;--line:#cbd8e2}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#eef7ff;color:var(--ink);font:14px Arial,system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}
+.app{height:100dvh;height:100svh;display:flex;flex-direction:column;background:linear-gradient(#f4faff,#e9f4ff);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.topbar{height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-size:13px;font-weight:900}.brand span{color:#1686bc}.top-actions{display:flex;gap:7px}.iconbtn,.btn{border:1px solid #bdcbd6;background:#fff;color:#1b2d3d;border-radius:9px;padding:7px 10px;font-weight:750;text-decoration:none}
+.scene-area{position:relative;flex:1;min-height:135px;display:flex;flex-direction:column;padding:8px 10px 5px}.scene-title{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:750;color:#415366;padding:2px 3px 7px}.scene{position:relative;flex:1;min-height:115px;background:#fff;border:1.5px solid #273744;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}
+.time-controls{height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:center;gap:12px}.clock{position:absolute;left:12px;background:#fff;border:1px solid #687785;padding:5px 9px;font-weight:700;font-size:12px}.round{width:36px;height:36px;border-radius:50%;border:1px solid #9aabb9;background:linear-gradient(#fff,#cfe7ff);font-weight:900;font-size:17px}.round.play{width:44px;height:44px;font-size:20px;background:linear-gradient(#d9f0ff,#77baff)}
+.controls-area{flex:0 0 auto;max-height:39vh;overflow:auto;background:#e9f0f5;border-top:1px solid #c7d3dc;padding:8px 10px}.controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.box{background:#f4f4f4;border:1px solid #b9c4cc;border-radius:10px;padding:9px 10px;min-width:0}.box h3{font-size:12px;margin:0 0 8px}.control{margin:8px 0}.control label{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:700}.control output{color:#176eb1;font-weight:800}.control input{width:100%;accent-color:#168bc7}.scale{display:flex;justify-content:space-between;color:#718191;font-size:9px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.stat{background:#fff;border:1px solid #d1d9df;border-radius:7px;padding:7px}.stat small{display:block;font-size:9px;color:#647483}.stat b{font-size:13px;color:#176eb1}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.btn.primary{background:#1879bd;color:#fff;border-color:#1879bd}.hint{font-size:10px;color:#607080;line-height:1.5;margin:8px 0 0}
+.bottomnav{height:56px;flex:0 0 56px;display:grid;grid-template-columns:repeat(4,1fr);background:#101214;color:#fff}.navitem{border:0;background:transparent;color:#aeb6bd;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.navitem strong{font-size:18px;line-height:20px}.navitem.active{color:#ffdf3f;background:#202326}.navitem.active strong{color:#fff}
+body.immersive .app{position:fixed;inset:0;z-index:9999;width:100vw;height:100dvh;height:100svh;max-width:none;margin:0}
+@media(max-width:600px) and (orientation:portrait){.controls-area{max-height:37dvh}.controls-grid{grid-template-columns:1fr 1fr}.controls-grid .box:first-child{grid-column:1/-1}}
+@media(max-width:900px) and (orientation:landscape){.topbar{height:36px;flex-basis:36px}.scene-area{padding:3px 7px}.scene-title{padding-bottom:3px}.controls-area{max-height:27vh;padding:5px 8px}.controls-grid{grid-template-columns:1fr 1fr 1fr}.box{padding:6px}.control{margin:4px 0}.bottomnav{height:43px;flex-basis:43px}}
+@media(max-width:390px){.brand{font-size:11px}.iconbtn{font-size:11px;padding:6px 8px}.controls-area{max-height:39vh;padding:6px}.box{padding:7px}.box h3{font-size:11px}.stat{padding:5px}.stat b{font-size:11px}.bottomnav{height:50px;flex-basis:50px}}
 </style>
 <script defer src="../../study-session.js"></script>
 </head>
-<body>
-<header><a class="brand" href="../index.html">NOVA<span>FACTS</span> <small style="font-size:10px;color:#7a8998"> / PHYSICS LAB</small></a><a class="back" href="../index.html">← All Virtual Labs</a></header>
-<main>
-<div class="heading"><div><div class="eyebrow">PHYSICS · MECHANICS</div><h1>Projectile Cannon Lab</h1><p>Change the launch conditions and investigate the motion of a projectile.</p></div><span class="level">Beginner · Interactive</span></div>
-<div class="layout">
-<section class="card"><div class="scene-head"><h2>Live trajectory</h2><span>Ideal model · No air resistance</span></div><canvas id="scene" width="860" height="420" aria-label="Projectile motion animation canvas"></canvas>
-<div class="metrics"><div class="metric"><small>Horizontal range</small><strong id="range">0.0</strong><em>metres (m)</em></div><div class="metric"><small>Maximum height</small><strong id="height">0.0</strong><em>metres (m)</em></div><div class="metric"><small>Flight time</small><strong id="time">0.00</strong><em>seconds (s)</em></div></div>
-<div class="status" id="status" role="status" aria-live="polite">Adjust the values, then press Fire.</div></section>
-<aside class="card"><div class="controls"><h2>Launch settings</h2>
+<body><div class="app" id="app">
+<header class="topbar"><a class="iconbtn" href="../../virtual-labs.html">‹ Labs</a><div class="brand">NOVA<span>FACTS</span> · PROJECTILE</div><div class="top-actions"><button class="iconbtn" id="full">⛶</button><button class="iconbtn" id="resetTop">↻</button></div></header>
+<main class="scene-area"><div class="scene-title"><span id="modeTitle">INTRO · PROJECTILE MOTION</span><span class="hint">Ideal model · No air resistance</span></div><div class="scene"><canvas id="scene" width="860" height="420" aria-label="Projectile motion simulation"></canvas></div></main>
+<div class="time-controls"><div class="clock" id="clock">Ready</div><button class="round" id="clear">↺</button><button class="round play" id="fire">▶</button><button class="round" id="step">Ⅱ›</button></div>
+<section class="controls-area"><div class="controls-grid">
+<div class="box"><h3>Launch settings</h3>
 <div class="control"><label for="angle">Launch angle <output id="angleValue">45°</output></label><input id="angle" type="range" min="5" max="85" step="1" value="45"><div class="scale"><span>5°</span><span>85°</span></div></div>
-<div class="control"><label for="speed">Initial speed <output id="speedValue">30 m/s</output></label><input id="speed" type="range" min="5" max="60" step="1" value="30"><div class="scale"><span>5 m/s</span><span>60 m/s</span></div></div>
-<div class="control"><label for="gravity">Gravity <output id="gravityValue">9.8 m/s²</output></label><input id="gravity" type="range" min="1" max="25" step="0.1" value="9.8"><div class="scale"><span>1 m/s²</span><span>25 m/s²</span></div></div>
-<div class="actions"><button class="btn primary" id="fire" type="button">▶ Fire</button><button class="btn" id="clear" type="button">Clear path</button><button class="btn" id="reset" type="button">Reset</button></div></div>
-<div class="theory"><h2>Physics model</h2><p>The simulation assumes a level launch and landing height, constant gravity and no air resistance.</p><div class="equation">x = v cos(θ) × t</div><div class="equation">y = v sin(θ) × t − ½gt²</div><ul><li>Horizontal velocity stays constant.</li><li>Vertical velocity changes due to gravity.</li><li>The path is a parabola in this ideal model.</li></ul></div>
-<div class="note"><strong>Try this:</strong> Keep speed fixed and compare the range at different angles. Then change gravity and observe how the flight changes.</div></aside>
-</div></main>
+<div class="control"><label for="speed">Initial speed <output id="speedValue">30 m/s</output></label><input id="speed" type="range" min="5" max="60" step="1" value="30"><div class="scale"><span>5</span><span>60 m/s</span></div></div>
+<div class="control"><label for="gravity">Gravity <output id="gravityValue">9.8 m/s²</output></label><input id="gravity" type="range" min="1" max="25" step=".1" value="9.8"><div class="scale"><span>1</span><span>25 m/s²</span></div></div>
+</div>
+<div class="box"><h3>Live measurements</h3><div class="stats"><div class="stat"><small>Range</small><b id="range">0.0 m</b></div><div class="stat"><small>Max height</small><b id="height">0.0 m</b></div><div class="stat"><small>Flight time</small><b id="flight">0.00 s</b></div></div><p class="hint">x = v cos(θ)t<br>y = v sin(θ)t − ½gt²</p><div class="actions"><button class="btn primary" id="launch">▶ Fire</button><button class="btn" id="reset">Reset values</button></div></div>
+</div></section>
+<nav class="bottomnav"><button class="navitem active" data-mode="intro"><strong>◉</strong>Intro</button><button class="navitem" data-mode="angle"><strong>∠</strong>Explore Angle</button><button class="navitem" data-mode="gravity"><strong>↓</strong>Gravity</button><button class="navitem" data-mode="theory"><strong>ƒ</strong>Formula</button></nav>
+</div>
 <script>
 "use strict";
-const canvas=document.getElementById("scene"),ctx=canvas.getContext("2d");
-const angle=document.getElementById("angle"),speed=document.getElementById("speed"),gravity=document.getElementById("gravity");
-const angleValue=document.getElementById("angleValue"),speedValue=document.getElementById("speedValue"),gravityValue=document.getElementById("gravityValue");
-const rangeOut=document.getElementById("range"),heightOut=document.getElementById("height"),timeOut=document.getElementById("time"),statusOut=document.getElementById("status");
-const W=canvas.width,H=canvas.height,origin={x:55,y:365};let paths=[],animationId=0,activeBall=null;
-const values=()=>({a:Number(angle.value)*Math.PI/180,v:Number(speed.value),g:Number(gravity.value)});
-function metrics(){const {a,v,g}=values(),vy=v*Math.sin(a),vx=v*Math.cos(a),flight=2*vy/g;return {range:vx*flight,height:vy*vy/(2*g),flight,vx,vy};}
-function updateLabels(){angleValue.textContent=angle.value+"°";speedValue.textContent=speed.value+" m/s";gravityValue.textContent=Number(gravity.value).toFixed(1)+" m/s²";const m=metrics();rangeOut.textContent=m.range.toFixed(1);heightOut.textContent=m.height.toFixed(1);timeOut.textContent=m.flight.toFixed(2);draw();}
-function project(m){const usableW=W-origin.x-35,usableH=origin.y-35;const sx=usableW/Math.max(m.range*1.12,1),sy=usableH/Math.max(m.height*1.2,1);const scale=Math.min(sx,sy,12);return {scale,x:x=>origin.x+x*scale,y:y=>origin.y-y*scale};}
-function draw(){ctx.clearRect(0,0,W,H);const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#d9edff");sky.addColorStop(1,"#f7fbff");ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-const groundY=origin.y;ctx.fillStyle="#8bbd78";ctx.fillRect(0,groundY,W,H-groundY);ctx.fillStyle="#6c9f5e";ctx.fillRect(0,groundY,W,5);
-const m=metrics(),p=project(m);ctx.strokeStyle="#ffffff99";ctx.lineWidth=1;ctx.setLineDash([4,7]);for(let x=origin.x+80;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,15);ctx.lineTo(x,groundY);ctx.stroke();}for(let y=groundY-60;y>20;y-=60){ctx.beginPath();ctx.moveTo(origin.x,y);ctx.lineTo(W-15,y);ctx.stroke();}ctx.setLineDash([]);
-ctx.strokeStyle="#526b80";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(origin.x,groundY);ctx.lineTo(W-15,groundY);ctx.stroke();ctx.beginPath();ctx.moveTo(origin.x,groundY);ctx.lineTo(origin.x,18);ctx.stroke();
-ctx.fillStyle="#526b80";ctx.font="12px system-ui";ctx.fillText("x (m)",W-55,groundY+25);ctx.fillText("y (m)",12,20);
-const {a}=values();ctx.save();ctx.translate(origin.x,groundY);ctx.rotate(-a);ctx.fillStyle="#354b60";ctx.fillRect(-8,-9,52,18);ctx.restore();ctx.fillStyle="#24394d";ctx.beginPath();ctx.arc(origin.x,groundY,12,0,Math.PI*2);ctx.fill();
-for(const path of paths){ctx.strokeStyle="#246fba";ctx.lineWidth=3;ctx.beginPath();path.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();}
-if(activeBall){ctx.fillStyle="#d64b45";ctx.beginPath();ctx.arc(activeBall.x,activeBall.y,8,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();}
-}
-function stopAnimation(){if(animationId)cancelAnimationFrame(animationId);animationId=0;activeBall=null;}
-function fire(){stopAnimation();const m=metrics(),p=project(m),path=[];paths.push(path);const start=performance.now(),duration=Math.max(900,Math.min(4500,m.flight*420));statusOut.textContent="Projectile fired — watch the path.";function frame(now){const fraction=Math.min((now-start)/duration,1),t=m.flight*fraction,x=m.vx*t,y=m.vy*t-.5*values().g*t*t;const point={x:p.x(x),y:p.y(Math.max(0,y))};path.push(point);activeBall=point;draw();if(fraction<1){animationId=requestAnimationFrame(frame);}else{activeBall=null;animationId=0;draw();statusOut.textContent="Flight complete. Adjust a value and fire again.";}}animationId=requestAnimationFrame(frame);}
-[angle,speed,gravity].forEach(el=>el.addEventListener("input",()=>{stopAnimation();updateLabels();statusOut.textContent="Settings updated. Press Fire to launch."; }));
-document.getElementById("fire").addEventListener("click",fire);
-document.getElementById("clear").addEventListener("click",()=>{stopAnimation();paths=[];draw();statusOut.textContent="Trajectory cleared.";});
-document.getElementById("reset").addEventListener("click",()=>{stopAnimation();angle.value=45;speed.value=30;gravity.value=9.8;paths=[];updateLabels();statusOut.textContent="Default settings restored.";});
-updateLabels();
-</script>
-</body></html>
+(()=>{const $=id=>document.getElementById(id),canvas=$("scene"),ctx=canvas.getContext("2d");
+const angle=$("angle"),speed=$("speed"),gravity=$("gravity");let W=860,H=420,paths=[],active=null,raf=0,started=0,duration=0,mode="intro",elapsed=0;
+const origin={x:55,y:365};function vals(){const a=+angle.value*Math.PI/180,v=+speed.value,g=+gravity.value,vy=v*Math.sin(a),vx=v*Math.cos(a),t=2*vy/g;return{a,v,g,vy,vx,t,range:vx*t,height:vy*vy/(2*g)}}
+function project(m){const scale=Math.min((W-origin.x-35)/Math.max(m.range*1.12,1),(origin.y-35)/Math.max(m.height*1.2,1),12);return{x:x=>origin.x+x*scale,y:y=>origin.y-y*scale}}
+function labels(){const m=vals();$("angleValue").textContent=angle.value+"°";$("speedValue").textContent=speed.value+" m/s";$("gravityValue").textContent=m.g.toFixed(1)+" m/s²";$("range").textContent=m.range.toFixed(1)+" m";$("height").textContent=m.height.toFixed(1)+" m";$("flight").textContent=m.t.toFixed(2)+" s";draw()}
+function draw(){ctx.clearRect(0,0,W,H);const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#d9edff");sky.addColorStop(1,"#f7fbff");ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);ctx.fillStyle="#8bbd78";ctx.fillRect(0,origin.y,W,H-origin.y);ctx.fillStyle="#6c9f5e";ctx.fillRect(0,origin.y,W,5);const m=vals(),p=project(m);ctx.strokeStyle="#ffffff99";ctx.setLineDash([4,7]);for(let x=origin.x+80;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,10);ctx.lineTo(x,origin.y);ctx.stroke()}for(let y=origin.y-60;y>20;y-=60){ctx.beginPath();ctx.moveTo(origin.x,y);ctx.lineTo(W-15,y);ctx.stroke()}ctx.setLineDash([]);ctx.strokeStyle="#526b80";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(origin.x,origin.y);ctx.lineTo(W-15,origin.y);ctx.stroke();ctx.beginPath();ctx.moveTo(origin.x,origin.y);ctx.lineTo(origin.x,18);ctx.stroke();ctx.fillStyle="#526b80";ctx.font="12px system-ui";ctx.fillText("x (m)",W-55,origin.y+24);ctx.fillText("y (m)",12,20);ctx.save();ctx.translate(origin.x,origin.y);ctx.rotate(-m.a);ctx.fillStyle="#354b60";ctx.fillRect(-8,-9,52,18);ctx.restore();ctx.fillStyle="#24394d";ctx.beginPath();ctx.arc(origin.x,origin.y,12,0,Math.PI*2);ctx.fill();paths.forEach(path=>{ctx.strokeStyle="#246fba";ctx.lineWidth=3;ctx.beginPath();path.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke()});if(active){ctx.fillStyle="#d64b45";ctx.beginPath();ctx.arc(active.x,active.y,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke()}}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0;active=null}
+function fire(){stop();const m=vals(),p=project(m),path=[];paths.push(path);started=performance.now();duration=Math.max(1000,Math.min(5000,m.t*500));$("clock").textContent="0.00 s";function frame(now){const f=Math.min((now-started)/duration,1),t=m.t*f,x=m.vx*t,y=m.vy*t-.5*m.g*t*t;active={x:p.x(x),y:p.y(Math.max(0,y))};path.push(active);elapsed=t;$("clock").textContent=t.toFixed(2)+" s";draw();if(f<1)raf=requestAnimationFrame(frame);else{active=null;raf=0;$("clock").textContent=m.t.toFixed(2)+" s";draw()}}raf=requestAnimationFrame(frame)}
+function resize(){const r=canvas.getBoundingClientRect();const oldW=W,oldH=H;W=Math.max(300,r.width);H=Math.max(180,r.height);const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+[angle,speed,gravity].forEach(el=>el.addEventListener("input",()=>{stop();paths=[];labels();$("clock").textContent="Ready"}));
+$("fire").onclick=fire;$("launch").onclick=fire;$("step").onclick=()=>{stop();const m=vals(),p=project(m),t=m.t*.5;active={x:p.x(m.vx*t),y:p.y(m.vy*t-.5*m.g*t*t)};paths.push([{x:origin.x,y:origin.y},active]);$("clock").textContent=t.toFixed(2)+" s";draw()};
+function reset(){stop();angle.value=45;speed.value=30;gravity.value=9.8;paths=[];$("clock").textContent="Ready";labels()}
+$("clear").onclick=()=>{stop();paths=[];$("clock").textContent="Ready";draw()};$("reset").onclick=reset;$("resetTop").onclick=reset;
+$("full").onclick=async()=>{const entering=!document.fullscreenElement&&!document.body.classList.contains("immersive");if(entering){document.body.classList.add("immersive");$("full").textContent="⤢";try{if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();if(screen.orientation?.lock)await screen.orientation.lock("landscape").catch(()=>{})}catch(e){}}else{document.body.classList.remove("immersive");$("full").textContent="⛶";try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}}setTimeout(resize,120)};
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){document.body.classList.remove("immersive");$("full").textContent="⛶"}setTimeout(resize,100)});
+document.querySelectorAll(".navitem").forEach(b=>b.onclick=()=>{document.querySelectorAll(".navitem").forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;$("modeTitle").textContent=mode.toUpperCase()+" · PROJECTILE MOTION";if(mode==="angle")angle.value=60;if(mode==="gravity")gravity.value=3.7;stop();paths=[];labels()});
+window.addEventListener("resize",resize);resize();labels();
+})();
+</script></body></html>
