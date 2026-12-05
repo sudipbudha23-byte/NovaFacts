@@ -202,6 +202,15 @@
     window.setTimeout(() => { if (toast.isConnected) toast.remove(); }, 10000);
   }
 
+  // Load the shared responsive stylesheet on every page that includes this script.
+  if (!document.querySelector('link[data-nf-responsive="true"]')) {
+    const responsive = document.createElement("link");
+    responsive.rel = "stylesheet";
+    responsive.href = "/ads-system.css";
+    responsive.dataset.nfResponsive = "true";
+    document.head.appendChild(responsive);
+  }
+
   function initPromotion() {
     addBanner();
     window.setTimeout(addToast, 2200);

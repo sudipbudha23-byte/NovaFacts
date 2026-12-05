@@ -28,3 +28,32 @@
  .nf-ad-slot--rail{display:none!important}
 }
 @media print{.nf-ad-slot,.nf-ad-rail-fixed{display:none!important}}
+
+
+/* Shared mobile layout safeguards: preserve page themes while preventing clipping. */
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100%;overflow-x:hidden;scrollbar-gutter:stable}
+body{max-width:100%;overflow-x:hidden}
+img,video,iframe,canvas,svg{max-width:100%}
+img,video{height:auto}
+pre,code{overflow-wrap:anywhere}
+table{max-width:100%}
+@media(max-width:760px){
+  body{min-width:0}
+  main,header,footer,section,article,nav,.container,.main-container,.content,.content-wrapper,.page-container,.wrapper{max-width:100%}
+  main,.container,.main-container,.content-wrapper,.page-container,.wrapper{width:100%;min-width:0}
+  .grid,.cards-grid,.card-grid,.content-grid,.dashboard-grid{grid-template-columns:minmax(0,1fr)!important}
+  .sidebar,.side-panel,.right-sidebar,.left-sidebar{width:100%;max-width:100%;position:static}
+  .content-layout,.main-layout,.page-layout,.dashboard-layout{display:flex;flex-direction:column;min-width:0}
+  .content-layout>* ,.main-layout>*,.page-layout>*,.dashboard-layout>*{min-width:0;max-width:100%}
+  button,a.button,.btn,input,select,textarea{max-width:100%;min-height:40px}
+  input,select,textarea{font-size:16px}
+  .table-wrap,.table-container,.overflow-x-auto{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  pre{max-width:100%;overflow-x:auto}
+  h1,h2,h3,p,a,button{overflow-wrap:anywhere}
+  .nf-ad-slot--horizontal{width:100%;max-width:100%}
+}
+@media(max-width:420px){
+  .nf-brand-banner{padding:13px;border-radius:12px}
+  .nf-promo-toast{width:calc(100vw - 20px);right:10px;bottom:76px}
+}

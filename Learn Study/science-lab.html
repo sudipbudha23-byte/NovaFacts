@@ -46,4 +46,6 @@ const samples={2:["Acidic","अम्लीय","#ef4444","Red · Acidic"],3:["A
 $("sample").addEventListener("change",()=>{const v=+$("sample").value,[en,np,color,label]=samples[v];$("phValue").textContent=v+" · "+en;$("phDesc").textContent=np;$("indicator").style.background=color;$("indicatorName").textContent=label;});
 function updateBio(){const l=+$("light").value,c=+$("co2").value,rate=Math.round(Math.min(l,c)*.75+Math.max(l,c)*.25);$("lightVal").textContent=l+"%";$("co2Val").textContent=c+"%";$("photoRate").textContent=rate+" / 100";$("photoText").textContent=rate<25?"कम प्रकाश संश्लेषण मोडेल दर":rate<65?"मध्यम प्रकाश संश्लेषण मोडेल दर":"उच्च प्रकाश संश्लेषण मोडेल दर";}
 $("light").addEventListener("input",updateBio);$("co2").addEventListener("input",updateBio);
-</script></body></html>
+</script>
+<script src="/ads-system.js" defer></script>
+</body></html>
