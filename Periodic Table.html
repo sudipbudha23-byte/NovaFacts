@@ -78,4 +78,6 @@ function openDetail(e){nepali=true;document.getElementById('langToggle').textCon
 document.getElementById('overlay').classList.add('show');document.body.style.overflow='hidden'}
 function toggleLanguage(){nepali=!nepali;document.getElementById('langToggle').textContent=nepali?'नेपाली / English':'English / नेपाली';document.querySelectorAll('.section h3').forEach((h,i)=>{const ne=['परिचय / Introduction','इलेक्ट्रोनिक विन्यास / Electron configuration','प्रयोग तथा उदाहरण / Uses & examples','थप जानकारी / More information'];h.textContent=ne[i]})}
 search.addEventListener('input',render);category.addEventListener('change',render);document.getElementById('close').addEventListener('click',()=>{document.getElementById('overlay').classList.remove('show');document.body.style.overflow=''});document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay'){e.currentTarget.classList.remove('show');document.body.style.overflow=''}});document.getElementById('langToggle').addEventListener('click',toggleLanguage);document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('overlay').classList.remove('show');document.body.style.overflow=''}});render();
-</script></body></html>
+</script>
+<script src="/ads-system.js" defer></script>
+</body></html>
