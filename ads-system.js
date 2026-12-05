@@ -120,3 +120,92 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();
+
+/* NovaFacts shared promotion banner + non-blocking popup notice */
+(() => {
+  "use strict";
+  if (window.__novaFactsPromotionReady) return;
+  window.__novaFactsPromotionReady = true;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .nf-brand-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(100%,1180px);margin:16px auto;padding:17px 20px;border:1px solid rgba(214,169,65,.45);border-radius:16px;background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.18),transparent 35%),linear-gradient(115deg,#101b35,#173e69 58%,#9b6b1b);color:#fff;box-shadow:0 8px 26px rgba(10,25,55,.14);font-family:Arial,sans-serif;box-sizing:border-box}
+    .nf-brand-banner *{box-sizing:border-box}
+    .nf-brand-copy{min-width:0}.nf-brand-kicker{display:block;margin-bottom:5px;color:#f4d58c;font-size:10px;font-weight:800;letter-spacing:1.8px}
+    .nf-brand-banner h2{margin:0 0 5px;color:#fff;font-size:clamp(17px,2vw,22px);line-height:1.25}
+    .nf-brand-banner p{margin:0;color:#e2eaf6;font-size:13px;line-height:1.5}
+    .nf-brand-cta{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:9px;background:#f3ce78;color:#17233a!important;font-size:12px;font-weight:800;text-decoration:none!important;white-space:nowrap}
+    .nf-brand-cta:hover{background:#ffe3a1}
+    .nf-promo-toast{position:fixed;z-index:100000;right:18px;bottom:18px;width:min(360px,calc(100vw - 28px));padding:17px 42px 17px 17px;border:1px solid rgba(214,169,65,.55);border-radius:14px;background:#101b35;color:#fff;box-shadow:0 12px 38px rgba(0,0,0,.24);font-family:Arial,sans-serif;animation:nfToastIn .35s ease both}
+    .nf-promo-toast strong{display:block;margin:0 0 5px;color:#f4d58c;font-size:14px}
+    .nf-promo-toast p{margin:0;color:#e2eaf6;font-size:12px;line-height:1.55}
+    .nf-promo-toast a{display:inline-block;margin-top:10px;color:#f4d58c;font-size:12px;font-weight:800;text-decoration:underline}
+    .nf-promo-close{position:absolute;top:8px;right:9px;width:27px;height:27px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:19px;cursor:pointer}
+    @keyframes nfToastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:600px){.nf-brand-banner{align-items:flex-start;flex-direction:column;gap:12px;margin:13px auto;padding:15px}.nf-brand-cta{width:100%}.nf-promo-toast{right:10px;bottom:85px}}
+    @media(prefers-reduced-motion:reduce){.nf-promo-toast{animation:none}}
+  `;
+  document.head.appendChild(style);
+
+  function addBanner() {
+    if (document.querySelector(".nf-brand-banner")) return;
+    const banner = document.createElement("section");
+    banner.className = "nf-brand-banner";
+    banner.setAttribute("aria-label", "NovaFacts introduction");
+    const copy = document.createElement("div");
+    copy.className = "nf-brand-copy";
+    const kicker = document.createElement("span");
+    kicker.className = "nf-brand-kicker";
+    kicker.textContent = "DISCOVER • LEARN • EXPLORE";
+    const heading = document.createElement("h2");
+    heading.textContent = "Explore more with NovaFacts";
+    const description = document.createElement("p");
+    description.textContent = "विज्ञान, अन्तरिक्ष, प्रविधि र निःशुल्क विद्यार्थी अध्ययन सामग्री एउटै ठाउँमा।";
+    copy.append(kicker, heading, description);
+    const link = document.createElement("a");
+    link.className = "nf-brand-cta";
+    link.href = "/Learn%20Study/";
+    link.textContent = "अध्ययन सुरु गर्नुहोस् ↗";
+    banner.append(copy, link);
+
+    const target = document.querySelector("main") || document.querySelector(".main-layout") || document.querySelector(".container") || document.querySelector("header") || document.body;
+    if (target === document.body) document.body.insertBefore(banner, document.body.firstChild);
+    else if (target.tagName === "HEADER" || target.classList.contains("topbar")) target.insertAdjacentElement("afterend", banner);
+    else target.insertAdjacentElement("afterbegin", banner);
+  }
+
+  function addToast() {
+    try {
+      const key = "nf_promo_notice_last_seen";
+      const last = Number(localStorage.getItem(key) || 0);
+      if (Date.now() - last < 24 * 60 * 60 * 1000) return;
+      localStorage.setItem(key, String(Date.now()));
+    } catch (_) {}
+    const toast = document.createElement("aside");
+    toast.className = "nf-promo-toast";
+    toast.setAttribute("role", "status");
+    const close = document.createElement("button");
+    close.className = "nf-promo-close";
+    close.type = "button";
+    close.setAttribute("aria-label", "Close notification");
+    close.textContent = "×";
+    close.addEventListener("click", () => toast.remove());
+    const title = document.createElement("strong");
+    title.textContent = "NovaFacts मा स्वागत छ!";
+    const message = document.createElement("p");
+    message.textContent = "नयाँ विज्ञान समाचार र निःशुल्क अध्ययन सामग्री हेर्नुहोस्।";
+    const link = document.createElement("a");
+    link.href = "/Learn%20Study/";
+    link.textContent = "Study Portal खोल्नुहोस् ↗";
+    toast.append(close, title, message, link);
+    document.body.appendChild(toast);
+    window.setTimeout(() => { if (toast.isConnected) toast.remove(); }, 10000);
+  }
+
+  function initPromotion() {
+    addBanner();
+    window.setTimeout(addToast, 2200);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPromotion, { once: true });
+  else initPromotion();
+})();
