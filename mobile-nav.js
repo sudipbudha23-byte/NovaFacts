@@ -8,7 +8,7 @@
     {label:'Computer',icon:'💻',href:'Code%20Study.html',match:['code study.html','virtual-lab.html']},
     {label:'Study',icon:'📚',href:'Learn%20Study/index.html',match:['learn study/index.html','learn study/feature.html','learn study/science-lab.html','ai-learning.html','periodic table.html','g pacalculator.html','gpacalculator.html','question-bank.html'],center:true},
     {label:'Dashboard',icon:'📊',href:'dashboard.html',match:['dashboard.html']},
-    {label:'Quiz',icon:'🧠',href:'quiz.html',match:['quiz.html']}
+    {label:'Science Lab',icon:'🔬',href:'Learn%20Study/register.html?next=%2FLearn%20Study%2Fvirtual-labs.html',match:['virtual-labs.html','collision.html']}
   ];
   var nav=document.createElement('nav');nav.id='nf-mobile-nav';nav.setAttribute('aria-label','Mobile navigation');
   items.forEach(function(item){
