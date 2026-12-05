@@ -1681,7 +1681,7 @@ input:focus-visible {
   <div class="side-group">
     <a class="side-link active" href="index.html"><span class="side-icon">⌂</span><span class="side-label">Home</span></a>
     <a class="side-link" href="#latest"><span class="side-icon">▤</span><span class="side-label">Latest News</span></a>
-    <a class="side-link" href="Learn%20Study/virtual-labs.html"><span class="side-icon">🔬</span><span class="side-label">Science Lab</span></a>
+    <a class="side-link" href="Learn%20Study/register.html?next=%2FLearn%20Study%2Fvirtual-labs.html"><span class="side-icon">🔬</span><span class="side-label">Science Lab</span></a>
   </div>
 
   <div class="side-group">
@@ -1697,7 +1697,7 @@ input:focus-visible {
     <a class="side-link" href="GPAcalculator.html"><span class="side-icon">▦</span><span class="side-label">GPA Calculator</span></a>
     <a class="side-link" href="Periodic%20Table.html"><span class="side-icon">⚛</span><span class="side-label">Periodic Table</span></a>
     <a class="side-link question-bank-link" href="question-bank.html"><span class="side-icon">✦</span><span class="side-label">Exam Question Generator</span></a>
-    <a class="side-link" href="#quiz"><span class="side-icon">☑</span><span class="side-label">Knowledge Quiz</span></a>
+    
   </div>
 
   <div class="side-group">
@@ -1845,7 +1845,7 @@ input:focus-visible {
   <a class="mobile-nav-link mobile-coding-link" href="Code%20Study.html"><span>💻</span><span>Computer</span></a>
   <a class="mobile-nav-link dashboard-nav-link" href="dashboard.html"><span>📊</span><span>Dashboard</span></a>
   <a class="mobile-nav-link mobile-study-link" href="Learn%20Study/index.html"><span>📚</span><span>Study</span></a>
-  <a class="mobile-nav-link" href="Learn%20Study/virtual-labs.html"><span>🔬</span><span>Science Lab</span></a>
+  <a class="mobile-nav-link" href="Learn%20Study/register.html?next=%2FLearn%20Study%2Fvirtual-labs.html"><span>🔬</span><span>Science Lab</span></a>
 </nav>
 
 <script>
@@ -2257,7 +2257,7 @@ document.querySelectorAll('.mobile-nav-link[href^="#"]').forEach(link => {
 @media(prefers-reduced-motion:reduce){#nf-mobile-bottom *{transition:none!important}}
 </style>
 <script id="novafacts-mobile-bottom-script">
-(()=>{if(document.getElementById('nf-mobile-bottom'))return;const p=decodeURIComponent(location.pathname).toLowerCase();const nested=p.includes('/learn study/');const prefix=nested?'../':'';const items=[{id:'home',icon:'🏠',label:'Home',href:prefix+'index.html'},{id:'computer',icon:'💻',label:'Computer',href:prefix+'Code%20Study.html'},{id:'dashboard',icon:'📊',label:'Dashboard',href:prefix+'dashboard.html'},{id:'study',icon:'📚',label:'Study',href:prefix+'Learn%20Study/index.html'},{id:'quiz',icon:'🧠',label:'Quiz',href:prefix+'quiz.html'}];let active='home';if(p.endsWith('/dashboard.html'))active='dashboard';else if(p.endsWith('/code study.html'))active='computer';else if(p.endsWith('/quiz.html'))active='quiz';else if(nested||/periodic table|gpa|question-bank|virtual-lab|ai-learning/.test(p))active='study';const nav=document.createElement('nav');nav.id='nf-mobile-bottom';nav.setAttribute('aria-label','Mobile navigation');nav.innerHTML=items.map(x=>'<a href="'+x.href+'" data-section="'+x.id+'" class="'+(x.id===active?'nf-active':'')+'" '+(x.id===active?'aria-current="page"':'')+'><span class="nf-icon" aria-hidden="true">'+x.icon+'</span><span class="nf-label">'+x.label+'</span></a>').join('');document.body.appendChild(nav)})();
+(()=>{if(document.getElementById('nf-mobile-bottom'))return;const p=decodeURIComponent(location.pathname).toLowerCase();const nested=p.includes('/learn study/');const prefix=nested?'../':'';const items=[{id:'home',icon:'🏠',label:'Home',href:prefix+'index.html'},{id:'computer',icon:'💻',label:'Computer',href:prefix+'Code%20Study.html'},{id:'dashboard',icon:'📊',label:'Dashboard',href:prefix+'dashboard.html'},{id:'study',icon:'📚',label:'Study',href:prefix+'Learn%20Study/index.html'},{id:'labs',icon:'🔬',label:'Science Lab',href:prefix+'Learn%20Study/register.html?next=%2FLearn%20Study%2Fvirtual-labs.html'}];let active='home';if(p.endsWith('/dashboard.html'))active='dashboard';else if(p.endsWith('/code study.html'))active='computer';else if(p.endsWith('/quiz.html'))active='quiz';else if(nested||/periodic table|gpa|question-bank|virtual-lab|ai-learning/.test(p))active='study';const nav=document.createElement('nav');nav.id='nf-mobile-bottom';nav.setAttribute('aria-label','Mobile navigation');nav.innerHTML=items.map(x=>'<a href="'+x.href+'" data-section="'+x.id+'" class="'+(x.id===active?'nf-active':'')+'" '+(x.id===active?'aria-current="page"':'')+'><span class="nf-icon" aria-hidden="true">'+x.icon+'</span><span class="nf-label">'+x.label+'</span></a>').join('');document.body.appendChild(nav)})();
 </script>
 </body>
 </html>
