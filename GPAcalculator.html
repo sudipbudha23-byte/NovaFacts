@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="ne"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f6f8"><title>GPA Calculator | NovaFacts</title>
-<link rel="stylesheet" href="mobile-nav.css"><script defer src="mobile-nav.js"></script><script defer src="Learn Study/study-session.js"></script>
+<meta name="theme-color" content="#f5f6f8">
+<script>
+(()=>{const key="novafacts_gpa_refresh_count",tokenKey="novafacts_study_token";const go=()=>location.replace("/Learn%20Study/register.html?gpa=1&next="+encodeURIComponent("/GPAcalculator.html"));const token=localStorage.getItem(tokenKey);if(token){fetch("/api/study-auth",{method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",body:JSON.stringify({action:"verify",token})}).then(r=>r.json()).then(x=>{if(x&&x.ok&&x.user){sessionStorage.removeItem(key);return}localStorage.removeItem(tokenKey);localStorage.removeItem("novafacts_study_logged_in");localStorage.removeItem("novafacts_study_user");check()}).catch(()=>check())}else check();function check(){const nav=performance.getEntriesByType("navigation")[0];if(nav&&nav.type==="reload"){const n=(Number(sessionStorage.getItem(key))||0)+1;sessionStorage.setItem(key,String(n));if(n>12)go()}}})();
+</script><title>GPA Calculator | NovaFacts</title>
+<link rel="stylesheet" href="mobile-nav.css"><script defer src="mobile-nav.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#202a36;font:15px Arial,sans-serif;line-height:1.5}
 header{background:#fff;border-bottom:1px solid #e1e5ea;padding:13px max(4%,calc((100% - 920px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-weight:700;font-size:20px}.brand small{display:block;font-size:12px;color:#687384;font-weight:400}
@@ -74,4 +77,4 @@ $("resetSubjects").onclick=()=>{rows=options().map(name=>({name,theory:"",practi
 $("calculate").onclick=calculate;$("print").onclick=()=>window.print();
 $("resetAll").onclick=()=>{localStorage.removeItem(key);rows=options().slice(0,3).map(name=>({name,theory:"",practical:""}));render();renderChoices();clearResult();save()};
 init();
-</script><script src="ads-system.js" defer></script></body></html>
+</script></body></html>
