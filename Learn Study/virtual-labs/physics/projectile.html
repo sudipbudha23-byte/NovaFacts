@@ -17,9 +17,24 @@ nav{height:50px;flex:0 0 50px;display:flex;background:#06111b;border-top:1px sol
 @media(max-width:760px){header{height:39px;flex-basis:39px;padding:0 9px}.brand{font-size:10px}.head-actions button{padding:5px 7px;font-size:10px}.controls{right:7px;top:7px;width:min(190px,47vw);max-height:calc(100% - 14px);gap:5px}.card{padding:7px 8px;border-radius:10px}.card h3{font-size:11px;margin-bottom:6px}.card select{padding:6px;font-size:11px}.data-row,.check{font-size:10px}.control{margin:5px 0}.control label{font-size:10px}.hud{left:6px;top:7px;gap:4px}.metric{min-width:57px;padding:5px 6px;border-radius:8px}.metric small{font-size:8px}.metric b{font-size:12px}.toolbar{min-height:76px;padding:7px;gap:6px;justify-content:space-around}.speed-control{width:31%;min-width:105px;padding:6px 7px}.speed-control label{font-size:9px}.btn{padding:9px 9px;font-size:11px}.btn.launch{min-width:58px}.mode{font-size:9px}nav{height:43px;flex-basis:43px}nav button{font-size:9px;padding:2px}}
 @media(max-height:520px) and (orientation:landscape){header{height:32px;flex-basis:32px}.toolbar{min-height:59px;padding:4px}.controls{width:205px}.card{padding:5px 7px}.control{margin:3px 0}.divider{margin:5px 0}nav{height:34px;flex-basis:34px}}
 body.fullscreen-mode .app{position:fixed;inset:0;width:100vw;height:100dvh;height:100svh;z-index:999}
+
+#novaSplash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:radial-gradient(ellipse at 50% 42%,#123b5b 0%,#081b2d 48%,#030b14 100%);color:#f2fbff;transition:opacity .55s ease,visibility .55s ease}
+#novaSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#novaSplash .nova-mark{font-size:clamp(32px,8vw,62px);font-weight:950;letter-spacing:.16em;text-shadow:0 0 28px #32c8ff88;animation:novaGlow 1.6s ease-in-out infinite alternate}
+#novaSplash .nova-sub{font-size:clamp(10px,2.5vw,14px);letter-spacing:.32em;color:#63d8ff;font-weight:800}
+#novaSplash .nova-orbit{width:74px;height:74px;border:1px solid #49cfff55;border-radius:50%;position:relative;margin:8px 0}
+#novaSplash .nova-orbit:before{content:"";position:absolute;inset:9px;border:2px solid transparent;border-top-color:#54d8ff;border-right-color:#54d8ff;border-radius:50%;animation:novaSpin 1.2s linear infinite}
+#novaSplash .nova-orbit:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:24px;text-shadow:0 0 15px #48d9ff}
+#novaSplash .load-track{width:min(310px,70vw);height:5px;border-radius:9px;background:#234157;overflow:hidden;box-shadow:0 0 20px #21bff533}
+#novaSplash .load-fill{height:100%;width:0;background:linear-gradient(90deg,#18a9e5,#7be8ff);border-radius:9px;animation:novaLoad 2.25s cubic-bezier(.2,.7,.2,1) forwards;box-shadow:0 0 12px #48d9ff}
+#novaSplash .load-label{font-size:10px;letter-spacing:.2em;color:#a9c7d8}
+#novaSplash .load-label:after{content:"";animation:novaDots 1s steps(4,end) infinite}
+@keyframes novaSpin{to{transform:rotate(360deg)}}@keyframes novaLoad{0%{width:0}15%{width:17%}55%{width:63%}85%{width:88%}100%{width:100%}}@keyframes novaGlow{to{text-shadow:0 0 38px #32c8ffcc,0 0 65px #32c8ff55}}@keyframes novaDots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
+.app{opacity:0;visibility:hidden;transition:opacity .45s ease}.app.ready{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){#novaSplash .nova-mark,#novaSplash .nova-orbit:before,#novaSplash .load-fill{animation-duration:.01ms;animation-iteration-count:1}}
 </style>
 </head>
-<body><div class="app">
+<body><div id="novaSplash" role="status" aria-label="NovaFacts is loading the physics simulation"><div class="nova-mark">NOVAFACTS</div><div class="nova-sub">VIRTUAL PHYSICS LAB</div><div class="nova-orbit"></div><div class="load-track"><div class="load-fill"></div></div><div class="load-label">LOADING SIMULATION</div></div><div class="app" id="labApp">
 <header><a href="../../virtual-labs.html" style="color:#9db8c8;text-decoration:none;font-size:12px">‹ Labs</a><div class="brand">NOVAFACTS <span>PHYSICS LAB</span></div><div class="head-actions"><button id="fullscreen">⛶ Full screen</button></div></header>
 <main class="stage"><canvas id="scene" class="scene"></canvas>
 <div class="hud"><div class="metric"><small>TIME</small><b id="time">0.00 s</b></div><div class="metric"><small>TRAVELLED</small><b id="travelled">0.0 m</b></div><div class="metric"><small>HEIGHT</small><b id="liveHeight">10.0 m</b></div></div>
@@ -84,6 +99,7 @@ canvas.addEventListener("pointermove",e=>{if(!dragTarget)return;let p=point(e);t
 $("fullscreen").onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();if(screen.orientation?.lock)await screen.orientation.lock("landscape").catch(()=>{})}catch(e){document.body.classList.toggle("fullscreen-mode")}setTimeout(resize,100)};
 document.addEventListener("fullscreenchange",resize);window.addEventListener("resize",resize);
 tab("intro");syncControls();metrics();resize();
+window.addEventListener("load",()=>{setTimeout(()=>{$("labApp").classList.add("ready");$("novaSplash").classList.add("hide");setTimeout(()=>$("novaSplash").remove(),650)},2350)});
 // This simulation does not request browser notifications, alerts, or notification permissions.
 })();
 </script></body></html>
