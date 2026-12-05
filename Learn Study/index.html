@@ -218,6 +218,31 @@ body{background:var(--nf-paper);color:#202642}
 @media(max-width:360px){.profile-menu-wrap #studyUserName{max-width:31vw!important;font-size:11px!important}}
 
 #ranking{scroll-margin-top:24px;outline:none}#ranking:target{border-color:#d6ad58;box-shadow:0 0 0 2px #d6ad5844,0 12px 30px #0003}
+
+/* 2026 NovaFacts Study workspace refresh — authentication pages remain unchanged */
+.top{gap:18px}.top-heading{display:grid;gap:4px}.top-subtitle{font-size:10px;color:#8f9db1;font-weight:600;letter-spacing:.25px}
+.profile{gap:10px}.country-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #3a4659;border-radius:999px;background:#172333;color:#e8edf5;font-size:10px;font-weight:800;white-space:nowrap}.country-chip b{font-size:15px}.top-user-label{font-size:9px;color:#8292a8}.profile strong#studyUserName{font-size:11px;color:#f0f4fa;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workspace-shortcuts{max-width:1400px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.workspace-shortcut{min-width:0;min-height:104px;display:flex;align-items:center;gap:11px;padding:15px;border:1px solid #344156;border-radius:15px;background:linear-gradient(145deg,#202c3d,#151f2d);box-shadow:0 9px 24px #0002;transition:transform .2s,border-color .2s,box-shadow .2s}
+.workspace-shortcut:hover{transform:translateY(-3px);border-color:#d2ad62;box-shadow:0 14px 30px #0003}
+.shortcut-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#d6ad581c;color:#edc878;font-size:22px}
+.workspace-shortcut>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
+.workspace-shortcut small{font-size:8px;letter-spacing:1px;font-weight:900;color:#d8b86f}
+.workspace-shortcut strong{font-size:12px;color:#f2f5fa;line-height:1.3}
+.workspace-shortcut em{font-size:9px;font-style:normal;color:#9eacc0;line-height:1.4}
+.workspace-shortcut>b{color:#d8b86f;font-size:16px}
+.student-home-greeting{margin-bottom:16px}
+.course-discovery,.game-hub,.student-feature-photo,.content{position:relative}
+.course-hero{border-radius:20px!important;box-shadow:0 18px 45px #0003}
+.course-section{margin-top:18px}
+.course-category,.course-tile{transition:transform .2s,border-color .2s,background .2s}
+.course-category:hover,.course-tile:hover{transform:translateY(-2px)}
+.panel,.right-panel,.game-card,.game-stat{backdrop-filter:blur(12px)}
+.lesson,.exam{transition:transform .18s,border-color .18s}
+.lesson:hover,.exam:hover{transform:translateY(-2px);border-color:#c9a65e}
+@media(max-width:1100px){.workspace-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.top{align-items:center}.top-heading{min-width:0}.top-subtitle{display:none}.profile{gap:7px}.top-user-label{display:none}.country-chip{padding:7px 9px}.profile strong#studyUserName{max-width:100px}.workspace-shortcuts{gap:9px}}
+@media(max-width:480px){.workspace-shortcut{min-height:95px;padding:11px;gap:8px}.shortcut-icon{width:35px;height:35px;flex-basis:35px;border-radius:11px;font-size:19px}.workspace-shortcut strong{font-size:10px}.workspace-shortcut em{font-size:8px}.country-chip{font-size:9px}.profile strong#studyUserName{max-width:75px}}
 </style>
 
 <link rel="stylesheet" href="../mobile-nav.css">
@@ -241,7 +266,7 @@ body{background:var(--nf-paper);color:#202642}
 <div class="side-bottom"><div class="nav-label">Settings</div><nav class="nav"><a href="../index.html"><span class="ico">⌂</span>Main Website</a><a href="../contact.html"><span class="ico">✉</span>Contact</a><a href="../privacy-policy.html"><span class="ico">▧</span>Privacy</a></nav></div>
 </aside>
 <main class="main" id="dashboard">
-<header class="top"><h1>Study Dashboard</h1><div class="profile profile-menu-wrap"><span id="studyUserName">NovaFacts Learning</span><button type="button" id="profileMenuToggle" class="avatar profile-menu-trigger" aria-label="Open student profile" aria-expanded="false"><img id="profileTogglePhoto" alt="" hidden><span id="profileToggleInitial">N</span></button>
+<header class="top"><div class="top-heading"><h1>Study Dashboard</h1><small class="top-subtitle">Your personal learning workspace</small></div><div class="profile profile-menu-wrap"><span class="country-chip" title="Country"><b>🇳🇵</b> Nepal</span><span class="top-user-label">Signed in as</span><strong id="studyUserName">NovaFacts Learning</strong><button type="button" id="profileMenuToggle" class="avatar profile-menu-trigger" aria-label="Open student profile" aria-expanded="false"><img id="profileTogglePhoto" alt="" hidden><span id="profileToggleInitial">N</span></button>
 <div class="profile-dropdown" id="profileDropdown" hidden>
   <div class="profile-dropdown-head">
     <div class="profile-photo-wrap">
@@ -265,6 +290,12 @@ body{background:var(--nf-paper);color:#202642}
   <div class="profile-dropdown-footer"><button type="button" id="studyLogout">Sign out</button></div>
 </div></div></header>
 
+<section class="workspace-shortcuts" aria-label="Learning shortcuts">
+ <a class="workspace-shortcut quiz-shortcut" href="../quiz.html"><span class="shortcut-icon">✦</span><span><small>PRACTICE & TEST</small><strong>Quiz Center</strong><em>Challenge your knowledge</em></span><b>↗</b></a>
+ <a class="workspace-shortcut lab-shortcut" href="virtual-labs.html"><span class="shortcut-icon">⚗</span><span><small>HANDS-ON LEARNING</small><strong>Virtual Labs</strong><em>Explore interactive experiments</em></span><b>↗</b></a>
+ <a class="workspace-shortcut paper-shortcut" href="../question-bank.html"><span class="shortcut-icon">▤</span><span><small>EXAM PREPARATION</small><strong>Question Paper Generator</strong><em>Build practice papers</em></span><b>↗</b></a>
+ <a class="workspace-shortcut ai-shortcut" href="../AI-Learning.html"><span class="shortcut-icon">✧</span><span><small>SMART STUDY</small><strong>AI Study Assistant</strong><em>Learn concepts step by step</em></span><b>↗</b></a>
+</section>
 <section class="student-home-greeting" aria-label="Student welcome"><div><small>WELCOME TO NOVAFACTS STUDY</small><h2>Hi, <span id="homeStudentName">Student</span> 👋</h2><p>What would you like to learn today?</p></div><span class="student-notice" aria-label="Notifications">♧</span></section>
 <section class="course-discovery" aria-label="Course discovery">
  <div class="course-hero"><div class="course-hero-head"><div><small>NOVAFACTS STUDY • LEARN EVERY DAY</small><h2>Find your next favorite course</h2><p>Explore subjects, practise skills and keep moving forward.</p></div><div class="course-hero-avatar" id="courseHeroAvatar" aria-label="Student profile">S</div></div>
