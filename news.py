@@ -74,6 +74,58 @@ def ensure_nepali(article: dict) -> bool:
         article["language"] = "en"
         return False
 
+def ai_enrich(article: dict) -> bool:
+    """Optionally create a careful Nepali headline and summary when an API key is configured."""
+    api_key = __import__("os").environ.get("NOVAFACTS_AI_API_KEY", "").strip()
+    if not api_key:
+        return False
+    if article.get("ai_enriched"):
+        return True
+    source_title = clean(article.get("title", ""))
+    source_summary = clean(article.get("summary", ""))[:2500]
+    if not source_title or not source_summary:
+        return False
+    prompt = (
+        "तलको विज्ञान समाचारको स्रोत सामग्री मात्र प्रयोग गरेर नेपालीमा छोटो, स्पष्ट शीर्षक "
+        "र 2-3 वाक्यको सारांश बनाऊ। स्रोतमा नभएको तथ्य, मिति, संख्या वा निष्कर्ष नथप। "
+        "अनिश्चित कुरा निश्चित रूपमा नलेख। JSON मात्र फर्काऊ: "
+        '{"title_ne":"...","summary_ne":"..."}\\n\\n'
+        f"मूल शीर्षक: {source_title}\\nमूल विवरण: {source_summary}"
+    )
+    payload = json.dumps({
+        "model": "gpt-4o-mini",
+        "messages": [
+            {"role": "system", "content": "You are a cautious science-news editor. Never invent facts."},
+            {"role": "user", "content": prompt}
+        ],
+        "response_format": {"type": "json_object"},
+        "temperature": 0.2
+    }).encode("utf-8")
+    request = urllib.request.Request(
+        "https://api.openai.com/v1/chat/completions",
+        data=payload,
+        headers={"Authorization": "Bearer " + api_key,
+                 "Content-Type": "application/json", "User-Agent": USER_AGENT},
+        method="POST"
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=35) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        content = result["choices"][0]["message"]["content"]
+        generated = json.loads(content)
+        title = clean(generated.get("title_ne", ""))
+        summary = clean(generated.get("summary_ne", ""))
+        if not title or not summary:
+            return False
+        article["title_ne"] = title[:240]
+        article["summary_ne"] = summary[:1800]
+        article["ai_enriched"] = True
+        article["language"] = "ne"
+        return True
+    except Exception as exc:
+        print(f"[WARN] AI enrichment failed for {source_title[:70]!r}: {exc}")
+        return False
+
 def parse_date(value: str) -> str:
     if not value:
         return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
@@ -179,7 +231,7 @@ def main() -> None:
             "nepali_summaries": sum(bool(a.get("summary_ne")) for a in articles)
         },
         "articles": articles,
-        "note": "समाचारका शीर्षक र सारांश नेपालीमा अनुवाद गरिएका छन्। मूल समाचार पढ्न स्रोतको लिङ्क खोल्नुहोस्। अनुवाद उपलब्ध नभए मूल भाषा सुरक्षित राखिन्छ।"
+        "note": "समाचार RSS स्रोतबाट स्वतः सङ्कलन हुन्छन्। नेपाली अनुवाद उपलब्ध नभए मूल भाषा सुरक्षित रहन्छ। NOVAFACTS_AI_API_KEY सेट भए AI ले स्रोतमा आधारित शीर्षक र सारांश सुधार गर्छ। प्रत्येक समाचारको मूल स्रोत लिङ्क सुरक्षित राखिन्छ।"
     }
     NEWS_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"NovaFacts: {len(articles)} articles; {added} new; {translated} translated to Nepali.")
