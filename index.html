@@ -44,32 +44,34 @@
 
 <style>
 :root {
-  --bg:#ffffff;
-  --surface:rgba(255,255,255,.98);
-  --surface2:rgba(245,246,248,.98);
-  --hover:#f0f1f3;
-  --text:#17181b;
-  --muted:#555b66;
-  --border:rgba(0,0,0,.13);
-  --accent:#c62828;
-  --accent-soft:rgba(198,40,40,.09);
-  --header:rgba(255,255,255,.97);
-  --shadow:0 8px 24px rgba(0,0,0,.07);
-  --custom-bg:#ffffff;
+  /* Premium editorial dark palette inspired by the supplied reference */
+  --bg:#101012;
+  --surface:rgba(23,23,25,.98);
+  --surface2:#1c1b1d;
+  --hover:#292528;
+  --text:#f2eee8;
+  --muted:#b8b0a6;
+  --border:rgba(218,202,174,.18);
+  --accent:#c7444b;
+  --accent-soft:rgba(199,68,75,.14);
+  --header:rgba(15,15,17,.97);
+  --shadow:0 12px 34px rgba(0,0,0,.28);
+  --custom-bg:#101012;
 }
 
 body.light {
-  --bg:#ffffff;
-  --surface:rgba(255,255,255,.98);
-  --surface2:rgba(245,246,248,.98);
-  --hover:#e8e9ec;
-  --text:#17181b;
-  --muted:#555b66;
-  --border:rgba(0,0,0,.12);
-  --accent:#c62828;
-  --accent-soft:rgba(198,40,40,.09);
-  --header:rgba(255,255,255,.97);
-  --shadow:0 10px 35px rgba(0,0,0,.08);
+  --bg:#f7f4ef;
+  --surface:rgba(255,253,249,.98);
+  --surface2:#eee9e1;
+  --hover:#e8e0d6;
+  --text:#211e1b;
+  --muted:#70675e;
+  --border:rgba(83,65,48,.16);
+  --accent:#a8323c;
+  --accent-soft:rgba(168,50,60,.09);
+  --header:rgba(250,247,241,.97);
+  --shadow:0 10px 32px rgba(45,33,22,.08);
+  --custom-bg:#f7f4ef;
 }
 
 * {box-sizing:border-box}
@@ -1614,6 +1616,70 @@ input:focus-visible {
 @media(max-width:800px){.nova-footer-grid{grid-template-columns:1fr 1fr;gap:24px}}
 @media(max-width:480px){.nova-footer{padding:28px 17px 0!important}.nova-footer-grid{gap:22px 14px}.nova-footer-bottom{margin:0 -17px;padding:13px 17px;display:grid;gap:7px}}
 @media(max-width:340px){.nova-footer-grid{grid-template-columns:1fr}}
+
+/* Editorial typography and refined color treatment only — no layout or behavior changes */
+body {
+  font-family:Inter,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,.welcome h1,.section-heading h2,.quiz-panel h2,.right-panel h3 {
+  font-family:Georgia,"Times New Roman",serif;
+  letter-spacing:-.025em;
+}
+.welcome h1 {
+  font-weight:500;
+  letter-spacing:-.045em;
+}
+.welcome-label,.side-heading,.news-category,.ad-label {
+  letter-spacing:.13em;
+}
+.welcome {
+  background:
+    radial-gradient(circle at 88% 18%,rgba(199,68,75,.11),transparent 34%),
+    radial-gradient(circle at 8% 95%,rgba(184,151,98,.08),transparent 32%),
+    var(--surface);
+}
+.primary-button,.signin,.reset-button {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff8f1;
+}
+.primary-button:hover,.signin:hover,.reset-button:hover {
+  filter:brightness(1.09);
+}
+.brand-mark {
+  background:linear-gradient(145deg,#d8bd83,#9e7841);
+  color:#17130d;
+}
+.brand span:last-child span,.side-link.active,.tool-link:hover,.search-area input:focus {
+  color:var(--accent);
+}
+.news-card,.right-panel,.quiz-panel,.customizer,.welcome {
+  border-color:var(--border);
+}
+.news-card:hover {
+  border-color:rgba(199,68,75,.62);
+}
+.read-more {
+  color:var(--accent);
+}
+.category-chip:hover,.category-chip.active {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff8f1;
+}
+::selection {
+  background:rgba(199,68,75,.28);
+  color:var(--text);
+}
+body.light .welcome {
+  background:
+    radial-gradient(circle at 88% 18%,rgba(168,50,60,.08),transparent 34%),
+    radial-gradient(circle at 8% 95%,rgba(184,151,98,.07),transparent 32%),
+    var(--surface);
+}
 </style>
   <link rel="stylesheet" href="ads-system.css">
 <link rel="stylesheet" href="global-skeleton.css"><script defer src="global-skeleton.js"></script>
