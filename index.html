@@ -2265,30 +2265,63 @@ function showNewsSkeletons(count = 4) {
 
 showNewsSkeletons();
 
-/* LOAD NEWS.JSON */
+/* AUTO LOAD + PERIODIC NEWS REFRESH */
 
-fetch("news.json")
-  .then(response => {
-    if (!response.ok) {
-      throw new Error("news.json लोड हुन सकेन।");
-    }
+function renderCurrentNews() {
+  const activeChip = document.querySelector(".category-chip.active");
+  const selected = activeChip?.dataset.category || "all";
+  const nepaliCategory = categoryMap[selected];
+  const visible = selected === "all"
+    ? allArticles
+    : allArticles.filter(article =>
+        safeText(article.category_ne || article.category) === nepaliCategory ||
+        safeText(article.category) === selected
+      );
+  renderArticles(visible);
+}
 
-    return response.json();
-  })
-  .then(data => {
-    allArticles = Array.isArray(data)
+async function loadNews({ silent = false } = {}) {
+  try {
+    const response = await fetch("news.json?auto=" + Date.now(), {
+      cache: "no-store",
+      headers: { "Accept": "application/json" }
+    });
+    if (!response.ok) throw new Error("news.json लोड हुन सकेन।");
+
+    const data = await response.json();
+    const nextArticles = Array.isArray(data)
       ? data
       : (Array.isArray(data.articles) ? data.articles : []);
 
-    renderArticles(allArticles);
-  })
-  .catch(error => {
+    const previousSignature = allArticles.map(a => a.url || a.title).join("|");
+    const nextSignature = nextArticles.map(a => a.url || a.title).join("|");
+
+    if (!silent || previousSignature !== nextSignature) {
+      allArticles = nextArticles;
+      renderCurrentNews();
+    } else {
+      allArticles = nextArticles;
+    }
+  } catch (error) {
     console.error("समाचार त्रुटि:", error);
+    if (!allArticles.length) {
+      newsGrid.innerHTML = '<div class="empty-message">' + (newsLanguage === "en" ? "Could not load news. Please try again later." : "समाचार लोड हुन सकेन। केही समयपछि फेरि प्रयास गर्नुहोस्।") + "</div>";
+      newsCount.textContent = newsLanguage === "en" ? "News unavailable" : "समाचार उपलब्ध छैन";
+    }
+  }
+}
 
-    newsGrid.innerHTML = '<div class="empty-message">' + (newsLanguage === "en" ? "Could not load news. Please check news.json." : "समाचार लोड हुन सकेन। news.json फाइल जाँच गर्नुहोस्।") + "</div>";
+loadNews();
 
-    newsCount.textContent = newsLanguage === "en" ? "News unavailable" : "समाचार उपलब्ध छैन";
-  });
+/* Check for newly published feed data every five minutes without reloading the page. */
+window.setInterval(() => {
+  if (!document.hidden) loadNews({ silent: true });
+}, 5 * 60 * 1000);
+
+/* Refresh once when the visitor returns to the tab. */
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) loadNews({ silent: true });
+});
 
 
 
