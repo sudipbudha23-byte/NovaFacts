@@ -797,38 +797,6 @@ body.hide-brand-logo .brand-mark {display:none}
 
 .footer-links {display:flex;flex-wrap:wrap;gap:15px;margin-bottom:10px}
 .footer a:hover {color:var(--accent)}
-.footer-social {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:20px 22px;
-  margin:18px 0 0;
-  background:#061225;
-  border-radius:10px;
-}
-.footer-social a {
-  width:44px;
-  height:44px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border:1px solid rgba(255,255,255,.22);
-  border-radius:50%;
-  color:#f7f9ff;
-  transition:background .2s,border-color .2s,transform .2s;
-}
-.footer-social a:hover {
-  color:#fff;
-  background:#17345c;
-  border-color:rgba(255,255,255,.65);
-  transform:translateY(-2px);
-}
-.footer-social svg {width:19px;height:19px;fill:currentColor;display:block}
-.footer-social a:focus-visible {outline:2px solid #8ab4ff;outline-offset:3px}
-@media(max-width:760px) {
-  .footer-social {padding:17px;gap:10px}
-  .footer-social a {width:42px;height:42px}
-}
 
 /* SIDEBAR COLLAPSE */
 
@@ -1630,80 +1598,33 @@ input:focus-visible {
 }
 
 
-/* NOVAFACTS PREMIUM NAVY THEME + RESPONSIVE FOUR-COLUMN FOOTER */
-:root {
-  --bg:#071426;
-  --surface:rgba(12,27,48,.97);
-  --surface2:#10223b;
-  --hover:#183252;
-  --text:#f3f6fc;
-  --muted:#b1bfd3;
-  --border:rgba(174,195,224,.16);
-  --accent:#e6b84c;
-  --accent-soft:rgba(230,184,76,.13);
-  --header:rgba(6,18,35,.96);
-  --shadow:0 12px 34px rgba(0,0,0,.22);
-  --custom-bg:#071426;
+/* Footer-only layout: preserve the original homepage theme and components */
+.footer {padding:38px 5% 0!important;text-align:left!important}
+.footer-grid {display:grid;grid-template-columns:1.35fr 1fr .9fr 1.1fr;gap:34px;max-width:1380px;margin:0 auto;padding-bottom:30px}
+.footer-col {min-width:0}
+.footer-brand {font-size:21px;font-weight:800;margin:0 0 12px;color:var(--text)}
+.footer-description {max-width:330px;line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 14px}
+.footer-heading {font-size:15px;font-weight:800;color:var(--text);margin:0 0 13px}
+.footer-list {display:grid;gap:9px;list-style:none;padding:0;margin:0}
+.footer-list a {color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s}
+.footer-list a:hover {color:var(--accent)}
+.footer-social {display:flex;gap:10px;margin-top:17px;align-items:center}
+.footer-social a {width:43px;height:43px;border:1px solid var(--border);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--text);transition:transform .2s,background .2s}
+.footer-social a:hover {transform:translateY(-2px);background:var(--accent-soft)}
+.footer-social svg {width:18px;height:18px;fill:currentColor}
+.footer-bottom {border-top:1px solid var(--border);margin:0 -5.56%;padding:15px 5.56%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.footer-bottom a {color:inherit;text-decoration:none}
+.footer-bottom a:hover {color:var(--accent)}
+.footer-contact {overflow-wrap:anywhere}
+@media(max-width:850px){.footer-grid{grid-template-columns:1fr 1fr;gap:26px}}
+@media(max-width:520px){
+ .footer{padding:30px 18px 0!important}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:24px 16px;padding-bottom:24px}
+ .footer-brand{font-size:19px}.footer-description,.footer-list a{font-size:13px}
+ .footer-heading{font-size:14px}.footer-social{gap:8px}.footer-social a{width:39px;height:39px}
+ .footer-bottom{margin:0 -18px;padding:14px 18px;display:grid;gap:7px;font-size:12px}
 }
-body {background:var(--bg);color:var(--text)}
-body.light {
-  --bg:#f7f9fc;--surface:rgba(255,255,255,.98);--surface2:#eef2f8;
-  --hover:#e6ecf5;--text:#172235;--muted:#58677d;--border:rgba(20,40,70,.13);
-  --accent:#a87517;--accent-soft:rgba(168,117,23,.10);--header:rgba(255,255,255,.97);
-  --shadow:0 10px 30px rgba(16,35,65,.08);--custom-bg:#f7f9fc;
-}
-.footer {
-  width:100%;margin:46px 0 0;padding:48px max(24px,calc((100% - 1380px)/2)) 0;
-  border:0;background:#061225;color:#b6c4d8;font-size:14px;line-height:1.7;
-}
-.footer-grid {
-  display:grid;grid-template-columns:1.35fr 1fr .82fr 1fr;gap:clamp(24px,4vw,64px);
-  padding:0 0 42px;
-}
-.footer-column {min-width:0}
-.footer-brand {display:flex;align-items:center;gap:11px;margin-bottom:18px;color:#fff;font-size:22px;font-weight:800;letter-spacing:-.5px}
-.footer-brand img {width:48px;height:48px;object-fit:contain;border-radius:9px;background:#fff}
-.footer-description {max-width:350px;margin:0 0 16px;color:#b6c4d8;font-size:14px;line-height:1.8}
-.footer-heading {margin:0 0 15px;color:#fff;font-size:16px;font-weight:800}
-.footer-list {display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.footer-list a {color:#b6c4d8;text-decoration:none;transition:color .2s,transform .2s}
-.footer-list a:hover {color:#fff;transform:translateX(3px)}
-.footer-social {display:flex;align-items:center;gap:10px;margin-top:22px}
-.footer-social a {
-  width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;
-  border:1px solid rgba(194,211,237,.24);border-radius:50%;color:#f7f9ff;
-  transition:background .2s,border-color .2s,transform .2s;
-}
-.footer-social a:hover {color:#fff;background:#17345c;border-color:rgba(255,255,255,.65);transform:translateY(-3px)}
-.footer-social svg {width:19px;height:19px;fill:currentColor;display:block}
-.footer-contact-link {display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
-.footer-contact-link svg {width:18px;height:18px;flex:0 0 auto;fill:currentColor}
-.footer-contact-note {margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(194,211,237,.15);color:#b6c4d8}
-.footer-contact-button {display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 15px;border:1px solid rgba(194,211,237,.55);border-radius:24px;color:#dbe6f5!important;font-weight:700}
-.footer-bottom {
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  margin:0 - max(24px,calc((100% - 1380px)/2));padding:17px max(24px,calc((100% - 1380px)/2));
-  border-top:1px solid rgba(194,211,237,.15);color:#b6c4d8;font-size:13px;
-}
-.footer-bottom-links {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.footer-bottom a {color:#cbd7e7;text-decoration:none}
-.footer-bottom a:hover {color:#fff}
-.footer-divider {color:#50627c}
-@media(max-width:900px) {
-  .footer-grid {grid-template-columns:1fr 1fr;gap:32px}
-}
-@media(max-width:560px) {
-  .footer {margin-top:30px;padding:34px 20px 0}
-  .footer-grid {grid-template-columns:1fr 1fr;gap:28px 18px;padding-bottom:30px}
-  .footer-brand {font-size:19px}
-  .footer-description {font-size:13px}
-  .footer-heading {font-size:14px}
-  .footer-list {gap:9px;font-size:13px}
-  .footer-social {gap:8px}
-  .footer-social a {width:40px;height:40px}
-  .footer-bottom {margin:0 -20px;padding:16px 20px;display:grid;gap:8px;font-size:12px}
-}
-@media(max-width:370px) {.footer-grid{grid-template-columns:1fr}}
+@media(max-width:350px){.footer-grid{grid-template-columns:1fr}}
 </style>
   <link rel="stylesheet" href="ads-system.css">
 <link rel="stylesheet" href="global-skeleton.css"><script defer src="global-skeleton.js"></script>
@@ -1820,89 +1741,88 @@ body.light {
   </div>
 </aside>
 
-<!-- M  <!-- PREMIUM NOVAFACTS FOOTER -->
-  <footer class="footer">
-    <div class="footer-grid">
-      <section class="footer-column">
-        <a class="footer-brand" href="index.html">
-          <img src="logo.png" alt="NovaFacts logo" loading="lazy">
-          <span>NovaFacts</span>
-        </a>
-        <p class="footer-description">Science, space, physics and technology — discover ideas, explore interactive learning tools, and stay curious with NovaFacts.</p>
-        <div class="footer-social" aria-label="NovaFacts social links">
-          <a href="https://www.youtube.com/@DAREVIXQUIZ" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>
-          </a>
-          <a href="https://www.facebook.com/profile.php?id=61596522042420" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z"/></svg>
-          </a>
-          <a href="mailto:sudipbudha23@gmail.com" aria-label="Email NovaFacts" title="Email">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
-          </a>
-        </div>
-      </section>
+<!-- MAIN -->
+<main class="main-layout">
+<section class="main-content">
 
-      <section class="footer-column">
-        <h2 class="footer-heading">Browse by subject</h2>
-        <ul class="footer-list">
-          <li><a href="science-articles.html">Science &amp; Discoveries</a></li>
-          <li><a href="black-holes.html">Space &amp; Universe</a></li>
-          <li><a href="articles.html">Science Articles</a></li>
-          <li><a href="human-reality.html">Human Reality</a></li>
-          <li><a href="Learn%20Study/science-lab.html">Physics &amp; Science Lab</a></li>
-          <li><a href="Learn%20Study/virtual-labs.html">Virtual Labs</a></li>
-        </ul>
-      </section>
 
-      <section class="footer-column">
-        <h2 class="footer-heading">Quick links</h2>
-        <ul class="footer-list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="Learn%20Study/index.html">Study Centre</a></li>
-          <li><a href="question-bank.html">Question Generator</a></li>
-          <li><a href="GPAcalculator.html">GPA Calculator</a></li>
-          <li><a href="Periodic%20Table.html">Periodic Table</a></li>
-          <li><a href="quiz.html">Knowledge Quiz</a></li>
-          <li><a href="about.html">About NovaFacts</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </section>
-
-      <section class="footer-column">
-        <h2 class="footer-heading">Get in touch</h2>
-        <ul class="footer-list">
-          <li><a class="footer-contact-link" href="mailto:sudipbudha23@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg> sudipbudha23@gmail.com</a></li>
-        </ul>
-        <div class="footer-contact-note">Questions, feedback or suggestions?</div>
-        <a class="footer-contact-button" href="contact.html">✎ Contact NovaFacts</a>
-      </section>
+<nav class="category-bar" id="topics" aria-label="समाचारका विषय">
+  <button class="category-chip active" data-category="all">सबै समाचार</button>
+  <button class="category-chip" data-category="Science">विज्ञान</button>
+  <button class="category-chip" data-category="Space">अन्तरिक्ष</button>
+  <button class="category-chip" data-category="AI">कृत्रिम बुद्धिमत्ता</button>
+  <button class="category-chip" data-category="Physics">भौतिकशास्त्र</button>
+  <button class="category-chip" data-category="Earth">पृथ्वी तथा वातावरण</button>
+  <button class="category-chip" data-category="Biology">जीवविज्ञान</button>
+</nav>
+  <section class="welcome nova-hero">
+    <div class="hero-slides" aria-hidden="true">
+      <img class="hero-slide active" src="logo2.png" alt="" loading="eager" fetchpriority="high" decoding="async">
+      <img class="hero-slide" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy">
+      <img class="hero-slide" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy">
+      <img class="hero-slide" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy">
     </div>
-    <div class="footer-bottom">
-      <div class="footer-bottom-links">
-        <span>© <span id="novaFooterYear">2026</span> NovaFacts. All rights reserved.</span>
-        <span class="footer-divider">|</span>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <span class="footer-divider">|</span>
-        <a href="contact.html">Contact</a>
-      </div>
-      <div>Website: <a href="https://novafacts.pages.dev/" target="_blank" rel="noopener noreferrer">novafacts.pages.dev</a> &nbsp; · &nbsp; Made with ♥ in Nepal</div>
-    </div>
-  </footer>come to NovaFacts</div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-content">
+    <div class="welcome-label">Welcome to NovaFacts</div>
     <h1>Explore the Universe.<br>Understand the Future.</h1>
     <p>
       Discover science, space, artificial intelligence, physics and
       fascinating knowledge — all in one place.
     </p>
-    <div class="welcome-actions">
-      <a href="#latest" class="primary-button">Explore Latest News →</a>
-      <a href="quiz.html" class="secondary-button">Try Knowledge Quiz →</a>
-      <a href="question-bank.html" class="primary-button question-bank-cta">✦ Exam Question Generator</a>
-    </div>
-    </div>
-    <div class="hero-dots" aria-label="Hero image slides">
-      <button class="hero-dot active" type="button" aria-label="Show slide 1"></button>
-      <button class="hero-dot" type="button" aria-label="Show slide 2"></button>
-      <button class="hero-dot" type="button" aria-label="Show slide 3"></button>
+   <!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <section class="footer-col">
+      <div class="footer-brand">NovaFacts</div>
+      <p class="footer-description">Science, space, AI and physics. Explore discoveries, learn new ideas and stay curious with NovaFacts.</p>
+      <nav class="footer-social" aria-label="NovaFacts social links">
+        <a href="https://www.youtube.com/@DAREVIXQUIZ" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61596522042420" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z"/></svg>
+        </a>
+        <a href="mailto:sudipbudha23@gmail.com" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+        </a>
+      </nav>
+    </section>
+    <section class="footer-col">
+      <h3 class="footer-heading">Browse by subject</h3>
+      <ul class="footer-list">
+        <li><a href="articles.html">Science Articles</a></li>
+        <li><a href="black-holes.html">Space &amp; Universe</a></li>
+        <li><a href="human-reality.html">Human Reality</a></li>
+        <li><a href="Learn%20Study/science-lab.html">Science Lab</a></li>
+        <li><a href="Learn%20Study/virtual-labs.html">Virtual Labs</a></li>
+      </ul>
+    </section>
+    <section class="footer-col">
+      <h3 class="footer-heading">Quick links</h3>
+      <ul class="footer-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Learn%20Study/index.html">Study Centre</a></li>
+        <li><a href="question-bank.html">Question Generator</a></li>
+        <li><a href="GPAcalculator.html">GPA Calculator</a></li>
+        <li><a href="Periodic%20Table.html">Periodic Table</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </section>
+    <section class="footer-col">
+      <h3 class="footer-heading">Get in touch</h3>
+      <ul class="footer-list">
+        <li class="footer-contact"><a href="mailto:sudipbudha23@gmail.com">✉ sudipbudha23@gmail.com</a></li>
+        <li><a href="contact.html">Contact NovaFacts</a></li>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+      </ul>
+    </section>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 NovaFacts. All rights reserved.</span>
+    <span>Website: <a href="https://novafacts.pages.dev/" target="_blank" rel="noopener noreferrer">novafacts.pages.dev</a> · Made with ♥ in Nepal</span>
+  </div>
+</footer>tton class="hero-dot" type="button" aria-label="Show slide 3"></button>
       <button class="hero-dot" type="button" aria-label="Show slide 4"></button>
     </div>
   </section>
@@ -1955,14 +1875,6 @@ body.light {
     </div>
     <div>© 2026 NovaFacts. All rights reserved.</div>
     <div>Science • Space • AI • Physics • Knowledge</div>
-    <nav class="footer-social" aria-label="Social media links">
-      <a href="https://www.youtube.com/@DAREVIXQUIZ" target="_blank" rel="noopener noreferrer" aria-label="DAREVIX QUIZ on YouTube" title="YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>
-      </a>
-      <a href="https://www.facebook.com/profile.php?id=61596522042420" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile" title="Facebook">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z"/></svg>
-      </a>
-    </nav>
   </footer>
 </section>
 
@@ -1986,13 +1898,6 @@ body.light {
            alt="Advertisement" width="728" height="90" loading="lazy">
     </a>
   </div>
-
-  <section class="right-panel" style="text-align:center">
-    <div style="font-size:30px;margin-bottom:8px" aria-hidden="true">▶</div>
-    <h3 style="margin-bottom:8px">DAREVIX QUIZ</h3>
-    <p style="color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 14px">Watch science, facts and quiz videos on our YouTube channel.</p>
-    <a href="https://www.youtube.com/@DAREVIXQUIZ" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:22px;background:#e62117;color:#fff;font-size:13px;font-weight:800">▶ Subscribe on YouTube</a>
-  </section>
 
   <section class="right-panel">
     <h3>✨ About NovaFacts</h3>
@@ -2048,7 +1953,7 @@ function applyTheme(theme) {
     .setAttribute("content", theme === "light" ? "#ffffff" : "#101114");
 }
 
-applyTheme("dark");
+applyTheme("light");
 
 themeToggle.addEventListener("click", () => {
   applyTheme(document.body.classList.contains("light") ? "dark" : "light");
