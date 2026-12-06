@@ -1797,6 +1797,24 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .customize-button { transition: none; }
 }
 
+
+.language-toggle {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border, rgba(255,255,255,.18));
+  border-radius: 10px;
+  background: var(--surface, rgba(255,255,255,.07));
+  color: var(--text, inherit);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.language-toggle:hover { border-color: var(--accent, #e34b55); }
+@media (max-width: 760px) {
+  .language-toggle { min-height: 32px; padding: 0 9px; font-size: 11px; }
+}
 </style>
   <link rel="stylesheet" href="ads-system.css">
 <link rel="stylesheet" href="global-skeleton.css"><script defer src="global-skeleton.js"></script>
@@ -1829,6 +1847,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     <a class="study-link" href="Learn%20Study/index.html">Study</a>
     <a class="study-link" href="Code%20Study.html" style="border-color:#2b9b78;background:linear-gradient(135deg,#124b3b,#092d27);color:#9cf0cc;box-shadow:0 0 10px #21a87944">Coding</a>
     <a class="signin" id="googleSignIn" href="login.html" title="Sign in">◉ Sign in</a>
+    <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">नेपाली</button>
   </div>
 </header>
 
@@ -2467,6 +2486,89 @@ document.querySelectorAll('.mobile-nav-link[href^="#"]').forEach(link => {
 });
 
 </script>
+
+<script>
+/* NovaFacts bilingual interface: Nepali is the default; news content stays Nepali. */
+(() => {
+  const button = document.getElementById("languageToggle");
+  if (!button) return;
+  const translations = {
+    ".menu-button": ["☰", "☰"],
+    ".search-area input": ["Search science, space, AI...", "विज्ञान, अन्तरिक्ष, एआई खोज्नुहोस्..."],
+    ".study-link[href^='Learn']": ["Study", "अध्ययन"],
+    ".signin": ["◉ Sign in", "◉ लगइन"],
+    ".side-link[href='index.html'] .side-label": ["Home", "गृहपृष्ठ"],
+    ".side-link[href='#latest'] .side-label": ["Latest News", "ताजा समाचार"],
+    ".side-link[href*='virtual-labs'] .side-label": ["Science Lab", "विज्ञान प्रयोगशाला"],
+    ".side-heading:nth-of-type(1)": ["Explore", "अन्वेषण"],
+    ".side-link[href='#topics'] .side-label": ["All Topics", "सबै विषय"],
+    ".side-link[href='black-holes.html'] .side-label": ["Space & Universe", "अन्तरिक्ष र ब्रह्माण्ड"],
+    ".side-link[href='human-reality.html'] .side-label": ["Human Reality", "मानव यथार्थ"],
+    ".side-link[href='articles.html'] .side-label": ["Articles", "लेखहरू"],
+    ".side-link[href='GPAcalculator.html'] .side-label": ["GPA Calculator", "जीपीए क्याल्कुलेटर"],
+    ".side-link[href='Periodic%20Table.html'] .side-label": ["Periodic Table", "आवर्त सारणी"],
+    ".side-link.question-bank-link .side-label": ["Exam Question Generator", "परीक्षा प्रश्न निर्माता"],
+    ".welcome-label": ["Welcome to NovaFacts", "NovaFacts मा स्वागत छ"],
+    ".welcome h1": ["Explore the Universe. Understand the Future.", "ब्रह्माण्ड बुझौँ। भविष्यलाई चिनौँ।"],
+    ".welcome-content-never-used": ["", ""],
+    ".welcome p": ["Discover science, space, artificial intelligence, physics and fascinating knowledge — all in one place.", "विज्ञान, अन्तरिक्ष, कृत्रिम बुद्धिमत्ता, भौतिकशास्त्र र रोचक ज्ञान एउटै ठाउँमा पत्ता लगाउनुहोस्।"],
+    ".welcome-actions .primary-button:not(.question-bank-cta)": ["Explore Latest News →", "ताजा समाचार हेर्नुहोस् →"],
+    ".welcome-actions .secondary-button": ["Try Knowledge Quiz →", "ज्ञान क्विज खेल्नुहोस् →"],
+    ".welcome-actions .question-bank-cta": ["✦ Exam Question Generator", "✦ परीक्षा प्रश्न निर्माता"],
+    ".mobile-learning-links a:first-child strong": ["Study", "अध्ययन"],
+    ".mobile-learning-links a:first-child small": ["Notes & learning", "नोट र अध्ययन"],
+    ".mobile-learning-links a:last-child strong": ["Coding Study", "कोडिङ अध्ययन"],
+    ".mobile-learning-links a:last-child small": ["Learn to code", "कोडिङ सिक्नुहोस्"],
+    ".section-heading h2": ["Latest Discoveries", "नवीनतम खोजहरू"],
+    ".quiz-panel h2": ["🧠 Test Your Knowledge", "🧠 आफ्नो ज्ञान जाँच्नुहोस्"],
+    ".quiz-panel p": ["Try a quick science question.", "विज्ञानको एउटा छोटो प्रश्न हल गर्नुहोस्।"],
+    "#nextQuestion": ["Next Question →", "अर्को प्रश्न →"],
+    ".right-panel h3": ["🛠 Explore Tools", "🛠 उपयोगी उपकरणहरू"],
+    ".tool-link[href='GPAcalculator.html'] span:last-child": ["GPA Calculator", "जीपीए क्याल्कुलेटर"],
+    ".tool-link[href='quiz.html'] span:last-child": ["Knowledge Quiz", "ज्ञान क्विज"],
+    ".tool-link[href='about.html'] span:last-child": ["About NovaFacts", "NovaFacts बारेमा"],
+    ".right-panel:nth-of-type(3) h3": ["✨ About NovaFacts", "✨ NovaFacts बारेमा"],
+    ".nova-footer-col:nth-of-type(1) p": ["Science, space, AI and physics. Explore discoveries, learn new ideas and stay curious with NovaFacts.", "विज्ञान, अन्तरिक्ष, एआई र भौतिकशास्त्र। नयाँ खोजहरू बुझ्नुहोस् र NovaFacts सँग जिज्ञासु रहनुहोस्।"]
+  };
+  const categoryLabels = [
+    ["All Topics", "सबै समाचार"],
+    ["Science", "विज्ञान"],
+    ["Space", "अन्तरिक्ष"],
+    ["Artificial Intelligence", "कृत्रिम बुद्धिमत्ता"],
+    ["Physics", "भौतिकशास्त्र"],
+    ["Earth & Environment", "पृथ्वी तथा वातावरण"],
+    ["Biology", "जीवविज्ञान"]
+  ];
+  const categoryButtons = [...document.querySelectorAll(".category-chip")];
+  function setLanguage(language) {
+    document.documentElement.lang = language === "en" ? "en" : "ne";
+    Object.entries(translations).forEach(([selector, values]) => {
+      const element = document.querySelector(selector);
+      if (element) element.textContent = values[language === "en" ? 0 : 1];
+    });
+    categoryButtons.forEach((element, index) => {
+      const pair = categoryLabels[index];
+      if (pair) element.textContent = pair[language === "en" ? 0 : 1];
+    });
+    const quizPrompt = document.querySelector(".quiz-panel p");
+    if (quizPrompt) quizPrompt.textContent = language === "en" ? "Try a quick science question." : "विज्ञानको एउटा छोटो प्रश्न हल गर्नुहोस्।";
+    button.textContent = language === "en" ? "नेपाली" : "EN";
+    button.setAttribute("aria-label", language === "en" ? "Switch to Nepali" : "Switch to English");
+    try { localStorage.setItem("novafacts-language", language); } catch (error) {}
+  }
+  let current = "ne";
+  try {
+    const saved = localStorage.getItem("novafacts-language");
+    if (saved === "en" || saved === "ne") current = saved;
+  } catch (error) {}
+  button.addEventListener("click", () => {
+    current = current === "ne" ? "en" : "ne";
+    setLanguage(current);
+  });
+  setLanguage(current);
+})();
+</script>
+
 <script src="ads-system.js" defer></script>
 
 <!-- NovaFacts shared mobile bottom navigation -->
