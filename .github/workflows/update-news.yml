@@ -35,6 +35,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No news changes to commit."
           else
-            git commit -m "Daily NovaFacts news update"
+            git commit -m "Automatic NovaFacts news update"
             git push
           fi
