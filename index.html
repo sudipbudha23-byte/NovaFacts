@@ -2147,19 +2147,23 @@ const newsGrid = document.getElementById("newsGrid");
 const newsCount = document.getElementById("newsCount");
 
 let allArticles = [];
+let newsLanguage = "ne";
+try { newsLanguage = localStorage.getItem("novafacts-language") === "en" ? "en" : "ne"; } catch (error) {}
+
+const newsCategoryEnglish = {"विज्ञान":"Science","अन्तरिक्ष":"Space","कृत्रिम बुद्धिमत्ता":"Artificial Intelligence","भौतिकशास्त्र":"Physics","पृथ्वी तथा वातावरण":"Earth & Environment","जीवविज्ञान":"Biology","प्रविधि":"Technology","नेपाल":"Nepal","विश्व":"World"};
 
 function safeText(value) {
   return String(value ?? "").trim();
 }
 
 function nepaliDate(value) {
-  if (!value) return "मिति उपलब्ध छैन";
+  if (!value) return newsLanguage === "en" ? "Date unavailable" : "मिति उपलब्ध छैन";
 
   const date = new Date(value);
 
-  if (Number.isNaN(date.getTime())) return "मिति उपलब्ध छैन";
+  if (Number.isNaN(date.getTime())) return newsLanguage === "en" ? "Date unavailable" : "मिति उपलब्ध छैन";
 
-  return new Intl.DateTimeFormat("ne-NP", {
+  return new Intl.DateTimeFormat(newsLanguage === "en" ? "en-US" : "ne-NP", {
     timeZone: "Asia/Kathmandu",
     year: "numeric",
     month: "long",
@@ -2178,13 +2182,13 @@ function renderArticles(articles) {
     empty.className = "empty-message";
     empty.textContent = "यस श्रेणीमा समाचार उपलब्ध छैन।";
     newsGrid.appendChild(empty);
-    newsCount.textContent = "० समाचार";
+    newsCount.textContent = newsLanguage === "en" ? "0 articles" : "० समाचार";
     return;
   }
 
   newsCount.textContent =
-    new Intl.NumberFormat("ne-NP").format(articles.length) +
-    " समाचार";
+    new Intl.NumberFormat(newsLanguage === "en" ? "en-US" : "ne-NP").format(articles.length) +
+    (newsLanguage === "en" ? " articles" : " समाचार");
 
   articles.forEach(article => {
     const card = document.createElement("article");
@@ -2196,15 +2200,15 @@ function renderArticles(articles) {
     const category = document.createElement("div");
     category.className = "news-category";
     category.textContent =
-      safeText(article.category_ne || "विज्ञान");
+      newsLanguage === "en" ? (newsCategoryEnglish[safeText(article.category_ne || article.category)] || safeText(article.category || "Science")) : safeText(article.category_ne || "विज्ञान");
 
     const title = document.createElement("h3");
     title.textContent =
-      safeText(article.title_ne || "शीर्षक उपलब्ध छैन");
+      newsLanguage === "en" ? safeText(article.title || article.title_en || article.title_ne || "Title unavailable") : safeText(article.title_ne || "शीर्षक उपलब्ध छैन");
 
     const summary = document.createElement("p");
     summary.textContent =
-      safeText(article.summary_ne || "विवरण उपलब्ध छैन।");
+      newsLanguage === "en" ? safeText(article.summary || article.summary_en || article.summary_ne || "Summary unavailable.") : safeText(article.summary_ne || "विवरण उपलब्ध छैन।");
 
     const meta = document.createElement("div");
     meta.className = "news-meta";
@@ -2220,7 +2224,7 @@ function renderArticles(articles) {
 
     const link = document.createElement("a");
     link.className = "read-more";
-    link.textContent = "पूरा समाचार पढ्नुहोस् ↗";
+    link.textContent = newsLanguage === "en" ? "Read full story ↗" : "पूरा समाचार पढ्नुहोस् ↗";
 
     const articleURL = safeText(article.url || article.link);
 
@@ -2237,7 +2241,7 @@ function renderArticles(articles) {
       link.href = "#";
       link.addEventListener("click", event => {
         event.preventDefault();
-        alert("यो समाचारको आधिकारिक लिङ्क उपलब्ध छैन।");
+        alert(newsLanguage === "en" ? "The original news link is unavailable." : "यो समाचारको आधिकारिक लिङ्क उपलब्ध छैन।");
       });
     }
 
@@ -2281,10 +2285,9 @@ fetch("news.json")
   .catch(error => {
     console.error("समाचार त्रुटि:", error);
 
-    newsGrid.innerHTML =
-      '<div class="empty-message">समाचार लोड हुन सकेन। news.json फाइल जाँच गर्नुहोस्।</div>';
+    newsGrid.innerHTML = '<div class="empty-message">' + (newsLanguage === "en" ? "Could not load news. Please check news.json." : "समाचार लोड हुन सकेन। news.json फाइल जाँच गर्नुहोस्।") + "</div>";
 
-    newsCount.textContent = "समाचार उपलब्ध छैन";
+    newsCount.textContent = newsLanguage === "en" ? "News unavailable" : "समाचार उपलब्ध छैन";
   });
 
 
@@ -2332,9 +2335,9 @@ document.getElementById("searchForm").addEventListener("submit", event => {
 
   const results = allArticles.filter(article => {
     const text = [
-      article.title_ne,
-      article.summary_ne,
-      article.category_ne,
+      article.title, article.summary, article.category,
+      article.title_en, article.summary_en,
+      article.title_ne, article.summary_ne, article.category_ne,
       article.source
     ].map(safeText).join(" ").toLowerCase();
 
@@ -2555,6 +2558,8 @@ document.querySelectorAll('.mobile-nav-link[href^="#"]').forEach(link => {
     button.textContent = language === "en" ? "नेपाली" : "EN";
     button.setAttribute("aria-label", language === "en" ? "Switch to Nepali" : "Switch to English");
     try { localStorage.setItem("novafacts-language", language); } catch (error) {}
+    newsLanguage = language;
+    if (typeof allArticles !== "undefined" && allArticles.length && typeof renderArticles === "function") renderArticles(allArticles);
   }
   let current = "ne";
   try {
