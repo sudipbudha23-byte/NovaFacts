@@ -1598,33 +1598,22 @@ input:focus-visible {
 }
 
 
-/* Footer-only layout: preserve the original homepage theme and components */
-.footer {padding:38px 5% 0!important;text-align:left!important}
-.footer-grid {display:grid;grid-template-columns:1.35fr 1fr .9fr 1.1fr;gap:34px;max-width:1380px;margin:0 auto;padding-bottom:30px}
-.footer-col {min-width:0}
-.footer-brand {font-size:21px;font-weight:800;margin:0 0 12px;color:var(--text)}
-.footer-description {max-width:330px;line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 14px}
-.footer-heading {font-size:15px;font-weight:800;color:var(--text);margin:0 0 13px}
-.footer-list {display:grid;gap:9px;list-style:none;padding:0;margin:0}
-.footer-list a {color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s}
-.footer-list a:hover {color:var(--accent)}
-.footer-social {display:flex;gap:10px;margin-top:17px;align-items:center}
-.footer-social a {width:43px;height:43px;border:1px solid var(--border);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--text);transition:transform .2s,background .2s}
-.footer-social a:hover {transform:translateY(-2px);background:var(--accent-soft)}
-.footer-social svg {width:18px;height:18px;fill:currentColor}
-.footer-bottom {border-top:1px solid var(--border);margin:0 -5.56%;padding:15px 5.56%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
-.footer-bottom a {color:inherit;text-decoration:none}
-.footer-bottom a:hover {color:var(--accent)}
-.footer-contact {overflow-wrap:anywhere}
-@media(max-width:850px){.footer-grid{grid-template-columns:1fr 1fr;gap:26px}}
-@media(max-width:520px){
- .footer{padding:30px 18px 0!important}
- .footer-grid{grid-template-columns:1fr 1fr;gap:24px 16px;padding-bottom:24px}
- .footer-brand{font-size:19px}.footer-description,.footer-list a{font-size:13px}
- .footer-heading{font-size:14px}.footer-social{gap:8px}.footer-social a{width:39px;height:39px}
- .footer-bottom{margin:0 -18px;padding:14px 18px;display:grid;gap:7px;font-size:12px}
-}
-@media(max-width:350px){.footer-grid{grid-template-columns:1fr}}
+/* Footer-only styles. The original homepage layout, colors and hero remain unchanged. */
+.nova-footer{padding:34px 5% 0!important;text-align:left!important}
+.nova-footer-grid{display:grid;grid-template-columns:1.3fr 1fr .9fr 1.1fr;gap:30px;max-width:1380px;margin:0 auto;padding-bottom:28px}
+.nova-footer-col{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.nova-footer-col h3{margin:0 0 7px;font-size:15px;font-weight:800;color:var(--text)}
+.nova-footer-col p{max-width:310px;margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.nova-footer-col>a{color:var(--muted);text-decoration:none;font-size:13px;overflow-wrap:anywhere}
+.nova-footer-col>a:hover{color:var(--accent)}
+.nova-footer-social{display:flex;gap:9px;margin-top:10px}
+.nova-footer-social a{width:42px;height:42px;border:1px solid var(--border);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--text);text-decoration:none;font-size:18px;font-weight:700}
+.nova-footer-social a:hover{background:var(--accent-soft)}
+.nova-footer-bottom{border-top:1px solid var(--border);margin:0 -5.56%;padding:14px 5.56%;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.nova-footer-bottom a{color:inherit;text-decoration:none}
+@media(max-width:800px){.nova-footer-grid{grid-template-columns:1fr 1fr;gap:24px}}
+@media(max-width:480px){.nova-footer{padding:28px 17px 0!important}.nova-footer-grid{gap:22px 14px}.nova-footer-bottom{margin:0 -17px;padding:13px 17px;display:grid;gap:7px}}
+@media(max-width:340px){.nova-footer-grid{grid-template-columns:1fr}}
 </style>
   <link rel="stylesheet" href="ads-system.css">
 <link rel="stylesheet" href="global-skeleton.css"><script defer src="global-skeleton.js"></script>
@@ -1770,59 +1759,16 @@ input:focus-visible {
       Discover science, space, artificial intelligence, physics and
       fascinating knowledge — all in one place.
     </p>
-   <!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-grid">
-    <section class="footer-col">
-      <div class="footer-brand">NovaFacts</div>
-      <p class="footer-description">Science, space, AI and physics. Explore discoveries, learn new ideas and stay curious with NovaFacts.</p>
-      <nav class="footer-social" aria-label="NovaFacts social links">
-        <a href="https://www.youtube.com/@DAREVIXQUIZ" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>
-        </a>
-        <a href="https://www.facebook.com/profile.php?id=61596522042420" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z"/></svg>
-        </a>
-        <a href="mailto:sudipbudha23@gmail.com" aria-label="Email" title="Email">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
-        </a>
-      </nav>
-    </section>
-    <section class="footer-col">
-      <h3 class="footer-heading">Browse by subject</h3>
-      <ul class="footer-list">
-        <li><a href="articles.html">Science Articles</a></li>
-        <li><a href="black-holes.html">Space &amp; Universe</a></li>
-        <li><a href="human-reality.html">Human Reality</a></li>
-        <li><a href="Learn%20Study/science-lab.html">Science Lab</a></li>
-        <li><a href="Learn%20Study/virtual-labs.html">Virtual Labs</a></li>
-      </ul>
-    </section>
-    <section class="footer-col">
-      <h3 class="footer-heading">Quick links</h3>
-      <ul class="footer-list">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="Learn%20Study/index.html">Study Centre</a></li>
-        <li><a href="question-bank.html">Question Generator</a></li>
-        <li><a href="GPAcalculator.html">GPA Calculator</a></li>
-        <li><a href="Periodic%20Table.html">Periodic Table</a></li>
-        <li><a href="about.html">About</a></li>
-      </ul>
-    </section>
-    <section class="footer-col">
-      <h3 class="footer-heading">Get in touch</h3>
-      <ul class="footer-list">
-        <li class="footer-contact"><a href="mailto:sudipbudha23@gmail.com">✉ sudipbudha23@gmail.com</a></li>
-        <li><a href="contact.html">Contact NovaFacts</a></li>
-        <li><a href="privacy-policy.html">Privacy Policy</a></li>
-      </ul>
-    </section>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 NovaFacts. All rights reserved.</span>
-    <span>Website: <a href="https://novafacts.pages.dev/" target="_blank" rel="noopener noreferrer">novafacts.pages.dev</a> · Made with ♥ in Nepal</span>
-  </div>
-</footer>tton class="hero-dot" type="button" aria-label="Show slide 3"></button>
+    <div class="welcome-actions">
+      <a href="#latest" class="primary-button">Explore Latest News →</a>
+      <a href="quiz.html" class="secondary-button">Try Knowledge Quiz →</a>
+      <a href="question-bank.html" class="primary-button question-bank-cta">✦ Exam Question Generator</a>
+    </div>
+    </div>
+    <div class="hero-dots" aria-label="Hero image slides">
+      <button class="hero-dot active" type="button" aria-label="Show slide 1"></button>
+      <button class="hero-dot" type="button" aria-label="Show slide 2"></button>
+      <button class="hero-dot" type="button" aria-label="Show slide 3"></button>
       <button class="hero-dot" type="button" aria-label="Show slide 4"></button>
     </div>
   </section>
@@ -1863,18 +1809,46 @@ input:focus-visible {
     </button>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-links">
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="GPAcalculator.html">GPA Calculator</a>
-      <a href="Periodic%20Table.html">Periodic Table</a>
-      <a class="question-bank-footer" href="question-bank.html">✦ Exam Question Generator</a>
+  <!-- FOOTER: all social and site links belong here -->
+  <footer class="footer nova-footer">
+    <div class="nova-footer-grid">
+      <section class="nova-footer-col">
+        <h3>NovaFacts</h3>
+        <p>Science, space, AI and physics. Explore discoveries, learn new ideas and stay curious with NovaFacts.</p>
+        <nav class="nova-footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@DAREVIXQUIZ" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">▶</a>
+          <a href="https://www.facebook.com/profile.php?id=61596522042420" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">f</a>
+          <a href="mailto:sudipbudha23@gmail.com" aria-label="Email" title="Email">✉</a>
+        </nav>
+      </section>
+      <section class="nova-footer-col">
+        <h3>Browse by subject</h3>
+        <a href="articles.html">Science Articles</a>
+        <a href="black-holes.html">Space &amp; Universe</a>
+        <a href="human-reality.html">Human Reality</a>
+        <a href="Learn%20Study/science-lab.html">Science Lab</a>
+        <a href="Learn%20Study/virtual-labs.html">Virtual Labs</a>
+      </section>
+      <section class="nova-footer-col">
+        <h3>Quick links</h3>
+        <a href="index.html">Home</a>
+        <a href="Learn%20Study/index.html">Study Centre</a>
+        <a href="question-bank.html">Question Generator</a>
+        <a href="GPAcalculator.html">GPA Calculator</a>
+        <a href="Periodic%20Table.html">Periodic Table</a>
+        <a href="about.html">About</a>
+      </section>
+      <section class="nova-footer-col">
+        <h3>Get in touch</h3>
+        <a href="mailto:sudipbudha23@gmail.com">✉ sudipbudha23@gmail.com</a>
+        <a href="contact.html">Contact NovaFacts</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </section>
     </div>
-    <div>© 2026 NovaFacts. All rights reserved.</div>
-    <div>Science • Space • AI • Physics • Knowledge</div>
+    <div class="nova-footer-bottom">
+      <span>© 2026 NovaFacts. All rights reserved.</span>
+      <span>Website: <a href="https://novafacts.pages.dev/" target="_blank" rel="noopener noreferrer">novafacts.pages.dev</a> · Made with ♥ in Nepal</span>
+    </div>
   </footer>
 </section>
 
