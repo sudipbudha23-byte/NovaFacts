@@ -1680,6 +1680,29 @@ body.light .welcome {
     radial-gradient(circle at 8% 95%,rgba(184,151,98,.07),transparent 32%),
     var(--surface);
 }
+
+/* Premium accent color enhancement — CSS only */
+:root{--gold:#d8b56d;--gold-bright:#f0d49a;--ruby:#c7444b;--violet:#9b86d8;--blue:#6fa8df;--teal:#65b9aa;--green:#85b98a}
+body.light{--gold:#a8792d;--gold-bright:#8d6424;--ruby:#a8323c;--violet:#7660b7;--blue:#3978b5;--teal:#287f73;--green:#397b49}
+.welcome-label,.news-category,.side-heading,.ad-label,.trend-number{color:var(--gold-bright)}
+.welcome{background:radial-gradient(circle at 88% 18%,rgba(199,68,75,.14),transparent 34%),radial-gradient(circle at 8% 95%,rgba(184,151,98,.10),transparent 32%),var(--surface)}
+.news-card,.right-panel,.quiz-panel,.customizer{box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025)}
+.news-card:hover,.right-panel:hover,.quiz-panel:hover{box-shadow:0 14px 34px rgba(0,0,0,.3),0 0 0 1px rgba(216,181,109,.15)}
+.primary-button,.signin,.reset-button,.question-bank-link,.question-bank-cta,.question-bank-tool,.question-bank-footer,.question-bank-mobile{background-image:linear-gradient(115deg,var(--ruby),#96313c 58%,#75404a);color:#fffaf5;box-shadow:0 5px 18px rgba(199,68,75,.19)}
+.secondary-button,.category-chip{border-color:rgba(216,181,109,.34)}
+.secondary-button:hover,.category-chip:hover{border-color:var(--gold);color:var(--gold-bright)}
+.category-chip.active{background:linear-gradient(115deg,var(--ruby),#96313c);color:#fffaf5}
+.tool-link span:first-child{color:var(--blue)}
+.trending-item:nth-child(4n+1) .trend-number{color:var(--gold-bright)}
+.trending-item:nth-child(4n+2) .trend-number{color:var(--ruby)}
+.trending-item:nth-child(4n+3) .trend-number{color:var(--blue)}
+.trending-item:nth-child(4n) .trend-number{color:var(--teal)}
+.side-link:hover,.tool-link:hover,a:hover{color:var(--gold-bright)}
+.brand-mark{box-shadow:0 4px 16px rgba(216,181,109,.18)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+::selection{background:rgba(199,68,75,.38);color:#fff}
+body.light .news-card,body.light .right-panel,body.light .quiz-panel,body.light .customizer{box-shadow:0 9px 26px rgba(55,38,20,.07),inset 0 1px 0 rgba(255,255,255,.8)}
+body.light .tool-link span:first-child{color:var(--blue)}
 </style>
   <link rel="stylesheet" href="ads-system.css">
 <link rel="stylesheet" href="global-skeleton.css"><script defer src="global-skeleton.js"></script>
