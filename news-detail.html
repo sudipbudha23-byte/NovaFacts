@@ -512,7 +512,8 @@ h1, h2, h3, .sidebar h3, .source-box h3 { color: #111827; }
 
     <nav class="nav">
       <a href="index.html">मुख्य पृष्ठ</a>
-      <a href="index.html">समाचार</a>
+      <a href="index.html" id="newsNavLink">समाचार</a>
+      <button class="language-toggle" id="languageToggle" type="button">English</button>
     </nav>
   </div>
 </header>
@@ -650,6 +651,8 @@ const requestedTitle = params.get("title") || "";
 const requestedId = params.get("id") || "";
 
 let currentNews = null;
+let newsLanguage = "ne";
+try { newsLanguage = localStorage.getItem("novafacts-language") === "en" ? "en" : "ne"; } catch (error) {}
 
 $("year").textContent = new Date().getFullYear();
 
@@ -684,7 +687,7 @@ function formatDate(value) {
 
   if (Number.isNaN(date.getTime())) return "";
 
-  return new Intl.DateTimeFormat("ne-NP", {
+  return new Intl.DateTimeFormat(newsLanguage === "en" ? "en-US" : "ne-NP", {
     timeZone: "Asia/Kathmandu",
     year: "numeric",
     month: "long",
@@ -705,51 +708,31 @@ function showError(message) {
 /* ARTICLE FIELDS */
 
 function getTitle(news) {
-  return cleanText(
-    news.title_ne ||
-    news.titleNepali ||
-    news.title ||
-    ""
-  );
+  return cleanText(newsLanguage === "en"
+    ? (news.title || news.title_en || news.title_ne || news.titleNepali || "")
+    : (news.title_ne || news.titleNepali || news.title || ""));
 }
 
 function getSummary(news) {
-  return cleanText(
-    news.summary_ne ||
-    news.description_ne ||
-    news.summary ||
-    news.description ||
-    ""
-  );
+  return cleanText(newsLanguage === "en"
+    ? (news.summary || news.description || news.summary_en || news.summary_ne || news.description_ne || "")
+    : (news.summary_ne || news.description_ne || news.summary || news.description || ""));
 }
 
 function getDetails(news) {
-  return cleanText(
-    news.content_ne ||
-    news.details_ne ||
-    news.full_text_ne ||
-    news.content ||
-    news.details ||
-    ""
-  );
+  return cleanText(newsLanguage === "en"
+    ? (news.content || news.details || news.full_text || news.content_en || news.details_en || news.content_ne || news.details_ne || "")
+    : (news.content_ne || news.details_ne || news.full_text_ne || news.content || news.details || ""));
 }
 
 function getCategory(news) {
-  return cleanText(
-    news.category_ne ||
-    news.category ||
-    news.category_name ||
-    "समाचार"
-  );
+  const category = cleanText(news.category_ne || news.category || news.category_name || "समाचार");
+  const english = {"विज्ञान":"Science","अन्तरिक्ष":"Space","कृत्रिम बुद्धिमत्ता":"Artificial Intelligence","भौतिकशास्त्र":"Physics","पृथ्वी तथा वातावरण":"Earth & Environment","जीवविज्ञान":"Biology","प्रविधि":"Technology","नेपाल":"Nepal","विश्व":"World"};
+  return newsLanguage === "en" ? (english[category] || cleanText(news.category || category)) : category;
 }
 
 function getSource(news) {
-  return cleanText(
-    news.source_ne ||
-    news.source ||
-    news.publisher ||
-    "NovaFacts"
-  );
+  return cleanText(newsLanguage === "en" ? (news.source || news.publisher || news.source_ne || "NovaFacts") : (news.source_ne || news.source || news.publisher || "NovaFacts"));
 }
 
 function getDate(news) {
@@ -810,7 +793,7 @@ function displayNews(news) {
   const title = getTitle(news);
 
   if (!title) {
-    showError("यो समाचारको शीर्षक उपलब्ध छैन।");
+    showError(newsLanguage === "en" ? "The news title is unavailable." : "यो समाचारको शीर्षक उपलब्ध छैन।");
     return;
   }
 
@@ -826,12 +809,12 @@ function displayNews(news) {
 
   const source = getSource(news);
 
-  $("sourceName").textContent = "प्रकाशक: " + source;
+  $("sourceName").textContent = (newsLanguage === "en" ? "Publisher: " : "प्रकाशक: ") + source;
   $("sideSource").textContent = source;
 
   const date = formatDate(getDate(news));
 
-  $("sideDate").textContent = date || "उपलब्ध छैन";
+  $("sideDate").textContent = date || (newsLanguage === "en" ? "Unavailable" : "उपलब्ध छैन");
 
   /* META */
 
@@ -867,7 +850,7 @@ function displayNews(news) {
   const details = getDetails(news);
 
   $("details").textContent = details ||
-    "यस समाचारको विस्तृत विवरण उपलब्ध छैन।";
+    (newsLanguage === "en" ? "Detailed information is unavailable for this story." : "यस समाचारको विस्तृत विवरण उपलब्ध छैन।");
 
   /* ORIGINAL NEWS LINK */
 
@@ -1011,6 +994,43 @@ window.addEventListener("scroll", () => {
   $("progress").style.width =
     Math.min(progress, 100) + "%";
 });
+
+/* BILINGUAL NEWS CONTROLS */
+const detailLanguageButton = $("languageToggle");
+function applyDetailLanguage(language) {
+  newsLanguage = language;
+  document.documentElement.lang = language;
+  if (detailLanguageButton) detailLanguageButton.textContent = language === "en" ? "नेपाली" : "English";
+  const labels = language === "en"
+    ? {home:"Home",news:"News",bar:"NOVAfacts • Science • Space • Technology",crumb:"News details",loading:"Loading news...",error:"News unavailable",retry:"Try again",share:"↗ Share",copy:"🔗 Copy link",print:"🖨 Print",sourceTitle:"Original news link",sourceText:"Original source",read:"Read original story ↗",noSource:"The original news link is unavailable.",info:"News information",category:"Category",publisher:"Publisher",date:"Published",website:"Website",rights:"All rights reserved."}
+    : {home:"मुख्य पृष्ठ",news:"समाचार",bar:"NOVAfacts • विज्ञान • अन्तरिक्ष • प्रविधि",crumb:"समाचार विवरण",loading:"समाचार लोड हुँदैछ...",error:"समाचार उपलब्ध भएन",retry:"पुनः प्रयास गर्नुहोस्",share:"↗ साझा गर्नुहोस्",copy:"🔗 लिङ्क कपी गर्नुहोस्",print:"🖨 प्रिन्ट गर्नुहोस्",sourceTitle:"आधिकारिक समाचार लिङ्क",sourceText:"समाचारको मूल स्रोत",read:"मूल समाचार पढ्नुहोस् ↗",noSource:"यस समाचारको आधिकारिक लिङ्क उपलब्ध छैन।",info:"समाचार जानकारी",category:"श्रेणी",publisher:"समाचार स्रोत",date:"प्रकाशित मिति",website:"वेबसाइट",rights:"सबै अधिकार सुरक्षित।"};
+  const nav = document.querySelectorAll(".nav a");
+  if (nav[0]) nav[0].textContent = labels.home;
+  if (nav[1]) nav[1].textContent = labels.news;
+  document.querySelector(".news-bar").textContent = labels.bar;
+  document.querySelector(".breadcrumb").lastChild.textContent = " " + labels.crumb;
+  $("#loading p").textContent = labels.loading;
+  $("#error h2").textContent = labels.error;
+  document.querySelector(".retry").textContent = labels.retry;
+  const actionButtons = document.querySelectorAll(".action-btn");
+  if (actionButtons[0]) actionButtons[0].textContent = labels.share;
+  if (actionButtons[1]) actionButtons[1].textContent = labels.copy;
+  if (actionButtons[2]) actionButtons[2].textContent = labels.print;
+  document.querySelector(".source-box h3").textContent = labels.sourceTitle;
+  $("#sourceName").textContent = labels.sourceText;
+  $("#originalLink").textContent = labels.read;
+  $("#noSource").textContent = labels.noSource;
+  document.querySelector(".sidebar h3").textContent = labels.info;
+  const sideLabels = document.querySelectorAll(".side-item strong");
+  [labels.category,labels.publisher,labels.date,labels.website].forEach((value,i)=>{if(sideLabels[i])sideLabels[i].textContent=value;});
+  document.querySelector("footer").lastChild.textContent = " " + labels.rights;
+  try { localStorage.setItem("novafacts-language", language); } catch (error) {}
+  if (currentNews) displayNews(currentNews);
+}
+if (detailLanguageButton) {
+  detailLanguageButton.addEventListener("click", () => applyDetailLanguage(newsLanguage === "ne" ? "en" : "ne"));
+}
+applyDetailLanguage(newsLanguage);
 
 /* START */
 
