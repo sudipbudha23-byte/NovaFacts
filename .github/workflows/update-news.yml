@@ -3,8 +3,8 @@ name: Update NovaFacts News
 on:
   workflow_dispatch:
   schedule:
-    # Runs daily at 07:00 Nepal time (01:15 UTC).
-    - cron: "15 1 * * *"
+    # Refreshes the news feed every 6 hours (UTC).
+    - cron: "0 */6 * * *"
 
 permissions:
   contents: write
