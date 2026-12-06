@@ -797,6 +797,38 @@ body.hide-brand-logo .brand-mark {display:none}
 
 .footer-links {display:flex;flex-wrap:wrap;gap:15px;margin-bottom:10px}
 .footer a:hover {color:var(--accent)}
+.footer-social {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:20px 22px;
+  margin:18px 0 0;
+  background:#061225;
+  border-radius:10px;
+}
+.footer-social a {
+  width:44px;
+  height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:50%;
+  color:#f7f9ff;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.footer-social a:hover {
+  color:#fff;
+  background:#17345c;
+  border-color:rgba(255,255,255,.65);
+  transform:translateY(-2px);
+}
+.footer-social svg {width:19px;height:19px;fill:currentColor;display:block}
+.footer-social a:focus-visible {outline:2px solid #8ab4ff;outline-offset:3px}
+@media(max-width:760px) {
+  .footer-social {padding:17px;gap:10px}
+  .footer-social a {width:42px;height:42px}
+}
 
 /* SIDEBAR COLLAPSE */
 
@@ -1800,11 +1832,18 @@ input:focus-visible {
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="GPAcalculator.html">GPA Calculator</a>
       <a href="Periodic%20Table.html">Periodic Table</a>
-      <a href="https://www.youtube.com/@DAREVIXQUIZ" target="_blank" rel="noopener noreferrer">▶ YouTube Channel</a>
       <a class="question-bank-footer" href="question-bank.html">✦ Exam Question Generator</a>
     </div>
     <div>© 2026 NovaFacts. All rights reserved.</div>
     <div>Science • Space • AI • Physics • Knowledge</div>
+    <nav class="footer-social" aria-label="Social media links">
+      <a href="https://www.youtube.com/@DAREVIXQUIZ" target="_blank" rel="noopener noreferrer" aria-label="DAREVIX QUIZ on YouTube" title="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61596522042420" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile" title="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z"/></svg>
+      </a>
+    </nav>
   </footer>
 </section>
 
