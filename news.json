@@ -1,16 +1,28 @@
 {
-  "updated_at": "2026-12-06T23:46:13+00:00",
+  "updated_at": "2026-12-07T05:17:48+00:00",
   "article_count": 120,
-  "nepali_count": 120,
-  "english_count": 0,
+  "nepali_count": 119,
+  "english_count": 1,
   "news_stats": {
     "total": 120,
-    "nepali_articles": 120,
-    "english_articles": 0,
-    "nepali_titles": 120,
-    "nepali_summaries": 120
+    "nepali_articles": 119,
+    "english_articles": 1,
+    "nepali_titles": 119,
+    "nepali_summaries": 119
   },
   "articles": [
+    {
+      "title": "AI is writing police reports, but studies find it doesn't save time and can introduce errors even when reviewed",
+      "summary": "In October 2026, Australia's ABC News reported that an AI police report-writing tool claimed that someone with a hidden firearm had \"previously made threats against (a woman's) life.\" On body-camera footage, however, the woman said the opposite: There were \"no threats or anything like that,\" according to the officer who reviewed it. They caught the error while testing the tool on a past case.",
+      "url": "https://phys.org/news/2026-12-ai-police-doesnt-errors.html",
+      "source": "Phys.org",
+      "category": "विज्ञान",
+      "published": "2026-12-07T01:30:02+00:00",
+      "language": "en",
+      "title_ne": "",
+      "summary_ne": "",
+      "category_ne": "विज्ञान"
+    },
     {
       "title": "Elephant seal tracking suggests birds are more likely to carry bird flu between seal colonies",
       "summary": "A new study published in Movement Ecology has drawn on one of the Southern Ocean's longest-running time series to investigate whether southern elephant seals could carry highly pathogenic H5N1 bird flu between breeding colonies. The findings suggest that seals could pass the virus to one another at sea, but that birds remain the most likely carriers over long distances.",
@@ -1438,18 +1450,6 @@
       "title_ne": "यो सानो इटालियन गाउँले 100 सम्म बाँच्ने रहस्यहरू राख्न सक्छ एक सुरम्य सार्डिनियन गाउँ पृथ्वीमा सबैभन्दा लामो समयसम्म बाँच्ने महिला जनसंख्याको घर हुन सक्छ। अन्वेषकहरूले अनुमान गरेका छन् कि बोलोटानाका 13.8% महिलाहरू जो 70 वर्षको उमेर पुग्छन् 100 सम्म बाँच्नेछन्, जबकि संयुक्त राज्यमा 3.6% मात्र छ। व्यापक ऐतिहासिक अभिलेखहरूले समुदायको असाधारण दीर्घायुको बलियो प्रमाण प्रदान गर्दछ।",
       "summary_ne": "एक रमणीय सार्डिनियन गाउँ पृथ्वीमा सबैभन्दा लामो समयसम्म बाँच्ने महिला जनसंख्याको घर हुन सक्छ। अन्वेषकहरूले अनुमान गरेका छन् कि बोलोटानाका 13.8% महिलाहरू जो 70 वर्षको उमेर पुग्छन् 100 सम्म बाँच्नेछन्, जबकि संयुक्त राज्यमा 3.6% मात्र छ। व्यापक ऐतिहासिक अभिलेखहरूले समुदायको असाधारण दीर्घायुको बलियो प्रमाण प्रदान गर्दछ।",
       "category_ne": "विज्ञान"
-    },
-    {
-      "title": "Curiosity Blog, Sols 5084–5090: A Thanksgiving Plan Overflowing With Great Science",
-      "summary": "Written by Catherine O’Connell-Cooper, Research Scientist, APXS Strategic Planner and Payload Uplink/Downlink Lead, University New Brunswick, NB, Canada Earth planning date: Monday, Nov. 23, 2026 This Thursday, our American colleagues will celebrate Thanksgiving, a chance to stop, relax with friends and family, and to give thanks for the year so far. The MSL team certainly […]",
-      "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5084-5090-a-thanksgiving-plan-overflowing-with-great-science/",
-      "source": "NASA",
-      "category": "अन्तरिक्ष",
-      "published": "2026-12-03T07:56:43+00:00",
-      "language": "ne",
-      "title_ne": "क्युरियोसिटी ब्लग, सोल्स ५०८४–५०९०: क्याथरिन ओ’कोनेल-कूपर, अनुसन्धान वैज्ञानिक, एपीएक्सएस रणनीतिक योजनाकार र पेलोड अपलिंक/डाउनलिंक लीड, युनिभर्सिटी न्यू ब्रन्सविक, एनबी, क्यानडा अर्थ प्लानिङ मिति: यो सोमबार, नोभेम्बर ०२३ बिहीबार, अमेरिकाले २ नोभेम्बर ६ मा मनाउनेछ। थैंक्सगिभिङ, रोक्न, साथी र परिवारसँग आराम गर्ने र अहिलेसम्मको वर्षको लागि धन्यवाद दिने मौका। MSL टोली पक्कै पनि […]",
-      "summary_ne": "क्याथरिन O'Connell-कूपर, अनुसन्धान वैज्ञानिक, APXS रणनीतिक योजनाकार र Payload Uplink/Downlink Lead, University New Brunswick, NB, क्यानाडा अर्थ योजना मिति द्वारा लिखित: सोमबार, नोभेम्बर 23, 2026 यस बिहीबार, हाम्रा अमेरिकी सहकर्मीहरूले थ्यांक्सगिभिङ मनाउनेछन्, परिवारलाई रोक्न, आराम गर्ने र साथीहरूसँग वर्ष दिनको लागि धन्यवाद दिने मौका। MSL टोली पक्कै पनि […]",
-      "category_ne": "अन्तरिक्ष"
     }
   ],
   "note": "समाचार RSS स्रोतबाट स्वतः सङ्कलन हुन्छन्। नेपाली अनुवाद उपलब्ध नभए मूल भाषा सुरक्षित रहन्छ। NOVAFACTS_AI_API_KEY सेट भए AI ले स्रोतमा आधारित शीर्षक र सारांश सुधार गर्छ। प्रत्येक समाचारको मूल स्रोत लिङ्क सुरक्षित राखिन्छ।"
