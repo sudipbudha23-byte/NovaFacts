@@ -1903,7 +1903,29 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .topbar .header-actions #languageToggle{padding:0 8px!important;font-size:11px!important}
   .topbar .header-actions .study-link{padding:0 10px!important;font-size:11px!important}
 }
-</style></style></head>
+</style></style><style id="nf-mobile-monochrome-refresh">
+@media(max-width:760px){
+ body{background:#f4f4f2!important;color:#111!important}
+ .main-layout{padding:14px 12px 38px!important}.main-content{width:100%!important}
+ .nf-home-coding{margin:10px 0 24px!important;padding:22px 16px!important;border:1px solid #242424!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(0,0,0,.94),rgba(28,28,28,.88)),url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80') center/cover!important;color:#fff!important;box-shadow:0 12px 28px #0002!important}
+ .nf-home-coding .nf-code-heading h2{font-size:clamp(29px,8vw,38px)!important;line-height:1.08!important;color:#fff!important}
+ .nf-home-coding .nf-code-heading p{font-size:14px!important;color:#dedede!important}
+ .nf-home-coding .nf-code-eyebrow{color:#ddd!important;letter-spacing:2px!important}
+ .nf-home-coding .nf-code-all{background:#fff!important;color:#111!important;border:1px solid #fff!important;border-radius:11px!important}
+ .nf-home-coding .nf-code-search{background:#fff!important;border:1px solid #ddd!important;border-radius:12px!important}
+ .nf-home-coding .nf-code-tabs{background:#292929!important;border:1px solid #444!important;border-radius:12px!important;padding:5px!important;gap:4px!important}
+ .nf-home-coding .nf-code-tabs button{color:#eee!important}
+ .nf-home-coding .nf-code-tabs button.active{background:#fff!important;color:#111!important;border-radius:9px!important}
+ .nf-home-code-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .nf-home-code-card{min-height:82px!important;padding:12px!important;border-radius:14px!important;background:#fff!important;color:#111!important;border:1px solid #dedede!important;box-shadow:0 4px 12px #0000000b!important}
+ .nf-home-code-card:before{display:none!important}.nf-home-code-card:active{transform:scale(.98)!important;background:#f0f0f0!important}
+ .nf-home-code-name{font-size:13px!important;font-weight:750!important;color:#111!important}
+ .nf-home-code-card img,.nf-home-code-fallback{width:36px!important;height:36px!important}
+ .nf-code-foot{color:#ddd!important;border-color:#555!important}.nf-code-foot a{color:#fff!important}
+ .nova-footer{background:#111!important;color:#fff!important}
+}
+@media(max-width:390px){.main-layout{padding-left:9px!important;padding-right:9px!important}.nf-home-coding{padding:18px 12px!important}.nf-home-code-card{min-height:74px!important;padding:9px!important}.nf-home-code-card img,.nf-home-code-fallback{width:31px!important;height:31px!important}.nf-home-code-name{font-size:12px!important}}
+</style></head>
 
 <body>
 <div id="nf-global-loader" role="status" aria-label="Loading NovaFacts"><div class="nf-load-head"><div class="nf-skel nf-load-logo"></div><div class="nf-skel nf-load-search"></div><div class="nf-skel nf-load-action"></div></div><div class="nf-load-layout"><aside class="nf-load-side"><div class="nf-skel"></div><div class="nf-skel"></div><div class="nf-skel"></div><div class="nf-skel"></div><div class="nf-skel"></div></aside><main class="nf-load-main"><div class="nf-skel nf-load-hero"></div><div class="nf-skel nf-load-title"></div><div class="nf-load-grid"><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div></div></main></div></div>
@@ -2247,5 +2269,5 @@ document.querySelectorAll('.mobile-nav-link[href^="#"]').forEach(link => {
   });
   setLanguage(current);
 })();
-</script></body>
+</script><script id="nf-home-direct-editor">(()=>{const routes={"html":"html","python":"python","javascript":"javascript","java":"java","mysql":"mysql","c":"c","c++":"cpp","php":"php","c#":"csharp","pytorch":"pytorch","lua":"lua","pl/sql":"plsql","nodejs":"nodejs","mongodb":"mongodb","spring boot":"springboot","react":"react","postgresql":"postgresql","pygame":"pygame","typescript":"typescript","bootstrap":"bootstrap","tailwind css":"tailwindcss","vite":"vite","git":"git","github":"github","firebase":"firebase","docker":"docker","flutter":"flutter","go":"go","rust":"rust","kotlin":"kotlin","swift":"swift","bolt.new":"bolt"};document.querySelectorAll(".nf-home-code-card").forEach(card=>{const key=(card.dataset.name||"").trim().toLowerCase();if(routes[key])card.href="code-editor.html?lang="+encodeURIComponent(routes[key]);});})();</script></body>
 </html>
