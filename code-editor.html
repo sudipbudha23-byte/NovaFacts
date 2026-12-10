@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>NovaFacts Code Editor</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="global-skeleton.css"><script defer src="global-skeleton.js"></script>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:#202938;background:#fff;overflow:hidden}
+:root{--blue:#405fe8;--line:#e3e6eb;--muted:#7b8492}
+.topbar{height:50px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);background:#fff}
+.brand{font-size:22px;font-weight:500;letter-spacing:-1px;color:#5368e8;text-decoration:none;white-space:nowrap}.brand b{font-weight:500;color:#5368e8}
+.top-center{display:flex;align-items:center;gap:8px;margin:auto}.lang-select{height:34px;min-width:112px;padding:0 12px;border:0;border-radius:8px;background:#405fe8;color:white;font-weight:700;font-size:13px}
+.btn{height:34px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#303b4d;font-weight:650;cursor:pointer}.btn.run{background:#e91e63;color:white;border-color:#e91e63}.btn:hover{filter:brightness(.97)}.btn:disabled{opacity:.55;cursor:wait}
+.top-actions{display:flex;align-items:center;gap:8px}.login{color:#202938;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13px}
+.subbar{height:38px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 18px;color:#677282;font-size:12px}
+.file-tab{height:100%;display:flex;align-items:center;gap:9px;border-bottom:2px solid #fff;color:#34465d;font-size:13px}.file-dot{color:#2583a8;font-weight:800}
+.layout{height:calc(100dvh - 88px);display:grid;grid-template-columns:minmax(0,60%) minmax(320px,40%);min-height:0}
+.editor{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line)}
+.editor-head,.panel-head{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line);font-size:12px;color:#6b7584;background:#fff}
+.editor-wrap{flex:1;min-height:0;display:grid;grid-template-columns:42px minmax(0,1fr);background:#fff}
+.gutter{padding:12px 9px 20px 0;text-align:right;color:#8b96a5;background:#fbfbfc;border-right:1px solid #f0f1f3;font:13px/1.65 Consolas,monospace;overflow:hidden;white-space:pre;user-select:none}
+#source{width:100%;height:100%;min-height:0;border:0;outline:0;resize:none;padding:12px 16px 24px;background:#fff;color:#243047;font:13px/1.65 Consolas,Monaco,monospace;tab-size:4;white-space:pre;overflow:auto}
+.right{display:flex;flex-direction:column;min-width:0;min-height:0}.panel-tabs{height:38px;display:flex;align-items:stretch;border-bottom:1px solid var(--line);gap:0}.panel-tab{padding:0 14px;border:0;background:#fff;color:#687383;font-size:12px;border-right:1px solid #f0f1f3}.panel-tab.active{color:#202938;border-bottom:2px solid var(--blue);font-weight:700}
+.output-area{flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;background:#fff}.empty-console{margin:auto;text-align:center;color:#a1a8b2;font-size:13px}.empty-console .terminal{font-size:34px;margin-bottom:8px;color:#b8bec7}
+#output{flex:1;min-height:0;overflow:auto;margin:0;padding:16px;background:#fff;color:#334155;font:13px/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#preview{display:none;width:100%;height:100%;border:0;background:white}.statusbar{height:24px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-top:1px solid var(--line);font-size:11px;color:#7c8796}
+@media(max-width:760px){.topbar{padding:0 9px;gap:6px}.brand{font-size:18px}.top-center{gap:4px}.lang-select{min-width:86px}.btn{padding:0 9px;font-size:11px}.login{padding:7px 9px}.layout{grid-template-columns:1fr;grid-template-rows:55% 45%;height:calc(100dvh - 88px)}.editor{border-right:0;border-bottom:1px solid var(--line)}.subbar{padding:0 10px}.right{min-height:0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="index.html">‹/› NovaCompiler</a>
+<div class="top-center">
+<select id="language" class="lang-select" aria-label="Programming language"></select>
+<button class="btn run" id="run">Run ▶</button>
+<button class="btn" id="save">Save</button>
+</div>
+<div class="top-actions"><a class="login" href="login.html">Login</a></div>
+</header>
+<div class="subbar"><span>▤</span><span class="file-tab"><span class="file-dot">●</span><span id="filename">main.py</span></span><span>＋</span><span style="margin-left:auto">NovaFacts Online Editor</span></div>
+<main class="layout">
+<section class="editor">
+<div class="editor-head"><span>Code Editor</span><span>Ctrl + Enter to run</span></div>
+<div class="editor-wrap"><pre class="gutter" id="gutter">1</pre><textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Write code here"></textarea></div>
+<div class="statusbar"><span id="editorStatus">Ready</span><span id="languageStatus">Python</span></div>
+</section>
+<section class="right">
+<div class="panel-tabs"><button class="panel-tab active" id="consoleTab">▤ Console</button><button class="panel-tab" id="previewTab">▣ Preview</button><button class="panel-tab" id="ioTab">↔ I/O</button></div>
+<div class="output-area"><div class="empty-console" id="empty"><div class="terminal">›_</div><strong>Live Console</strong><p>Click Run to start</p></div><pre id="output" hidden></pre><iframe id="preview" sandbox="allow-scripts"></iframe></div>
+<div class="statusbar"><span id="runStatus">Ready</span><span>Internet ◉</span></div>
+</section>
+</main>
+<script>
+const languages={
+html:{name:"HTML",ext:"html",code:'<!doctype html>\n<html>\n<head><title>My Page</title></head>\n<body>\n  <h1>Hello, NovaFacts!</h1>\n  <p>My first web page.</p>\n</body>\n</html>'},
+python:{name:"Python",ext:"py",code:'print("Hello, NovaFacts!")\nfor number in range(1, 6):\n    print(number)'},
+javascript:{name:"JavaScript",ext:"js",code:'const message = "Hello, NovaFacts!";\nconsole.log(message);'},
+java:{name:"Java",ext:"java",code:'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, NovaFacts!");\n    }\n}'},
+mysql:{name:"MySQL",ext:"sql",code:'CREATE TABLE students (id INT, name VARCHAR(50));\nSELECT * FROM students;'},
+c:{name:"C",ext:"c",code:'#include <stdio.h>\nint main(void) {\n    printf("Hello, NovaFacts!\\n");\n    return 0;\n}'},
+cpp:{name:"C++",ext:"cpp",code:'#include <iostream>\nint main() {\n    std::cout << "Hello, NovaFacts!\\n";\n    return 0;\n}'},
+php:{name:"PHP",ext:"php",code:'<?php\n$name = "NovaFacts";\necho "Hello, " . $name . "!";\n?>'},
+csharp:{name:"C#",ext:"cs",code:'using System;\nclass Program {\n    static void Main() {\n        Console.WriteLine("Hello, NovaFacts!");\n    }\n}'},
+pytorch:{name:"PyTorch",ext:"py",code:'import torch\n\nx = torch.tensor([1, 2, 3])\nprint(x)'},
+lua:{name:"Lua",ext:"lua",code:'local message = "Hello, NovaFacts!"\nprint(message)'},
+plsql:{name:"PL/SQL",ext:"sql",code:'BEGIN\n  DBMS_OUTPUT.PUT_LINE(\'Hello, NovaFacts!\');\nEND;\n/'},
+nodejs:{name:"NodeJS",ext:"js",code:'const message = "Hello, NovaFacts!";\nconsole.log(message);'},
+mongodb:{name:"MongoDB",ext:"js",code:'db.students.find({});'},
+springboot:{name:"Spring Boot",ext:"java",code:'import org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class Application {\n  public static void main(String[] args) {\n    SpringApplication.run(Application.class, args);\n  }\n}'},
+react:{name:"React",ext:"jsx",code:'function App() {\n  return <h1>Hello, NovaFacts!</h1>;\n}\n\nexport default App;'},
+postgresql:{name:"PostgreSQL",ext:"sql",code:'CREATE TABLE students (id SERIAL PRIMARY KEY, name TEXT);\nSELECT * FROM students;'},
+pygame:{name:"Pygame",ext:"py",code:'import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((640, 400))\npygame.display.set_caption("NovaFacts")\nprint("Pygame window setup ready")'}
+};
+const params=new URLSearchParams(location.search);let current=params.get("lang")||"python";if(!languages[current])current="python";
+const select=document.getElementById("language"),source=document.getElementById("source"),out=document.getElementById("output"),empty=document.getElementById("empty"),preview=document.getElementById("preview");
+Object.entries(languages).forEach(([key,item])=>{const opt=document.createElement("option");opt.value=key;opt.textContent=item.name;select.appendChild(opt)});
+function lineNumbers(){const n=source.value.split("\n").length;document.getElementById("gutter").textContent=Array.from({length:n},(_,i)=>i+1).join("\n")}
+function setLanguage(key,reset=true){current=key;select.value=key;const item=languages[key];document.getElementById("filename").textContent="main."+item.ext;document.getElementById("languageStatus").textContent=item.name;if(reset)source.value=item.code;lineNumbers();out.hidden=true;preview.style.display="none";empty.style.display="block";document.getElementById("runStatus").textContent="Ready";history.replaceState(null,"","?lang="+key)}
+select.addEventListener("change",()=>setLanguage(select.value));
+source.addEventListener("input",lineNumbers);source.addEventListener("scroll",()=>{document.getElementById("gutter").scrollTop=source.scrollTop});
+source.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();source.setRangeText("    ",source.selectionStart,source.selectionEnd,"end");lineNumbers()}if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run()}});
+function showOutput(text){empty.style.display="none";preview.style.display="none";out.hidden=false;out.textContent=text}
+async function run(){
+ const code=source.value;document.getElementById("run").disabled=true;document.getElementById("editorStatus").textContent="Running…";document.getElementById("runStatus").textContent="Executing";
+ try{
+  if(current==="html"){preview.style.display="block";out.hidden=true;empty.style.display="none";preview.srcdoc=code;document.getElementById("runStatus").textContent="Preview updated";}
+  else if(current==="javascript"||current==="nodejs"){
+   const logs=[];const oldLog=console.log;try{console.log=(...a)=>logs.push(a.map(String).join(" "));new Function(code)();}finally{console.log=oldLog}showOutput(logs.join("\n")||"Program completed. No console output.");document.getElementById("runStatus").textContent="Finished";
+  }else if(current==="python"){
+   showOutput("Loading Python runtime…");
+   if(!window.loadPyodide){await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js";s.onload=resolve;s.onerror=()=>reject(Error("Could not load Python runtime. Check your connection."));document.head.appendChild(s)})}
+   const py=await window.loadPyodide();let result="";py.setStdout({batched:t=>result+=t+"\n"});py.setStderr({batched:t=>result+=t+"\n"});await py.runPythonAsync(code);showOutput(result.trim()||"Program finished with no output.");document.getElementById("runStatus").textContent="Python finished";
+  }else if(current==="css"){preview.style.display="block";out.hidden=true;empty.style.display="none";preview.srcdoc='<html><head><style>'+code+'</style></head><body><h1>CSS Preview</h1><p>NovaFacts CSS preview</p><button>Sample button</button></body></html>';document.getElementById("runStatus").textContent="CSS preview updated";}
+  else{showOutput(languages[current].name+" editor is ready. To execute this language, a compatible compiler service must be connected. Your code can be edited and saved here.");document.getElementById("runStatus").textContent="Compiler service not connected";}
+ }catch(err){showOutput("Error: "+err.message);document.getElementById("runStatus").textContent="Execution error"}
+ finally{document.getElementById("run").disabled=false;document.getElementById("editorStatus").textContent="Ready · "+languages[current].name}
+}
+document.getElementById("run").addEventListener("click",run);
+document.getElementById("save").addEventListener("click",()=>{const item=languages[current];const blob=new Blob([source.value],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="main."+item.ext;a.click();URL.revokeObjectURL(a.href);document.getElementById("runStatus").textContent="File saved"});
+document.getElementById("consoleTab").addEventListener("click",()=>{preview.style.display="none";out.hidden=false;empty.style.display=out.textContent?"none":"block"});
+document.getElementById("previewTab").addEventListener("click",()=>{if(current==="html"||current==="css"){preview.style.display="block";out.hidden=true;empty.style.display="none"}else document.getElementById("runStatus").textContent="Run an HTML or CSS file to view preview"});
+document.getElementById("ioTab").addEventListener("click",()=>{showOutput("Input / Output panel\n\nStandard input support depends on the selected language compiler.");});
+setLanguage(current);
+</script>
+</body></html>
