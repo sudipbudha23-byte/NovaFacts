@@ -1834,6 +1834,25 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .nf-home-code-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:1100px){.nf-home-code-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){.nf-home-code-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style id="nf-coding-prominent-home">
+/* Coding is now the first and main homepage feature */
+.nf-home-coding{margin:0 auto 42px!important;padding:clamp(24px,4vw,48px)!important;border-radius:22px!important;background:linear-gradient(145deg,#fff 0%,#f7f9ff 100%)!important;border:1px solid #e1e7f5!important;box-shadow:0 14px 40px rgba(35,55,105,.09)!important}
+.nf-code-heading{align-items:center!important;margin-bottom:28px!important}
+.nf-code-heading h2{font-size:clamp(32px,4vw,48px)!important;letter-spacing:-1.5px!important}
+.nf-code-heading p{font-size:16px!important;line-height:1.65}
+.nf-code-eyebrow{font-size:12px!important;letter-spacing:2px!important}
+.nf-code-all{padding:14px 19px!important;font-size:14px!important}
+.nf-code-search{height:58px!important;max-width:100%!important;margin:26px 0 18px!important}
+.nf-code-search input{font-size:16px!important}
+.nf-code-tabs{margin-bottom:28px!important}
+.nf-code-tabs button{padding:11px 19px!important;font-size:14px!important}
+.nf-home-code-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important}
+.nf-home-code-card{min-height:104px!important;padding:0 22px!important;border-radius:16px!important;gap:14px!important;box-shadow:0 3px 12px rgba(25,40,75,.035)}
+.nf-home-code-name{font-size:17px!important;font-weight:750!important}
+.nf-home-code-card img,.nf-home-code-fallback{width:52px!important;height:52px!important}
+@media(max-width:1100px){.nf-home-code-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:760px){.nf-home-coding{padding:20px!important;margin-top:0!important}.nf-code-heading{align-items:flex-start!important}.nf-code-heading h2{font-size:30px!important}.nf-code-heading p{font-size:14px!important}.nf-code-tabs{width:100%!important;justify-content:space-between!important;overflow-x:auto}.nf-code-tabs button{padding:10px 12px!important;font-size:12px!important;white-space:nowrap}.nf-home-code-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.nf-home-code-card{min-height:86px!important;padding:0 13px!important}.nf-home-code-name{font-size:14px!important}.nf-home-code-card img,.nf-home-code-fallback{width:40px!important;height:40px!important}}
+@media(max-width:390px){.nf-home-code-card{padding:0 10px!important;min-height:78px!important}.nf-home-code-card img,.nf-home-code-fallback{width:34px!important;height:34px!important}}
 </style></head>
 
 <body>
@@ -1910,32 +1929,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 <main class="main-layout">
 <section class="main-content">
 
-
-  <section class="welcome nova-hero">
-    <div class="hero-slides" aria-hidden="true">
-      <img class="hero-slide active" src="logo2.png" alt="" loading="eager" fetchpriority="high" decoding="async">
-      <img class="hero-slide" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy">
-      <img class="hero-slide" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy">
-      <img class="hero-slide" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy">
-    </div>
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="hero-content">
-    <div class="welcome-label">Welcome to NovaFacts</div>
-    <h1>Explore the Universe.<br>Understand the Future.</h1>
-    <p>
-      Explore science, learn new skills, and build with NovaFacts.
-    </p>
-    <div class="welcome-actions">
-      <a href="Learn%20Study/index.html" class="primary-button">Explore Study Centre →</a>
-    </div>
-    </div>
-    <div class="hero-dots" aria-label="Hero image slides">
-      <button class="hero-dot active" type="button" aria-label="Show slide 1"></button>
-      <button class="hero-dot" type="button" aria-label="Show slide 2"></button>
-      <button class="hero-dot" type="button" aria-label="Show slide 3"></button>
-      <button class="hero-dot" type="button" aria-label="Show slide 4"></button>
-    </div>
-  </section>
 
   <section class="nf-home-coding" id="coding-lab-home">
  <div class="nf-code-heading"><div><span class="nf-code-eyebrow">NOVAFACTS • FREE CODING LAB</span><h2>Code online with <span>NovaFacts.</span></h2><p>Choose a programming language and start building your ideas.</p></div><a class="nf-code-all" href="Code%20Study.html">Open Coding Lab ↗</a></div>
