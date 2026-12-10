@@ -64,7 +64,6 @@ const items=[
  {label:'Dashboard',icon:'▦',href:'#dashboard'},
  {label:'Study',icon:'📚',href:'#lessons',center:true},
  {label:'Coaching',icon:'🎓',href:'feature.html'},
- {label:'Quiz',icon:'🧠',href:'../quiz.html'}
 ];
 items.forEach(item=>{const a=document.createElement('a');a.href=item.href;if(item.center)a.className='nf-center';if(item.label==='Dashboard')a.classList.add('nf-current');const icon=document.createElement('span');icon.className='nf-bnav-icon';icon.textContent=item.icon;const label=document.createElement('span');label.className='nf-bnav-label';label.textContent=item.label;a.append(icon,label);nav.appendChild(a)});
 body.appendChild(nav);body.classList.add('nf-has-bottom-nav');
