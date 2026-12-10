@@ -743,15 +743,6 @@ body.hide-brand-logo .brand-mark {display:none}
 .tool-link:last-child {border-bottom:0}
 .tool-link span:first-child {font-size:20px}
 .tool-link:hover {color:var(--accent)}
-.question-bank-link,.question-bank-cta,.question-bank-tool,.question-bank-footer,.question-bank-mobile {
-  border:1px solid rgba(230,184,76,.55)!important;
-  background:linear-gradient(110deg,rgba(230,184,76,.18),rgba(230,184,76,.05))!important;
-  color:var(--accent)!important;
-  box-shadow:0 0 16px rgba(230,184,76,.10);
-}
-.question-bank-link {font-weight:800}
-.question-bank-link:hover,.question-bank-tool:hover {background:var(--accent)!important;color:#17130a!important}
-.question-bank-cta {border:1px solid var(--accent)!important}
 .right-ad {min-height:250px}
 
 /* QUIZ */
@@ -1007,13 +998,6 @@ body{background:var(--bg);font-family:Arial,Helvetica,sans-serif}
 .welcome p{max-width:620px}
 .primary-button{background:var(--accent);color:#fff;border-radius:8px}
 .secondary-button{border-radius:8px}
-.question-bank-cta,.question-bank-link,.question-bank-tool,.question-bank-footer,.question-bank-mobile{
-  border-color:rgba(230,33,23,.35)!important;
-  background:var(--accent-soft)!important;
-  color:var(--accent)!important;
-  box-shadow:none!important;
-}
-.question-bank-link:hover,.question-bank-tool:hover{background:var(--accent)!important;color:#fff!important}
 .news-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .news-card{border-radius:11px;box-shadow:none;background:var(--surface);border-color:var(--border)}
 .news-card:hover{transform:translateY(-2px);border-color:var(--accent)}
@@ -1688,7 +1672,7 @@ body.light{--gold:#a8792d;--gold-bright:#8d6424;--ruby:#a8323c;--violet:#7660b7;
 .welcome{background:radial-gradient(circle at 88% 18%,rgba(199,68,75,.14),transparent 34%),radial-gradient(circle at 8% 95%,rgba(184,151,98,.10),transparent 32%),var(--surface)}
 .news-card,.right-panel,.quiz-panel,.customizer{box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025)}
 .news-card:hover,.right-panel:hover,.quiz-panel:hover{box-shadow:0 14px 34px rgba(0,0,0,.3),0 0 0 1px rgba(216,181,109,.15)}
-.primary-button,.signin,.reset-button,.question-bank-link,.question-bank-cta,.question-bank-tool,.question-bank-footer,.question-bank-mobile{background-image:linear-gradient(115deg,var(--ruby),#96313c 58%,#75404a);color:#fffaf5;box-shadow:0 5px 18px rgba(199,68,75,.19)}
+.primary-button,.signin,.reset-button{background-image:linear-gradient(115deg,var(--ruby),#96313c 58%,#75404a);color:#fffaf5;box-shadow:0 5px 18px rgba(199,68,75,.19)}
 .secondary-button,.category-chip{border-color:rgba(216,181,109,.34)}
 .secondary-button:hover,.category-chip:hover{border-color:var(--gold);color:var(--gold-bright)}
 .category-chip.active{background:linear-gradient(115deg,var(--ruby),#96313c);color:#fffaf5}
@@ -1915,7 +1899,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     <div class="side-heading">Tools</div>
     <a class="side-link" href="GPAcalculator.html"><span class="side-icon">▦</span><span class="side-label">GPA Calculator</span></a>
     <a class="side-link" href="Periodic%20Table.html"><span class="side-icon">⚛</span><span class="side-label">Periodic Table</span></a>
-    <a class="side-link question-bank-link" href="question-bank.html"><span class="side-icon">✦</span><span class="side-label">Exam Question Generator</span></a>
     
   </div>
 
@@ -1956,7 +1939,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     <div class="welcome-actions">
       <a href="Learn%20Study/index.html" class="primary-button">Explore Study Centre →</a>
       <a href="quiz.html" class="secondary-button">Try Knowledge Quiz →</a>
-      <a href="question-bank.html" class="primary-button question-bank-cta">✦ Exam Question Generator</a>
     </div>
     </div>
     <div class="hero-dots" aria-label="Hero image slides">
@@ -1996,7 +1978,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
         <h3>Quick links</h3>
         <a href="index.html">Home</a>
         <a href="Learn%20Study/index.html">Study Centre</a>
-        <a href="question-bank.html">Question Generator</a>
         <a href="GPAcalculator.html">GPA Calculator</a>
         <a href="Periodic%20Table.html">Periodic Table</a>
         <a href="about.html">About</a>
@@ -2022,7 +2003,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     <h3>🛠 Explore Tools</h3>
     <a class="tool-link" href="GPAcalculator.html"><span>🎓</span><span>GPA Calculator</span></a>
     <a class="tool-link" href="Periodic%20Table.html"><span>⚛️</span><span>Periodic Table / आवर्त सारणी</span></a>
-    <a class="tool-link question-bank-tool" href="question-bank.html"><span>✦</span><span>Exam Question Generator</span></a>
     <a class="tool-link" href="quiz.html"><span>🧠</span><span>Knowledge Quiz</span></a>
     <a class="tool-link" href="about.html"><span>🌐</span><span>About NovaFacts</span></a>
     <a class="tool-link" href="my-information.html"><span>🌐</span><span>Our Information</span></a>
@@ -2172,14 +2152,11 @@ document.querySelectorAll('.mobile-nav-link[href^="#"]').forEach(link => {
     ".side-link[href='articles.html'] .side-label": ["Articles", "लेखहरू"],
     ".side-link[href='GPAcalculator.html'] .side-label": ["GPA Calculator", "जीपीए क्याल्कुलेटर"],
     ".side-link[href='Periodic%20Table.html'] .side-label": ["Periodic Table", "आवर्त सारणी"],
-    ".side-link.question-bank-link .side-label": ["Exam Question Generator", "परीक्षा प्रश्न निर्माता"],
     ".welcome-label": ["Welcome to NovaFacts", "NovaFacts मा स्वागत छ"],
     ".welcome h1": ["Explore the Universe. Understand the Future.", "ब्रह्माण्ड बुझौँ। भविष्यलाई चिनौँ।"],
     ".welcome-content-never-used": ["", ""],
     ".welcome p": ["Discover science, space, artificial intelligence, physics and fascinating knowledge — all in one place.", "विज्ञान, अन्तरिक्ष, कृत्रिम बुद्धिमत्ता, भौतिकशास्त्र र रोचक ज्ञान एउटै ठाउँमा पत्ता लगाउनुहोस्।"],
-    ".welcome-actions .primary-button:not(.question-bank-cta)": ["Explore Study Centre →", "अध्ययन केन्द्र हेर्नुहोस् →"],
     ".welcome-actions .secondary-button": ["Try Knowledge Quiz →", "ज्ञान क्विज खेल्नुहोस् →"],
-    ".welcome-actions .question-bank-cta": ["✦ Exam Question Generator", "✦ परीक्षा प्रश्न निर्माता"],
     ".mobile-learning-links a:first-child strong": ["Study", "अध्ययन"],
     ".mobile-learning-links a:first-child small": ["Notes & learning", "नोट र अध्ययन"],
     ".mobile-learning-links a:last-child strong": ["Coding Study", "कोडिङ अध्ययन"],
