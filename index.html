@@ -20,7 +20,7 @@
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3412463966256762" crossorigin="anonymous"></script>
 
-<!-- External pop-up/redirect ad script removed; visible banner ads are retained. -->
+<!-- Homepage advertisements are disabled. -->
 
 <script type="application/ld+json">
 {
@@ -1823,6 +1823,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 @media(max-width:760px){.nf-home-code-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nf-code-heading{align-items:start;flex-direction:column}.nf-code-all{padding:9px 12px}.nf-home-coding{padding:18px}}
 @media(max-width:390px){.nf-home-code-card{padding:0 10px;min-height:62px}.nf-home-code-card img,.nf-home-code-fallback{width:30px;height:30px}.nf-code-tabs button{padding:8px 10px;font-size:11px}}
 </style>
+<style id="nf-home-hide-ads">
+.nf-ad-slot,.nf-ad-rail-fixed,.nf-brand-banner,.nf-promo-toast,
+.ad-box,.right-ad,.hilltop-ad,[aria-label="Advertisement"]{display:none!important}
+</style>
 </head>
 
 <body>
@@ -2201,11 +2205,7 @@ document.querySelectorAll('.mobile-nav-link[href^="#"]').forEach(link => {
   });
   setLanguage(current);
 })();
-</script>
-
-<script src="ads-system.js" defer></script>
-
-<!-- NovaFacts shared mobile bottom navigation -->
+</script><!-- NovaFacts shared mobile bottom navigation -->
 <style id="novafacts-mobile-bottom-style">
 @media(max-width:767px){
  body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
