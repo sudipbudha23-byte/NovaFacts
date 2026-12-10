@@ -496,8 +496,6 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
 @media(max-width:850px){.reference-side-column{grid-template-columns:1fr!important}.reference-progress-card{grid-column:auto}}
 
 /* Quiz area is temporarily disabled in the Study dashboard */
-.workspace-shortcut.quiz-shortcut,.course-category[href*="quiz.html"],a[href*="quiz.html"]{display:none!important}
-
 /* Refined student profile: mirror the same saved photo used by the signed-in header */
 .reference-profile-card{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;padding:20px 16px 18px!important;background:linear-gradient(180deg,#fff 0%,#fbfaff 100%)!important;border:1px solid #ece9f4!important;border-radius:16px!important;box-shadow:0 8px 24px #30235a0a!important}
 .reference-profile-title{align-self:stretch!important;text-align:left!important;font-size:17px!important;font-weight:750!important;color:#29283d!important;margin-bottom:15px!important}
@@ -598,10 +596,10 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
 <section class="student-feature-photo" aria-label="Student inspiration image">
   <!-- Replace this placeholder URL with your own student portrait or learning photo. -->
   <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1400&q=85" alt="Student portrait for the NovaFacts Study welcome banner">
-  <div class="student-feature-caption"><small>KEEP LEARNING · KEEP GROWING</small><h3>Your next big discovery starts here.</h3><p>Explore your quizzes and learning tools, one step at a time.</p></div>
+  <div class="student-feature-caption"><small>KEEP LEARNING · KEEP GROWING</small><h3>Your next big discovery starts here.</h3><p>Explore your learning tools, one step at a time.</p></div>
 </section>
 <div class="content"><div class="columns"><section>
-<div class="banner"><div class="banner-copy"><h2>Ready to learn something new?</h2><p>Explore lessons, practise exam questions and build your knowledge with the NovaFacts learning space.</p><a class="white-btn" href="#lessons">Explore Learning&nbsp; ›</a></div><div class="banner-art" aria-hidden="true">🎓</div></div>
+<div class="banner"><div class="banner-copy"><h2>Ready to learn something new?</h2><p>Explore lessons and build your knowledge with the NovaFacts learning space.</p><a class="white-btn" href="#lessons">Explore Learning&nbsp; ›</a></div><div class="banner-art" aria-hidden="true">🎓</div></div>
 <div class="dots"><i></i><i></i><i></i></div>
 <section class="panel" id="lessons"><div class="panel-head"><h2>Popular Learning Tools</h2><a href="#quick">View all</a></div><div class="lesson-grid">
 <article class="lesson"><div class="lesson-icon">⚛</div><div><h3>Periodic Table Explorer</h3><p>118 elements · Chemistry</p><p>Explore element properties</p><a class="enroll" href="../Periodic%20Table.html">Open Tool</a></div></article>
@@ -628,41 +626,6 @@ const courseSearch=document.getElementById('courseSearch');
 if(courseSearch){courseSearch.addEventListener('input',()=>{const q=courseSearch.value.toLowerCase();document.querySelectorAll('.lesson,.course-tile').forEach(card=>{card.hidden=!card.innerText.toLowerCase().includes(q)})});}
 
 search.addEventListener('input',()=>{const q=search.value.toLowerCase();document.querySelectorAll('.lesson').forEach(card=>{card.hidden=!card.innerText.toLowerCase().includes(q)})});
-function renderRecentGameActivity(history){
- const box=document.getElementById("gameRecentActivity");if(!box)return;
- if(!history.length){box.innerHTML='<p class="game-note">Your answered questions will appear here after you start practising.</p>';return}
- box.replaceChildren();
- history.slice(0,6).forEach(item=>{
-  const row=document.createElement("div");row.className="recent-row";
-  const dot=document.createElement("span");dot.className="recent-dot "+(item.correct?"good":"bad");dot.textContent=item.correct?"✓":"↻";
-  const copy=document.createElement("div");copy.className="recent-copy";
-  const title=document.createElement("strong");title.textContent=item.question||"Quiz question";
-  const meta=document.createElement("small");meta.textContent=(item.subject||"Quiz")+" · "+(item.date||"");
-  copy.append(title,meta);row.append(dot,copy);box.append(row);
- });
-}
-function loadLearningGameDashboard(){
- const user=(()=>{try{return JSON.parse(localStorage.getItem("novafacts_study_user")||"{}")}catch{return {}}})();
- const key="nfStudyGameProgress:"+String(user.email||user.id||"guest").trim().toLowerCase();
- let p={};try{p=JSON.parse(localStorage.getItem(key)||"{}")}catch{}
- const xp=Number(p.xp||0),coins=Number(p.coins||0),answered=Number(p.totalAnswered||0),correct=Number(p.totalCorrect||0),quizzes=Number(p.quizzesCompleted||0),days=Array.isArray(p.dailyDays)?p.dailyDays:[];
- const levels=[{name:"Beginner",min:0},{name:"Explorer",min:100},{name:"Scholar",min:300},{name:"Expert",min:700},{name:"Master",min:1400},{name:"Legend",min:2500}];
- let level=levels[0],next=null;for(let i=0;i<levels.length;i++){if(xp>=levels[i].min){level=levels[i];next=levels[i+1]||null}}
- const pct=next?Math.min(100,((xp-level.min)/(next.min-level.min))*100):100;
- const streakDays=days.slice().sort().reverse();let streak=0;let d=new Date();let today=new Date().toLocaleDateString("en-CA");if(!days.includes(today))d.setDate(d.getDate()-1);
- while(days.includes(d.toLocaleDateString("en-CA"))){streak++;d.setDate(d.getDate()-1)}
- const badges=[answered>=1,correct>=10,quizzes>=1,days.length>=3,xp>=500].filter(Boolean).length;
- renderRecentGameActivity(Array.isArray(p.history)?p.history:[]);
- const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
- set("gameXP",xp);set("gameCoins",coins);set("gameQuizzes",quizzes);set("gameStreak",streak+" days");set("gameAccuracy",(answered?Math.round(correct/answered*100):0)+"% accuracy");set("gameAnswered",answered);set("gameCorrect",correct);set("gameBadges",badges);set("gameActiveDays",days.length);
- set("gameLevel","Level "+(levels.indexOf(level)+1)+" · "+level.name);
- set("gameRankTitle",level.name+" Learner");
- set("gameRankText",next?(next.min-xp)+" XP until "+next.name+" level. Keep your daily practice going.":"Top learning level reached. Keep learning!");
- set("rankProgressText",next?(xp-level.min)+" / "+(next.min-level.min)+" XP to next level":xp+" XP · Maximum level");
- const xpBar=document.getElementById("gameXPBar"),rankBar=document.getElementById("rankProgressBar");if(xpBar)xpBar.style.width=pct+"%";if(rankBar)rankBar.style.width=pct+"%";
-}
-loadLearningGameDashboard();
-window.addEventListener("storage",loadLearningGameDashboard);
 const PROFILE_PHOTO_KEY="novafacts_study_profile_photo";
 document.getElementById("studyLogout").addEventListener("click",()=>{localStorage.removeItem("novafacts_study_token");localStorage.removeItem("novafacts_study_logged_in");localStorage.removeItem("novafacts_study_user");location.replace("register.html")});
 const profileToggle=document.getElementById("profileMenuToggle");
