@@ -1853,6 +1853,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 @media(max-width:1100px){.nf-home-code-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:760px){.nf-home-coding{padding:20px!important;margin-top:0!important}.nf-code-heading{align-items:flex-start!important}.nf-code-heading h2{font-size:30px!important}.nf-code-heading p{font-size:14px!important}.nf-code-tabs{width:100%!important;justify-content:space-between!important;overflow-x:auto}.nf-code-tabs button{padding:10px 12px!important;font-size:12px!important;white-space:nowrap}.nf-home-code-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.nf-home-code-card{min-height:86px!important;padding:0 13px!important}.nf-home-code-name{font-size:14px!important}.nf-home-code-card img,.nf-home-code-fallback{width:40px!important;height:40px!important}}
 @media(max-width:390px){.nf-home-code-card{padding:0 10px!important;min-height:78px!important}.nf-home-code-card img,.nf-home-code-fallback{width:34px!important;height:34px!important}}
+</style><style id="nf-study-login-header">
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px}
+.header-actions .study-link{order:3;margin-left:4px;min-height:38px;padding:9px 16px;border-radius:20px;white-space:nowrap}
+.header-actions .theme-button{order:1}
+.header-actions #languageToggle{order:2}
+@media(max-width:760px){.header-actions{gap:5px}.header-actions .study-link{order:3;padding:8px 10px;min-height:34px;font-size:11px;margin-left:0}}
 </style></head>
 
 <body>
@@ -1872,8 +1878,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
   <div class="header-actions">
     <button class="icon-button theme-button" id="themeToggle" title="Change theme">☼</button>
-    <a class="study-link" href="Learn%20Study/index.html">Study</a>
-    <a class="study-link" href="Code%20Study.html" style="border-color:#2b9b78;background:linear-gradient(135deg,#124b3b,#092d27);color:#9cf0cc;box-shadow:0 0 10px #21a87944">Coding</a>
+    <a class="study-link" href="login.html" aria-label="Study login" title="Study login">Study Login</a>
     <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">नेपाली</button>
   </div>
 </header>
