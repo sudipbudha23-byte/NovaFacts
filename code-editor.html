@@ -72,6 +72,21 @@ springboot:{name:"Spring Boot",ext:"java",code:'import org.springframework.boot.
 react:{name:"React",ext:"jsx",code:'function App() {\n  return <h1>Hello, NovaFacts!</h1>;\n}\n\nexport default App;'},
 postgresql:{name:"PostgreSQL",ext:"sql",code:'CREATE TABLE students (id SERIAL PRIMARY KEY, name TEXT);\nSELECT * FROM students;'},
 pygame:{name:"Pygame",ext:"py",code:'import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((640, 400))\npygame.display.set_caption("NovaFacts")\nprint("Pygame window setup ready")'}
+
+ typescript:{name:"TypeScript",ext:"ts",code:'const message: string = "Hello, NovaFacts!";\nconsole.log(message);'},
+ bootstrap:{name:"Bootstrap",ext:"html",code:'<!doctype html>\n<html><head><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></head><body class="p-4"><button class="btn btn-primary">Bootstrap Button</button></body></html>'},
+ tailwindcss:{name:"Tailwind CSS",ext:"html",code:'<div class="p-6"><h1 class="text-3xl font-bold">Hello Tailwind</h1></div>'},
+ vite:{name:"Vite",ext:"js",code:'console.log("Hello from Vite");'},
+ git:{name:"Git",ext:"sh",code:'# Git command examples\ngit status\ngit log --oneline'},
+ github:{name:"GitHub",ext:"md",code:'# My GitHub Project\n\nDescribe your repository here.'},
+ firebase:{name:"Firebase",ext:"js",code:'console.log("Connect your Firebase project here.");'},
+ docker:{name:"Docker",ext:"dockerfile",code:'FROM node:20-alpine\nWORKDIR /app\nCOPY . .\nCMD ["node", "app.js"]'},
+ flutter:{name:"Flutter",ext:"dart",code:'void main() {\n  print("Hello, NovaFacts!");\n}'},
+ go:{name:"Go",ext:"go",code:'package main\nimport "fmt"\nfunc main() { fmt.Println("Hello, NovaFacts!") }'},
+ rust:{name:"Rust",ext:"rs",code:'fn main() {\n    println!("Hello, NovaFacts!");\n}'},
+ kotlin:{name:"Kotlin",ext:"kt",code:'fun main() {\n    println("Hello, NovaFacts!")\n}'},
+ swift:{name:"Swift",ext:"swift",code:'print("Hello, NovaFacts!")'},
+ bolt:{name:"Bolt.new",ext:"js",code:'console.log("Start building with Bolt.new");'}
 };
 const params=new URLSearchParams(location.search);let current=params.get("lang")||"python";if(!languages[current])current="python";
 const select=document.getElementById("language"),source=document.getElementById("source"),out=document.getElementById("output"),empty=document.getElementById("empty"),preview=document.getElementById("preview");
