@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4f9fd">
-<meta name="description" content="NovaFacts Study — a learning dashboard for lessons, exam practice and student resources.">
+<meta name="description" content="NovaFacts Study — a learning dashboard for lessons and student resources.">
 <title>Study Dashboard | NovaFacts</title>
 <link rel="stylesheet" href="../global-skeleton.css">
 <script defer src="../global-skeleton.js"></script>
@@ -529,7 +529,6 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
 <nav class="nav" aria-label="Study navigation">
 <a class="active" href="#dashboard"><span class="ico">▦</span>Dashboard</a>
 <a href="#lessons"><span class="ico">▣</span>Training</a>
-<a href="../question-bank.html"><span class="ico">▤</span>Preview Exams</a>
 <a href="#ranking"><span class="ico">♛</span>My Ranking</a>
 <a href="#statistics"><span class="ico">▥</span>Statistics</a>
 </nav>
@@ -562,7 +561,6 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
 
 <section class="workspace-shortcuts" aria-label="Learning shortcuts">
  <a class="workspace-shortcut lab-shortcut" href="virtual-labs.html"><span class="shortcut-icon">⚗</span><span><small>HANDS-ON LEARNING</small><strong>Virtual Labs</strong><em>Explore interactive experiments</em></span><b>↗</b></a>
- <a class="workspace-shortcut paper-shortcut" href="../question-bank.html"><span class="shortcut-icon">▤</span><span><small>EXAM PREPARATION</small><strong>Question Paper Generator</strong><em>Build practice papers</em></span><b>↗</b></a>
  <a class="workspace-shortcut ai-shortcut" href="../AI-Learning.html"><span class="shortcut-icon">✧</span><span><small>SMART STUDY</small><strong>AI Study Assistant</strong><em>Learn concepts step by step</em></span><b>↗</b></a>
 </section>
 <section class="reference-dashboard" aria-label="Study overview inspired by the reference design">
@@ -577,14 +575,12 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
   <div class="reference-course-list">
    <a href="../Periodic%20Table.html"><span class="reference-list-icon lilac">⚛</span><span><strong>Periodic Table Explorer</strong><small>Chemistry · 118 elements</small></span><em>Open</em></a>
    <a href="virtual-labs.html"><span class="reference-list-icon blue">⚗</span><span><strong>Virtual Science Labs</strong><small>Physics · Chemistry · Biology</small></span><em>Explore</em></a>
-   <a href="../question-bank.html"><span class="reference-list-icon orange">▤</span><span><strong>Question Paper Generator</strong><small>Exam preparation</small></span><em>Create</em></a>
    <a href="../AI-Learning.html"><span class="reference-list-icon green">✧</span><span><strong>AI Study Assistant</strong><small>Concepts and explanations</small></span><em>Learn</em></a>
   </div>
  </div>
  <aside class="reference-side-column">
   <div class="reference-profile-card"><div class="reference-profile-title">Profile <span class="profile-lock" title="Profile photo is fixed">🔒</span></div><img class="reference-profile-avatar locked-avatar" id="referenceProfileAvatar" alt="Student profile photo" draggable="false" hidden><span class="reference-profile-fallback" id="referenceProfileFallback" hidden>S</span><strong class="verified-profile-name"><span id="referenceProfileName">Student</span><span class="verified-check" aria-label="Verified profile">✓</span></strong><small id="referenceProfileClass">Student</small><span class="reference-country">🇳🇵 Nepal</span></div>
  <div class="reference-calendar-card"><div class="reference-widget-heading"><strong>Calendar</strong><span>📅</span></div><div class="reference-calendar-nav"><strong class="reference-calendar-month" id="referenceCalendarMonth"></strong><div><button type="button" id="calendarPrev" aria-label="Previous month">‹</button><button type="button" id="calendarNext" aria-label="Next month">›</button></div></div><div class="reference-calendar-grid" id="referenceCalendarGrid"></div></div>
-  <div class="reference-progress-card"><div class="reference-widget-heading"><strong>Learning Progress</strong><span>↗</span></div><a href="virtual-labs.html"><i>⚗</i><span><strong>Virtual experiments</strong><small>Explore science concepts</small></span><b>›</b></a><a href="../question-bank.html"><i>▤</i><span><strong>Exam preparation</strong><small>Practice question papers</small></span><b>›</b></a></div>
  </aside>
 </section>
 <section class="student-home-greeting" aria-label="Student welcome"><div><small>WELCOME TO NOVAFACTS STUDY</small><h2>Hi, <span id="homeStudentName">Student</span> 👋</h2><p>What would you like to learn today?</p></div><span class="student-notice" aria-label="Notifications">♧</span></section>
@@ -595,7 +591,6 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
  
  <div class="course-section"><div class="course-section-head"><h2>Trending Learning Tools</h2><a href="#lessons">See all</a></div><div class="course-trending">
   <article class="course-tile"><div class="course-tile-art">🧪</div><div class="course-tile-body"><small>SCIENCE LAB</small><h3>Virtual Science Lab</h3><p>Explore interactive science activities</p><a href="virtual-labs.html">Explore Virtual Labs</a></div></article>
-  <article class="course-tile"><div class="course-tile-art">📝</div><div class="course-tile-body"><small>EXAM PRACTICE</small><h3>Question Bank</h3><p>Prepare with practice questions</p><a href="../question-bank.html">Start practice</a></div></article>
   <article class="course-tile"><div class="course-tile-art">✦</div><div class="course-tile-body"><small>SMART LEARNING</small><h3>AI Study Assistant</h3><p>Understand topics in Nepali or English</p><a href="../AI-Learning.html">Start learning</a></div></article>
  </div><p class="course-note">Pick a subject or tool to continue learning at your own pace.</p></div>
 </section>
@@ -612,21 +607,18 @@ body{padding:0!important;background:#d9d5e8!important;-webkit-font-smoothing:ant
 <article class="lesson"><div class="lesson-icon">⚛</div><div><h3>Periodic Table Explorer</h3><p>118 elements · Chemistry</p><p>Explore element properties</p><a class="enroll" href="../Periodic%20Table.html">Open Tool</a></div></article>
 <article class="lesson"><div class="lesson-icon">🧪</div><div><h3>Virtual Science Lab</h3><p>Physics · Chemistry · Biology</p><p>Interactive science activities</p><a class="enroll" href="virtual-labs.html">Explore Virtual Labs</a></div></article>
 <article class="lesson"><div class="lesson-icon">⚖️</div><div><h3>Collision Lab</h3><p>Physics · Momentum · Energy</p><p>Interactive 2D collision experiment</p><a class="enroll" href="virtual-labs/physics/collision.html">Open Simulation</a></div></article>
-<article class="lesson"><div class="lesson-icon">📝</div><div><h3>Question Paper Generator</h3><p>Exam practice · Question Bank</p><p>Build a practice paper</p><a class="enroll" href="../question-bank.html">Start Practice</a></div></article>
 <article class="lesson"><div class="lesson-icon">✦</div><div><h3>AI Study Assistant</h3><p>Concepts · Explanations</p><p>Learn in Nepali or English</p><a class="enroll" href="../AI-Learning.html">Start Learning</a></div></article>
 <article class="lesson"><div class="lesson-icon">▥</div><div><h3>GPA Calculator</h3><p>Class 10 · 11 · 12</p><p>Estimate your grade point</p><a class="enroll" href="../GPAcalculator.html">Calculate GPA</a></div></article>
 <article class="lesson"><div class="lesson-icon">🌍</div><div><h3>Science & Facts Library</h3><p>Science · Space · Technology</p><p>Discover knowledge articles</p><a class="enroll" href="../index.html">Read Articles</a></div></article>
 </div></section>
-<div class="quick" id="quick"><a href="../question-bank.html"><b>▤</b>Exam Practice</a><a href="virtual-labs.html"><b>⚗</b>Virtual Labs</a><a href="../AI-Learning.html"><b>✦</b>AI Learning</a></div>
 </section>
 <aside class="right">
 <input class="search" id="toolSearch" type="search" placeholder="⌕  Search learning tools..." aria-label="Search learning tools">
 <section class="right-panel"><div class="panel-head"><h3>Continue Learning</h3><a href="#lessons">View all</a></div>
 <div class="exam"><div class="exam-top"><span>Science Lab</span><small>Explore</small></div><div class="progress"><span style="width:72%"></span></div><div class="exam-actions"><a class="go" href="science-lab.html">Continue</a></div></div>
-<div class="exam"><div class="exam-top"><span>Question Bank</span><small>Practise</small></div><div class="progress"><span style="width:48%"></span></div><div class="exam-actions"><a class="go" href="../question-bank.html">Continue</a></div></div>
 <div class="exam"><div class="exam-top"><span>AI Learning</span><small>Explore</small></div><div class="progress"><span style="width:30%"></span></div><div class="exam-actions"><a class="go" href="../AI-Learning.html">Continue</a></div></div>
 </section>
-<section class="right-panel" id="statistics"><div class="panel-head"><h3>Learning Overview</h3><span style="font-size:9px;color:#72869a">Tools available</span></div><div class="chart" aria-label="Illustrative learning categories"><div class="bar-group"><i class="bar" style="height:78%"></i><i class="bar light" style="height:58%"></i></div><div class="bar-group"><i class="bar" style="height:55%"></i><i class="bar light" style="height:43%"></i></div><div class="bar-group"><i class="bar" style="height:40%"></i><i class="bar light" style="height:32%"></i></div></div><div class="chart-labels"><span>Science</span><span>Exam</span><span>AI Tools</span></div><p style="font-size:9px;color:#8093a3;margin:10px 0 0">Illustrative categories, not personal performance data.</p></section>
+<section class="right-panel" id="statistics"><div class="panel-head"><h3>Learning Overview</h3><span style="font-size:9px;color:#72869a">Tools available</span></div><div class="chart" aria-label="Illustrative learning categories"><div class="bar-group"><i class="bar" style="height:78%"></i><i class="bar light" style="height:58%"></i></div><div class="bar-group"><i class="bar" style="height:55%"></i><i class="bar light" style="height:43%"></i></div><div class="bar-group"><i class="bar" style="height:40%"></i><i class="bar light" style="height:32%"></i></div></div><div class="chart-labels"><span>Science</span><span>Labs</span><span>AI Tools</span></div><p style="font-size:9px;color:#8093a3;margin:10px 0 0">Illustrative categories, not personal performance data.</p></section>
 </aside></div><footer>© <span id="year"></span> NovaFacts · Study & Learning</footer></div>
 </main></div>
 <script>
