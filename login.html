@@ -267,7 +267,7 @@ html.gpa-auth-compact .home{display:none}
     Your browser does not support HTML video.
   </video>
   <div class="video-intro-shade"></div>
-  <div class="video-intro-brand">NovaFacts <span>STUDY</span></div>
+  <div class="video-intro-brand">NovaFacts <span>ACCOUNT</span></div>
   <div class="video-intro-actions">
     <p id="videoStatus">Welcome to NovaFacts</p>
     <button id="videoSkipBtn" type="button">Skip and Register&nbsp; →</button>
@@ -296,7 +296,7 @@ html.gpa-auth-compact .home{display:none}
     <button class="submit" id="submitBtn" type="submit">SIGN IN&nbsp; →</button>
   </form>
   <p class="message" id="message" role="status" aria-live="polite"></p>
-  <p class="footnote">Secure access to your NovaFacts account.</p>
+  <p class="footnote">Secure access to your NovaFacts account. By continuing, you agree to our <a href="privacy-policy.html">Privacy Policy</a>.</p>
   <a class="home" href="index.html">← Back to NovaFacts</a>
 </div>
 </section>
@@ -317,10 +317,10 @@ html.gpa-auth-compact .home{display:none}
 <section class="story" aria-label="Welcome to NovaFacts">
   <div class="story-nav">
     <div class="brand"><span class="brand-icon">✳</span><span>NovaFacts<small>LEARN SOMETHING NEW</small></span></div>
-    <div class="nav-links"><span>HOME</span><span>ABOUT</span><span>STUDY</span><span class="nav-pill">EXPLORE</span></div>
+    <div class="nav-links"><span>HOME</span><span>ABOUT</span><span>ACCOUNT</span><span class="nav-pill">WELCOME</span></div>
   </div>
   <div class="story-copy"><div class="eyebrow">LEARN · DISCOVER · GROW</div><h2>Welcome.</h2><p>Ideas become knowledge when curiosity leads the way. Your next discovery starts here.</p></div>
-  <div class="story-foot">NOVAfacts STUDY · KNOWLEDGE FOR CURIOUS MINDS</div>
+  <div class="story-foot">NOVAfacts · KNOWLEDGE FOR CURIOUS MINDS</div>
 </section>
 </main>
 
@@ -339,7 +339,7 @@ html.gpa-auth-compact .home{display:none}
   const message = $("message");
   const params = new URLSearchParams(location.search);
   const requestedNext = params.get("next") || "/";
-  const safeNext = requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/Learn%20Study/";
+  const safeNext = requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/";
 
   function showMessage(text, kind = "") {
     message.textContent = text;
