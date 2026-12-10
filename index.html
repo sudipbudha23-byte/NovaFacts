@@ -460,11 +460,10 @@ body.hide-brand-logo .brand-mark {display:none}
 /* MAIN */
 
 .main-layout {
-  margin-left:245px;
-  padding:84px 25px 45px;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 290px;
-  gap:25px;
+  width:100%;
+  margin:0 auto;
+  padding:84px clamp(18px,3.5vw,58px) 45px;
+  display:block;
   max-width:1800px;
 }
 
@@ -794,7 +793,7 @@ body.hide-brand-logo .brand-mark {display:none}
 /* SIDEBAR COLLAPSE */
 
 body.sidebar-collapsed .sidebar {width:78px}
-body.sidebar-collapsed .main-layout {margin-left:78px}
+body.sidebar-collapsed .main-layout {margin-left:auto}
 body.sidebar-collapsed .side-link {justify-content:center;padding:0}
 body.sidebar-collapsed .side-link .side-label,
 body.sidebar-collapsed .side-heading,
@@ -831,7 +830,7 @@ body.sidebar-collapsed .side-icon {font-size:21px}
   .customize-button {padding:8px 9px;font-size:11px}
   .signin {padding:7px 10px;font-size:11px}
   .sidebar {display:none}
-  .main-layout {display:block;margin:0;padding:56px 12px 90px}
+  .main-layout {display:block;width:100%;margin:0;padding:56px 12px 90px}
   .category-bar {top:56px;padding:10px 0 12px;margin:0 0 12px}
   .category-chip {padding:8px 13px;font-size:12px}
   .welcome {padding:21px 17px;border-radius:13px}
@@ -1815,19 +1814,27 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .nf-code-tabs{display:flex;justify-content:center;gap:3px;width:max-content;max-width:100%;margin:0 auto 24px;padding:4px;border-radius:10px;background:#f1f2f4}
 .nf-code-tabs button{border:0;background:transparent;border-radius:8px;padding:8px 13px;color:#626b78;font-size:12px;font-weight:650;cursor:pointer}
 .nf-code-tabs button.active{background:#fff;color:#202b3b;box-shadow:0 1px 4px #1112}
-.nf-home-code-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.nf-home-code-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .nf-home-code-card{min-width:0;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:0 14px;border:1px solid #e1e4e9;border-radius:13px;background:#fff;color:#263244;transition:transform .18s,border-color .18s,box-shadow .18s}
 .nf-home-code-card:hover{transform:translateY(-3px);border-color:#b9c4fb;box-shadow:0 8px 18px #243b7910}
 .nf-home-code-name{font-size:13px;font-weight:650;overflow-wrap:anywhere}.nf-home-code-card img{width:35px;height:35px;object-fit:contain;flex-shrink:0}.nf-home-code-fallback{width:35px;height:35px;border-radius:9px;background:#f0f2ff;color:#405fe8;display:grid;place-items:center;font-weight:800}
 .nf-code-empty{text-align:center;padding:20px;color:#7d8490}.nf-code-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:19px;padding-top:15px;border-top:1px solid #edf0f3;color:#89919d;font-size:12px}.nf-code-foot a{color:#405fe8;font-weight:700}
-@media(max-width:760px){.nf-home-code-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nf-code-heading{align-items:start;flex-direction:column}.nf-code-all{padding:9px 12px}.nf-home-coding{padding:18px}}
+@media(max-width:1100px){.nf-home-code-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}\n@media(max-width:760px){.nf-home-code-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nf-code-heading{align-items:start;flex-direction:column}.nf-code-all{padding:9px 12px}.nf-home-coding{padding:18px}}
 @media(max-width:390px){.nf-home-code-card{padding:0 10px;min-height:62px}.nf-home-code-card img,.nf-home-code-fallback{width:30px;height:30px}.nf-code-tabs button{padding:8px 10px;font-size:11px}}
 </style>
 <style id="nf-home-hide-ads">
 .nf-ad-slot,.nf-ad-rail-fixed,.nf-brand-banner,.nf-promo-toast,
 .ad-box,.right-ad,.hilltop-ad,[aria-label="Advertisement"]{display:none!important}
 </style>
-</head>
+<style id="nf-home-wide-layout">
+#sidebar{display:none!important}
+.main-layout{width:100%!important;margin:0 auto!important;display:block!important;max-width:1800px!important}
+.main-content{width:100%;max-width:100%;min-width:0}
+.nf-home-coding{width:100%;margin:0 auto 28px}
+.nf-home-code-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1100px){.nf-home-code-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.nf-home-code-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
 
 <body>
 <div id="nf-global-loader" role="status" aria-label="Loading NovaFacts"><div class="nf-load-head"><div class="nf-skel nf-load-logo"></div><div class="nf-skel nf-load-search"></div><div class="nf-skel nf-load-action"></div></div><div class="nf-load-layout"><aside class="nf-load-side"><div class="nf-skel"></div><div class="nf-skel"></div><div class="nf-skel"></div><div class="nf-skel"></div><div class="nf-skel"></div></aside><main class="nf-load-main"><div class="nf-skel nf-load-hero"></div><div class="nf-skel nf-load-title"></div><div class="nf-load-grid"><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div></div></main></div></div>
@@ -1897,30 +1904,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 </aside>
 
 <!-- LEFT SIDEBAR -->
-<aside class="sidebar" id="sidebar">
-  <div class="side-group">
-    <a class="side-link active" href="index.html"><span class="side-icon">⌂</span><span class="side-label">Home</span></a>
-    <a class="side-link" href="Learn%20Study/science-lab.html"><span class="side-icon">🔬</span><span class="side-label">Science Lab</span></a>
-    <a class="side-link" href="Learn%20Study/index.html"><span class="side-icon">📚</span><span class="side-label">Study</span></a>
-    <a class="side-link" href="Code%20Study.html"><span class="side-icon">💻</span><span class="side-label">Coding</span></a>
-  </div>
-  <div class="side-group">
-    <div class="side-heading">Explore</div>
-    <a class="side-link" href="human-reality.html"><span class="side-icon">♧</span><span class="side-label">Human Reality</span></a>
-    <a class="side-link" href="articles.html"><span class="side-icon">▤</span><span class="side-label">Articles</span></a>
-  </div>
-  <div class="side-group">
-    <div class="side-heading">Tools</div>
-    <a class="side-link" href="GPAcalculator.html"><span class="side-icon">▦</span><span class="side-label">GPA Calculator</span></a>
-    <a class="side-link" href="Periodic%20Table.html"><span class="side-icon">⚛</span><span class="side-label">Periodic Table</span></a>
-  </div>
-  <div class="side-group">
-    <div class="side-heading">Information</div>
-    <a class="side-link" href="my-information.html"><span class="side-icon">ⓘ</span><span class="side-label">Our Information</span></a>
-    <a class="side-link" href="about.html"><span class="side-icon">🌐</span><span class="side-label">About NovaFacts</span></a>
-  </div>
-  <div class="sidebar-footer">© 2026 NovaFacts<br>Science • Study • Coding</div>
-</aside>
+
 
 <!-- MAIN -->
 <main class="main-layout">
@@ -2009,8 +1993,11 @@ button:focus-visible, a:focus-visible, input:focus-visible {
         <a href="Learn%20Study/index.html">Study Centre</a>
         <a href="GPAcalculator.html">GPA Calculator</a>
         <a href="Periodic%20Table.html">Periodic Table</a>
-        <a href="about.html">About NovaFacts</a>
+        <a href="my-information.html">Our Information</a>
+        <a href="Learn%20Study/science-lab.html">Science Lab</a>
+        <a href="Learn%20Study/index.html">Study Centre</a>
         <a href="Code%20Study.html">Coding Lab</a>
+        <a href="about.html">About NovaFacts</a>
       </section>
       <section class="nova-footer-col">
         <h3>Get in touch</h3>
