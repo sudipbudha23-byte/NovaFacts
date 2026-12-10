@@ -1938,7 +1938,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     </p>
     <div class="welcome-actions">
       <a href="Learn%20Study/index.html" class="primary-button">Explore Study Centre →</a>
-      <a href="quiz.html" class="secondary-button">Try Knowledge Quiz →</a>
     </div>
     </div>
     <div class="hero-dots" aria-label="Hero image slides">
@@ -2003,7 +2002,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     <h3>🛠 Explore Tools</h3>
     <a class="tool-link" href="GPAcalculator.html"><span>🎓</span><span>GPA Calculator</span></a>
     <a class="tool-link" href="Periodic%20Table.html"><span>⚛️</span><span>Periodic Table / आवर्त सारणी</span></a>
-    <a class="tool-link" href="quiz.html"><span>🧠</span><span>Knowledge Quiz</span></a>
     <a class="tool-link" href="about.html"><span>🌐</span><span>About NovaFacts</span></a>
     <a class="tool-link" href="my-information.html"><span>🌐</span><span>Our Information</span></a>
   </section>
@@ -2156,7 +2154,6 @@ document.querySelectorAll('.mobile-nav-link[href^="#"]').forEach(link => {
     ".welcome h1": ["Explore the Universe. Understand the Future.", "ब्रह्माण्ड बुझौँ। भविष्यलाई चिनौँ।"],
     ".welcome-content-never-used": ["", ""],
     ".welcome p": ["Discover science, space, artificial intelligence, physics and fascinating knowledge — all in one place.", "विज्ञान, अन्तरिक्ष, कृत्रिम बुद्धिमत्ता, भौतिकशास्त्र र रोचक ज्ञान एउटै ठाउँमा पत्ता लगाउनुहोस्।"],
-    ".welcome-actions .secondary-button": ["Try Knowledge Quiz →", "ज्ञान क्विज खेल्नुहोस् →"],
     ".mobile-learning-links a:first-child strong": ["Study", "अध्ययन"],
     ".mobile-learning-links a:first-child small": ["Notes & learning", "नोट र अध्ययन"],
     ".mobile-learning-links a:last-child strong": ["Coding Study", "कोडिङ अध्ययन"],
@@ -2164,7 +2161,6 @@ document.querySelectorAll('.mobile-nav-link[href^="#"]').forEach(link => {
     ".quiz-panel p": ["Try a quick science question.", "विज्ञानको एउटा छोटो प्रश्न हल गर्नुहोस्।"],
     ".right-panel h3": ["🛠 Explore Tools", "🛠 उपयोगी उपकरणहरू"],
     ".tool-link[href='GPAcalculator.html'] span:last-child": ["GPA Calculator", "जीपीए क्याल्कुलेटर"],
-    ".tool-link[href='quiz.html'] span:last-child": ["Knowledge Quiz", "ज्ञान क्विज"],
     ".tool-link[href='about.html'] span:last-child": ["About NovaFacts", "NovaFacts बारेमा"],
     ".right-panel:nth-of-type(3) h3": ["✨ About NovaFacts", "✨ NovaFacts बारेमा"],
     ".nova-footer-col:nth-of-type(1) p": ["Science, space, AI and physics. Explore discoveries, learn new ideas and stay curious with NovaFacts.", "विज्ञान, अन्तरिक्ष, एआई र भौतिकशास्त्र। नयाँ खोजहरू बुझ्नुहोस् र NovaFacts सँग जिज्ञासु रहनुहोस्।"]
@@ -2210,7 +2206,7 @@ document.querySelectorAll('.mobile-nav-link[href^="#"]').forEach(link => {
 @media(prefers-reduced-motion:reduce){#nf-mobile-bottom *{transition:none!important}}
 </style>
 <script id="novafacts-mobile-bottom-script">
-(()=>{const existing=document.getElementById('nf-mobile-bottom');if(existing)existing.remove();const p=decodeURIComponent(location.pathname).toLowerCase();const nested=p.includes('/learn study/');const prefix=nested?'../':'';const items=[{id:'home',icon:'🏠',label:'Home',href:prefix+'index.html'},{id:'computer',icon:'💻',label:'Computer',href:prefix+'Code%20Study.html'},{id:'study',icon:'📚',label:'Study',href:prefix+'Learn%20Study/index.html'},{id:'dashboard',icon:'📊',label:'Dashboard',href:prefix+'dashboard.html'},{id:'labs',icon:'🔬',label:'Science Lab',href:prefix+'Learn%20Study/register.html?next=%2FLearn%20Study%2Fvirtual-labs.html'}];let active='home';if(p.endsWith('/dashboard.html'))active='dashboard';else if(p.endsWith('/code study.html'))active='computer';else if(p.endsWith('/quiz.html'))active='quiz';else if(nested||/periodic table|gpa|question-bank|virtual-lab|ai-learning/.test(p))active='study';const nav=document.createElement('nav');nav.id='nf-mobile-bottom';nav.setAttribute('aria-label','Mobile navigation');nav.innerHTML=items.map(x=>'<a href="'+x.href+'" data-section="'+x.id+'" class="'+(x.id===active?'nf-active':'')+'" '+(x.id===active?'aria-current="page"':'')+'><span class="nf-icon" aria-hidden="true">'+x.icon+'</span><span class="nf-label">'+x.label+'</span></a>').join('');document.body.appendChild(nav)})();
+(()=>{const existing=document.getElementById('nf-mobile-bottom');if(existing)existing.remove();const p=decodeURIComponent(location.pathname).toLowerCase();const nested=p.includes('/learn study/');const prefix=nested?'../':'';const items=[{id:'home',icon:'🏠',label:'Home',href:prefix+'index.html'},{id:'computer',icon:'💻',label:'Computer',href:prefix+'Code%20Study.html'},{id:'study',icon:'📚',label:'Study',href:prefix+'Learn%20Study/index.html'},{id:'dashboard',icon:'📊',label:'Dashboard',href:prefix+'dashboard.html'},{id:'labs',icon:'🔬',label:'Science Lab',href:prefix+'Learn%20Study/register.html?next=%2FLearn%20Study%2Fvirtual-labs.html'}];let active='home';if(p.endsWith('/dashboard.html'))active='dashboard';else if(p.endsWith('/code study.html'))active='computer';else if(nested||/periodic table|gpa|question-bank|virtual-lab|ai-learning/.test(p))active='study';const nav=document.createElement('nav');nav.id='nf-mobile-bottom';nav.setAttribute('aria-label','Mobile navigation');nav.innerHTML=items.map(x=>'<a href="'+x.href+'" data-section="'+x.id+'" class="'+(x.id===active?'nf-active':'')+'" '+(x.id===active?'aria-current="page"':'')+'><span class="nf-icon" aria-hidden="true">'+x.icon+'</span><span class="nf-label">'+x.label+'</span></a>').join('');document.body.appendChild(nav)})();
 </script>
 </body>
 </html>
