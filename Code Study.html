@@ -88,7 +88,7 @@ const languageSearch=document.getElementById("languageSearch");let selectedCateg
 function filterLanguages(){const q=languageSearch.value.trim().toLowerCase();let visible=0;document.querySelectorAll(".language-card").forEach(card=>{const match=card.innerText.toLowerCase().includes(q)||card.dataset.lang.includes(q);const matchCat=selectedCategory==="all"||card.dataset.category.split(" ").includes(selectedCategory);card.hidden=!(match&&matchCat);if(!card.hidden)visible++;});document.getElementById("emptySearch").style.display=visible?"none":"block";}
 languageSearch.addEventListener("input",filterLanguages);
 document.querySelectorAll(".category-tab").forEach(tab=>tab.addEventListener("click",()=>{selectedCategory=tab.dataset.category;document.querySelectorAll(".category-tab").forEach(x=>x.classList.toggle("active",x===tab));filterLanguages();}));
-function openCompiler(lang){if(!["html","css","javascript","python"].includes(lang)){alert("This language is listed in the NovaFacts language catalog. Its online editor is coming soon.");return;}document.getElementById("workspace").hidden=false;document.getElementById("workspaceHeading").textContent=(lang==="javascript"?"JavaScript":lang.toUpperCase())+" Online Compiler";choose(lang);document.getElementById("workspace").scrollIntoView({behavior:"smooth",block:"start"});}
+function openCompiler(lang){window.location.href="code-editor.html?lang="+encodeURIComponent(lang);}
 document.querySelectorAll(".language-card").forEach(card=>card.addEventListener("click",()=>openCompiler(card.dataset.lang)));
 document.getElementById("backToLanguages").addEventListener("click",()=>{document.getElementById("workspace").hidden=true;document.getElementById("languages").scrollIntoView({behavior:"smooth"});});
 </script>
