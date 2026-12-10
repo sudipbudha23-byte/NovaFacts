@@ -8,38 +8,23 @@
 <meta name="description" content="Practice HTML, CSS and JavaScript in the NovaFacts Coding Studio with an interactive learning workspace.">
 <link rel="icon" href="favicon.png">
 <style>
-:root{color-scheme:dark;--bg:#071426;--panel:#0d2036;--line:#244764;--text:#eaf4ff;--muted:#9bb3c9;--blue:#54b8ff;--green:#62d6a5;--red:#ff8585}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 85% 0,#103e67 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,4vw,42px);border-bottom:1px solid var(--line);background:#071426ed;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
-.brand{font-weight:900;font-size:19px}.brand b{color:var(--blue)}.back{border:1px solid #3476a7;color:#9bd7ff;padding:8px 13px;border-radius:20px;font-size:13px}
-main{max-width:1450px;margin:auto;padding:28px 18px 50px}
-.intro{margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--blue);font-weight:900}
-h1{font-size:clamp(30px,5vw,46px);margin:8px 0}.intro p{color:var(--muted);line-height:1.7;margin:0;max-width:780px}
-.workspace{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 18px 50px #0005}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;background:#0a1b2e;border-bottom:1px solid var(--line)}
-.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}
-.tab,.action{border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:#102943;color:#c9deef;font-weight:700;cursor:pointer}
-.tab.active{background:#16436a;border-color:var(--blue);color:white}.action.run{background:#167b5a;border-color:#36c797;color:white}
-.action:disabled{opacity:.55;cursor:wait}.action:hover,.tab:hover{filter:brightness(1.2)}
-.editor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);min-height:490px}
-.editor-pane,.result-pane{min-width:0;display:flex;flex-direction:column}
-.editor-pane{border-right:1px solid var(--line)}
-.pane-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;color:#b5cde1;font-size:12px;border-bottom:1px solid var(--line)}
-.hint{color:#7795af;font-size:11px}
-textarea{display:block;width:100%;flex:1;min-height:410px;resize:vertical;border:0;outline:0;background:#081a2c;color:#dcecff;padding:17px;font:13px/1.7 Consolas,Monaco,monospace;tab-size:2;white-space:pre;overflow:auto}
-textarea:focus{box-shadow:inset 0 0 0 1px #3476a7}
-.preview{width:100%;height:360px;min-height:280px;border:0;background:white}
-.console{height:130px;min-height:90px;overflow:auto;background:#050e19;color:#dcecff;padding:10px 13px;font:12px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--line)}
-.console.error{color:#ffaaaa}.console-title{padding:8px 13px;background:#091727;border-top:1px solid var(--line);font-size:11px;color:#9bb3c9}
-.result{flex:1;min-height:390px;background:#06111e;color:#dcecff;padding:14px;overflow:auto;font:13px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-.status{padding:9px 14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
-.status strong{color:var(--green)}
-.note{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#0b1d31;color:var(--muted);font-size:12px;line-height:1.7}
-.note b{color:#d7ebff}
-@media(max-width:800px){.editor-grid{grid-template-columns:1fr}.editor-pane{border-right:0;border-bottom:1px solid var(--line)}textarea{min-height:300px}.preview{height:320px}.result{min-height:280px}}
-@media(max-width:480px){main{padding:22px 11px 35px}.toolbar{padding:10px}.tab,.action{padding:8px 10px;font-size:12px}.brand{font-size:16px}.back{font-size:12px;padding:7px 10px}.pane-head{padding:9px 10px}}
+:root{color-scheme:light;--ink:#303b4d;--muted:#737b88;--blue:#405fe8;--line:#e5e7eb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,3vw,42px);border-bottom:1px solid #eceef2;background:#fff;position:sticky;top:0;z-index:20}
+.brand{font-weight:800;font-size:22px;letter-spacing:-1px;color:#4a5fe8}.brand b{color:#303b4d}.brand span{font-size:11px;color:#8b93a0;font-weight:600;letter-spacing:1px}.header-links{display:flex;align-items:center;gap:26px;font-size:14px;color:#566174}.back{border-left:1px solid #e5e7eb;padding-left:22px;font-weight:700}
+main{width:min(1180px,calc(100% - 36px));margin:auto;padding:54px 0 64px}.catalog{text-align:center;padding:4px 0 48px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--blue);font-weight:800}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.12;letter-spacing:-2px;margin:12px 0 22px;color:#303b4d}h1 span{color:#405fe8}.catalog p{font-size:clamp(16px,2vw,21px);color:#7b818c;line-height:1.55;margin:0 auto 25px;max-width:760px}
+.search-wrap{max-width:850px;margin:0 auto 22px;position:relative}.search-wrap:before{content:"⌕";position:absolute;left:18px;top:9px;font-size:25px;color:#77808e}
+#languageSearch{width:100%;height:50px;border:1px solid #dfe2e8;border-radius:11px;padding:0 18px 0 46px;font-size:15px;outline:none;color:#303b4d;background:#fff}
+.category-tabs{display:flex;justify-content:center;gap:3px;margin:0 auto 38px;width:max-content;max-width:100%;background:#f1f2f4;border-radius:12px;padding:4px}.category-tab{border:0;background:transparent;color:#626b78;padding:9px 14px;border-radius:9px;font-weight:600;cursor:pointer;font-size:13px}.category-tab.active{background:white;color:#222c3b;box-shadow:0 1px 4px #1112}
+.language-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1000px;margin:auto;text-align:left}.language-card{height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border:1px solid #e1e4e9;border-radius:15px;background:white;cursor:pointer;transition:.18s;text-align:left;color:#202938}.language-card:hover{transform:translateY(-3px);border-color:#b9c4fb;box-shadow:0 9px 22px #243b7910}.language-card strong{font-size:14px}.language-icon{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;font-size:19px;font-weight:800;color:#405fe8;background:#f0f2ff}.language-card small{display:block;color:#9aa1ac;font-size:10px;margin-top:3px}.empty-search{display:none;color:#7d8490;padding:22px}
+.trust-strip{background:#f8f9fb;margin:0 calc((100vw - min(100vw, 100%))/2);padding:44px 20px;text-align:center;color:#7d8490}.trust-strip strong{display:block;font-weight:500;font-size:16px;margin-bottom:25px}.trust-logos{display:flex;justify-content:center;align-items:center;gap:clamp(22px,5vw,65px);flex-wrap:wrap;color:#5d6676;font-weight:800;font-size:19px}
+.workspace{border:1px solid #e0e4eb;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 14px 45px #1a2c4b10;margin-top:42px}.workspace[hidden]{display:none}.workspace-title{padding:18px 20px;background:#f8f9fc;border-bottom:1px solid #e7eaf0;display:flex;align-items:center;justify-content:space-between;gap:12px}.workspace-title h2{margin:0;font-size:18px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;background:#fbfcfe;border-bottom:1px solid #e8ebf0}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}.tab,.action{border:1px solid #dfe4ec;border-radius:8px;padding:9px 13px;background:white;color:#526071;font-weight:700;cursor:pointer}.tab.active{background:#edf1ff;border-color:#9eafff;color:#344fdb}.action.run{background:#405fe8;border-color:#405fe8;color:white}
+.editor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);min-height:490px}.editor-pane,.result-pane{min-width:0;display:flex;flex-direction:column}.editor-pane{border-right:1px solid #e7eaf0}.pane-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;color:#667386;font-size:12px;border-bottom:1px solid #e7eaf0}.hint{color:#9aa4b2;font-size:11px}
+textarea{display:block;width:100%;flex:1;min-height:410px;resize:vertical;border:0;outline:0;background:#fbfcff;color:#26344a;padding:17px;font:13px/1.7 Consolas,Monaco,monospace;tab-size:2;white-space:pre;overflow:auto}.preview{width:100%;height:360px;min-height:280px;border:0;background:white}.console{height:130px;min-height:90px;overflow:auto;background:#f7f8fb;color:#344056;padding:10px 13px;font:12px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid #e7eaf0}.console-title{padding:8px 13px;background:#fbfcfe;border-top:1px solid #e7eaf0;font-size:11px;color:#8490a0}.result{flex:1;min-height:390px;background:#f7f8fb;color:#344056;padding:14px;overflow:auto;font:13px/1.6 Consolas,monospace;white-space:pre-wrap}.status{padding:9px 14px;border-top:1px solid #e7eaf0;font-size:11px;color:#8993a2}.note{margin-top:16px;padding:14px 16px;border:1px solid #e7eaf0;border-radius:12px;background:#fafbfc;color:#737f8e;font-size:12px;line-height:1.7}.note b{color:#344056}
+@media(max-width:800px){main{padding-top:38px}.language-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.editor-grid{grid-template-columns:1fr}.editor-pane{border-right:0;border-bottom:1px solid #e7eaf0}textarea{min-height:300px}.preview{height:320px}.result{min-height:280px}.header-links a:not(.back){display:none}}
+@media(max-width:480px){main{width:calc(100% - 24px);padding:30px 0 42px}.catalog{padding-bottom:32px}h1{letter-spacing:-1.3px}.language-card{height:68px;padding:0 12px}.language-icon{width:34px;height:34px}.toolbar{padding:10px}.tab,.action{padding:8px 10px;font-size:12px}.brand{font-size:18px}.back{font-size:12px;padding-left:12px}.trust-strip{padding:32px 12px}.trust-logos{font-size:15px}}
 </style>
 <link rel="stylesheet" href="global-skeleton.css">
 <script defer src="global-skeleton.js"></script>
@@ -50,10 +35,19 @@ textarea:focus{box-shadow:inset 0 0 0 1px #3476a7}
 </head>
 <body>
 <div id="nf-global-loader" role="status" aria-label="Loading NovaFacts"><div class="nf-load-head"><div class="nf-skel nf-load-logo"></div><div class="nf-skel nf-load-search"></div><div class="nf-skel nf-load-action"></div></div><div class="nf-load-layout"><aside class="nf-load-side"><div class="nf-skel"></div><div class="nf-skel"></div><div class="nf-skel"></div><div class="nf-skel"></div><div class="nf-skel"></div><div class="nf-skel"></div></aside><main class="nf-load-main"><div class="nf-skel nf-load-hero"></div><div class="nf-skel nf-load-title"></div><div class="nf-load-grid"><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div><div class="nf-load-card"><div class="nf-skel nf-load-thumb"></div><div class="nf-load-card-body"><div class="nf-skel nf-load-line"></div><div class="nf-skel nf-load-line small"></div></div></div></div></main></div></div>
-<header><a class="brand" href="index.html">NOVA<b>FACTS</b> <span style="font-size:11px;color:#91b7d5;font-weight:500"> / CODING STUDIO</span></a><a class="back" href="index.html">← Home</a></header>
+<header><a class="brand" href="index.html">NOVA<b>FACTS</b> <span>CODE LAB</span></a><nav class="header-links"><a href="#languages">Learn</a><a href="#workspace">Code</a><a href="Learn%20Study/index.html">Study</a><a class="back" href="index.html">Home ↗</a></nav></header>
 <main>
-<section class="intro"><div class="eyebrow">LEARN • WRITE • RUN • CREATE</div><h1>Coding Studio</h1><p>Write code, run it, and see the result. HTML, CSS and JavaScript run in a secure preview. Python runs in your browser after its runtime loads.</p></section>
-<section class="workspace" aria-label="Online coding editor">
+<section class="catalog" id="languages"><div class="eyebrow">NOVAFACTS • FREE ONLINE CODING</div><h1>Code online with <span>NovaFacts.</span></h1><p>Choose a language, write your code, and see what you can create. Start learning and building for free.</p>
+<div class="search-wrap"><input id="languageSearch" type="search" placeholder="Search by language or category..." aria-label="Search programming languages"></div>
+<div class="category-tabs" role="tablist" aria-label="Language category"><button class="category-tab active" data-category="all" type="button">Popular</button><button class="category-tab" data-category="programming" type="button">Programming</button><button class="category-tab" data-category="web" type="button">Web</button></div>
+<div class="language-grid" id="languageGrid">
+<button class="language-card" data-lang="html" data-category="web programming"><span><strong>HTML</strong><small>Web markup</small></span><span class="language-icon">5</span></button>
+<button class="language-card" data-lang="python" data-category="programming"><span><strong>Python</strong><small>Beginner friendly</small></span><span class="language-icon">Py</span></button>
+<button class="language-card" data-lang="javascript" data-category="web programming"><span><strong>JavaScript</strong><small>Web programming</small></span><span class="language-icon">JS</span></button>
+<button class="language-card" data-lang="css" data-category="web"><span><strong>CSS</strong><small>Web styling</small></span><span class="language-icon">#</span></button>
+</div><div class="empty-search" id="emptySearch">No matching language found.</div></section>
+<section class="trust-strip"><strong>Learn by building real projects with NovaFacts</strong><div class="trust-logos"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>✦ Free to learn</span></div></section>
+<section class="workspace" id="workspace" hidden aria-label="Online coding editor"><div class="workspace-title"><h2 id="workspaceHeading">HTML Online Compiler</h2><button class="action" id="backToLanguages" type="button">← Languages</button></div>
 <div class="toolbar">
  <div class="tabs" role="tablist" aria-label="Programming language">
   <button class="tab active" type="button" data-lang="html">HTML</button><button class="tab" type="button" data-lang="css">CSS</button><button class="tab" type="button" data-lang="javascript">JavaScript</button><button class="tab" type="button" data-lang="python">Python</button>
@@ -76,8 +70,17 @@ textarea:focus{box-shadow:inset 0 0 0 1px #3476a7}
  </div>
 </div>
 </section>
-<div class="note"><b>Quick guide:</b> HTML builds the page, CSS styles it, JavaScript adds interactions, and Python prints results in the output panel. In CSS mode, write CSS rules only; in JavaScript and Python modes, use the console or print output. Python needs an internet connection the first time because its runtime is downloaded into your browser. Code runs locally in this page; avoid entering passwords or private information.</div>
+<div class="note"><b>Quick guide:</b> HTML builds pages, CSS styles them, JavaScript adds interactions, and Python runs in your browser. Python runtime loads when first used. Avoid entering passwords or private information.</div>
 </main>
+<script id="language-catalog">
+const languageSearch=document.getElementById("languageSearch");let selectedCategory="all";
+function filterLanguages(){const q=languageSearch.value.trim().toLowerCase();let visible=0;document.querySelectorAll(".language-card").forEach(card=>{const match=card.innerText.toLowerCase().includes(q)||card.dataset.lang.includes(q);const matchCat=selectedCategory==="all"||card.dataset.category.split(" ").includes(selectedCategory);card.hidden=!(match&&matchCat);if(!card.hidden)visible++;});document.getElementById("emptySearch").style.display=visible?"none":"block";}
+languageSearch.addEventListener("input",filterLanguages);
+document.querySelectorAll(".category-tab").forEach(tab=>tab.addEventListener("click",()=>{selectedCategory=tab.dataset.category;document.querySelectorAll(".category-tab").forEach(x=>x.classList.toggle("active",x===tab));filterLanguages();}));
+function openCompiler(lang){document.getElementById("workspace").hidden=false;document.getElementById("workspaceHeading").textContent=(lang==="javascript"?"JavaScript":lang.toUpperCase())+" Online Compiler";choose(lang);document.getElementById("workspace").scrollIntoView({behavior:"smooth",block:"start"});}
+document.querySelectorAll(".language-card").forEach(card=>card.addEventListener("click",()=>openCompiler(card.dataset.lang)));
+document.getElementById("backToLanguages").addEventListener("click",()=>{document.getElementById("workspace").hidden=true;document.getElementById("languages").scrollIntoView({behavior:"smooth"});});
+</script>
 <script>
 "use strict";
 const samples={
