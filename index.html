@@ -1805,6 +1805,24 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 <link rel="stylesheet" href="mobile-nav.css">
 <script defer src="mobile-nav.js"></script>
+<style id="nf-home-coding-style">
+.nf-home-coding{margin:34px 0 42px;padding:clamp(20px,3vw,34px);border:1px solid #e6e8ed;border-radius:20px;background:#fff;color:#303b4d;box-shadow:0 8px 28px #17233b08}
+.nf-code-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}.nf-code-eyebrow{font-size:10px;font-weight:800;letter-spacing:1.8px;color:#405fe8}
+.nf-code-heading h2{font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-1px;margin:9px 0;color:#303b4d}.nf-code-heading h2 span{color:#405fe8}.nf-code-heading p{margin:0;color:#7c8491;font-size:14px}
+.nf-code-all{white-space:nowrap;border:1px solid #dfe4ec;border-radius:10px;padding:11px 14px;color:#405fe8;font-size:13px;font-weight:700}
+.nf-code-search{height:48px;display:flex;align-items:center;gap:12px;border:1px solid #dfe2e8;border-radius:11px;padding:0 15px;margin:22px auto 14px;max-width:850px;color:#7b8491}
+.nf-code-search span{font-size:23px}.nf-code-search input{border:0;outline:0;background:transparent;width:100%;font:inherit;color:inherit;font-size:14px}
+.nf-code-tabs{display:flex;justify-content:center;gap:3px;width:max-content;max-width:100%;margin:0 auto 24px;padding:4px;border-radius:10px;background:#f1f2f4}
+.nf-code-tabs button{border:0;background:transparent;border-radius:8px;padding:8px 13px;color:#626b78;font-size:12px;font-weight:650;cursor:pointer}
+.nf-code-tabs button.active{background:#fff;color:#202b3b;box-shadow:0 1px 4px #1112}
+.nf-home-code-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.nf-home-code-card{min-width:0;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:0 14px;border:1px solid #e1e4e9;border-radius:13px;background:#fff;color:#263244;transition:transform .18s,border-color .18s,box-shadow .18s}
+.nf-home-code-card:hover{transform:translateY(-3px);border-color:#b9c4fb;box-shadow:0 8px 18px #243b7910}
+.nf-home-code-name{font-size:13px;font-weight:650;overflow-wrap:anywhere}.nf-home-code-card img{width:35px;height:35px;object-fit:contain;flex-shrink:0}.nf-home-code-fallback{width:35px;height:35px;border-radius:9px;background:#f0f2ff;color:#405fe8;display:grid;place-items:center;font-weight:800}
+.nf-code-empty{text-align:center;padding:20px;color:#7d8490}.nf-code-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:19px;padding-top:15px;border-top:1px solid #edf0f3;color:#89919d;font-size:12px}.nf-code-foot a{color:#405fe8;font-weight:700}
+@media(max-width:760px){.nf-home-code-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nf-code-heading{align-items:start;flex-direction:column}.nf-code-all{padding:9px 12px}.nf-home-coding{padding:18px}}
+@media(max-width:390px){.nf-home-code-card{padding:0 10px;min-height:62px}.nf-home-code-card img,.nf-home-code-fallback{width:30px;height:30px}.nf-code-tabs button{padding:8px 10px;font-size:11px}}
+</style>
 </head>
 
 <body>
@@ -1932,6 +1950,32 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     </div>
   </section>
 
+  <section class="nf-home-coding" id="coding-lab-home">
+ <div class="nf-code-heading"><div><span class="nf-code-eyebrow">NOVAFACTS • FREE CODING LAB</span><h2>Code online with <span>NovaFacts.</span></h2><p>Choose a programming language and start building your ideas.</p></div><a class="nf-code-all" href="Code%20Study.html">Open Coding Lab ↗</a></div>
+ <label class="nf-code-search"><span>⌕</span><input id="nfHomeLanguageSearch" type="search" placeholder="Search by language, database or framework..." aria-label="Search coding languages"></label>
+ <div class="nf-code-tabs" role="group" aria-label="Filter programming languages"><button class="active" type="button" data-filter="all">Popular</button><button type="button" data-filter="programming">Programming</button><button type="button" data-filter="web">Web</button><button type="button" data-filter="databases">Databases</button></div>
+ <div class="nf-home-code-grid" id="nfHomeCodeGrid"><a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="web" data-name="html"><span class="nf-home-code-name">HTML</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>HT</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="programming" data-name="python"><span class="nf-home-code-name">Python</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>Py</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="web programming" data-name="javascript"><span class="nf-home-code-name">JavaScript</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>Ja</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="programming" data-name="java"><span class="nf-home-code-name">Java</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>Ja</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="databases" data-name="mysql"><span class="nf-home-code-name">MySQL</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>My</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="programming" data-name="c"><span class="nf-home-code-name">C</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>C</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="programming" data-name="c++"><span class="nf-home-code-name">C++</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>C+</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="web programming" data-name="php"><span class="nf-home-code-name">PHP</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>PH</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="programming" data-name="c#"><span class="nf-home-code-name">C#</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C# logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>C#</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="programming" data-name="pytorch"><span class="nf-home-code-name">PyTorch</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" alt="PyTorch logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>Py</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="programming" data-name="lua"><span class="nf-home-code-name">Lua</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/lua/lua-original.svg" alt="Lua logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>Lu</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="databases" data-name="pl/sql"><span class="nf-home-code-name">PL/SQL</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" alt="PL/SQL logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>PL</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="web programming" data-name="nodejs"><span class="nf-home-code-name">NodeJS</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="NodeJS logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>No</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="databases" data-name="mongodb"><span class="nf-home-code-name">MongoDB</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>Mo</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="programming" data-name="spring boot"><span class="nf-home-code-name">Spring Boot</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>Sp</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="web programming" data-name="react"><span class="nf-home-code-name">React</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>Re</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="databases" data-name="postgresql"><span class="nf-home-code-name">PostgreSQL</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>Po</span></a>
+<a class="nf-home-code-card" href="Code%20Study.html#languages" data-category="programming" data-name="pygame"><span class="nf-home-code-name">Pygame</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Pygame logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="nf-home-code-fallback" hidden>Py</span></a></div>
+ <div class="nf-code-empty" id="nfHomeCodeEmpty" hidden>No matching language found.</div>
+ <div class="nf-code-foot"><span>18 languages & technologies</span><a href="Code%20Study.html">Explore all coding tools →</a></div>
+ </section>
+
   <section class="mobile-learning-links" aria-label="Learning sections">
     <a href="Learn%20Study/index.html"><span>📚</span><strong>Study</strong><small>Notes & learning</small></a>
     <a href="Code%20Study.html"><span>💻</span><strong>Coding Study</strong><small>Learn to code</small></a>
@@ -1980,6 +2024,29 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 </section>
 
 </main>
+
+<script id="nf-home-coding-filter">
+(function(){
+ const input=document.getElementById("nfHomeLanguageSearch");
+ const grid=document.getElementById("nfHomeCodeGrid");
+ if(!input||!grid)return;
+ let category="all";
+ function update(){
+  const q=input.value.trim().toLowerCase();let count=0;
+  grid.querySelectorAll(".nf-home-code-card").forEach(card=>{
+   const show=card.dataset.name.includes(q)&& (category==="all"||card.dataset.category.split(" ").includes(category));
+   card.hidden=!show;if(show)count++;
+  });
+  document.getElementById("nfHomeCodeEmpty").hidden=count!==0;
+ }
+ input.addEventListener("input",update);
+ document.querySelectorAll(".nf-code-tabs button").forEach(button=>button.addEventListener("click",()=>{
+  category=button.dataset.filter;
+  document.querySelectorAll(".nf-code-tabs button").forEach(b=>b.classList.toggle("active",b===button));
+  update();
+ }));
+})();
+</script>
 
 <!-- MOBILE NAV -->
 <nav class="mobile-bottom" aria-label="Mobile navigation">
