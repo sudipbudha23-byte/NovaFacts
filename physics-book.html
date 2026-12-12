@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24160d">
+<title>NovaFacts: The 3D Physics Book</title>
+<meta name="description" content="Explore an interactive 3D Physics book by NovaFacts. Turn pages and rotate the book.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#24160d;color:#fbeedb;font-family:Georgia,serif}
+body{display:flex;flex-direction:column}
+#stage{flex:1;min-height:0;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+canvas{display:block}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:10px}
+button,a{font:inherit;padding:9px 16px;border-radius:99px;border:0;background:#6b3f22;color:#fff;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:480px){nav{gap:6px;padding:8px}button,a{font-size:13px;padding:9px 12px}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Interactive 3D Physics book. Drag to rotate and click to turn pages."></div>
+<nav><button id="prev" type="button">← Back</button><button id="next" type="button">Next →</button><button id="spin" type="button">Rotate 3D</button><a href="index.html">← NovaFacts Home</a></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const stage=document.getElementById('stage'),prev=document.getElementById('prev'),next=document.getElementById('next'),spin=document.getElementById('spin');
+if(!window.THREE){stage.textContent='3D library could not load. Please check your internet connection.';return;}
+const W=3,H=4.2,C=.08,N=5,T=THREE;
+const ren=new T.WebGLRenderer({antialias:true});
+ren.setPixelRatio(Math.min(window.devicePixelRatio||1,2));ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
+stage.appendChild(ren.domElement);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,200);
+function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.anisotropy=ren.capabilities.getMaxAnisotropy();return t}
+function grain(g,w,h,n,a){for(let i=0;i<n;i++){g.fillStyle=`rgba(${i%2?'255,255,255':'40,20,0'},${a})`;g.fillRect(Math.random()*w,Math.random()*h,2,2)}}
+function page(title,lines,formula){return tex(768,1075,(g,w,h)=>{
+g.fillStyle='#f6eedb';g.fillRect(0,0,w,h);grain(g,w,h,9000,.06);
+g.fillStyle='#7a3326';g.font='bold 62px Georgia';g.fillText(title,70,130);g.fillRect(70,160,w-140,3);
+g.fillStyle='#2a1d14';g.font='40px Georgia';let y=240;
+for(const p of lines){let s='';for(const word of p.split(' ')){if(g.measureText(s+word).width>w-140){g.fillText(s,70,y);y+=56;s=''}s+=word+' '}g.fillText(s,70,y);y+=80}
+if(formula){g.fillStyle='#7a332622';g.fillRect(70,y,w-140,130);g.fillStyle='#2a1d14';g.textAlign='center';g.font='bold 52px Georgia';g.fillText(formula,w/2,y+85)}
+})}
+function leather(lines,size){return tex(768,1075,(g,w,h)=>{
+g.fillStyle='#62261b';g.fillRect(0,0,w,h);grain(g,w,h,30000,.07);
+g.strokeStyle='#e3c275';g.lineWidth=5;g.strokeRect(45,45,w-90,h-90);g.strokeRect(62,62,w-124,h-124);
+g.textAlign='center';lines.forEach((s,i)=>{g.font=(i==1?'bold '+size:'44')+'px Georgia';g.fillText(s,w/2,360+i*170)})})}
+const edges=tex(256,128,(g,w,h)=>{g.fillStyle='#efe6cc';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=3){g.fillStyle=`rgba(110,90,50,${.2+Math.random()*.35})`;g.fillRect(0,y,w,1)}});
+const std=(o)=>new T.MeshStandardMaterial(Object.assign({roughness:.85},o));
+const hide=std({color:0x62261b,roughness:.6}),side=std({map:edges});
+function add(m,p=scene){m.castShadow=m.receiveShadow=true;p.add(m);return m}
+const box=(x,y,z,m)=>new T.Mesh(new T.BoxGeometry(x,y,z),m);
+const table=add(new T.Mesh(new T.PlaneGeometry(40,40),std({map:tex(1024,1024,(g,w,h)=>{g.fillStyle='#6e4526';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle=`rgba(${i%3?'40,20,5':'190,140,90'},.12)`;g.fillRect(Math.random()*w-200,Math.random()*h,200+Math.random()*500,1+Math.random()*3)}})})));
+table.rotation.x=-Math.PI/2;table.position.y=-.01;table.castShadow=false;
+const book=new T.Group();scene.add(book);
+const Wc=W+.12,Hc=H+.2;
+const back=add(box(Wc,C,Hc,[hide,hide,hide,std({map:leather(['','NovaFacts','Stay curious'],70)}),hide,hide]),book);back.position.set(Wc/2,C/2,0);
+function block(sign,top){const m=add(box(W,1,H,[side,side,top||std({map:page('',[])}),side,side,side]),book);m.position.x=sign*W/2;return m}
+const rb=block(1,std({map:page('The End',['Stay curious with NovaFacts.','Visit novafacts.pages.dev'])})),lb=block(-1);
+const inner=page('Contents',['1. Motion','2. Energy','3. Gravity','4. Light','5. Electricity','6. Atoms','7. Moment']);inner.center.set(.5,.5);inner.rotation=Math.PI;
+const hinge=new T.Group();book.add(hinge);
+const front=add(box(Wc,C,Hc,[hide,hide,std({map:leather(['NovaFacts','Physics','Tap to open'],130)}),std({map:inner}),hide,hide]),hinge);front.position.x=Wc/2;
+const data=[
+[['1. Motion',['Motion is a change of position over time.','An object keeps its state unless a net force acts.','Force equals mass times acceleration.'],'v = d / t'],['2. Energy',['Energy is the ability to do work. It changes form but is never created or destroyed.','Double the speed gives four times the kinetic energy.'],'KE = ½mv²']],
+[['3. Gravity',['Every mass attracts every other mass.','Near Earth, g is about 9.8 m/s².'],'F = G m₁m₂ / r²'],['4. Light',['Light behaves as a wave and as particles called photons.','Sunlight takes about 8 min 20 s to reach Earth.'],'c ≈ 3 × 10⁸ m/s']],
+[['5. Electricity',['Current is the flow of charge. Voltage pushes it and resistance opposes it.','12 V across 4 Ω gives 3 A.'],'V = I × R'],['6. Atoms',['A nucleus of protons and neutrons is surrounded by electrons.','Atoms are mostly empty space.'],'E = mc²']],
+[['7. Moment',['A moment is the turning effect of a force about a pivot.','d is the perpendicular distance from the pivot.','Balance: clockwise moment equals anticlockwise moment.'],'M = F × d'],['Notes',['10 N × 2 m = 20 N × 1 m']]]];
+const leaves=data.map(([a,b])=>{const geo=new T.PlaneGeometry(W,H,40,1),t=page(...b);t.repeat.x=-1;t.offset.x=1;
+add(new T.Mesh(geo,std({map:page(...a)})),book);add(new T.Mesh(geo,std({map:t,side:T.BackSide})),book);return geo});
+const spine=add(new T.Mesh(new T.CylinderGeometry(1,1,Hc,32,1,false,Math.PI,Math.PI).rotateX(Math.PI/2),hide),book);
+const label=add(new T.Mesh(new T.PlaneGeometry(Hc,.5),std({transparent:true,map:tex(1024,128,(g)=>{g.fillStyle='#e3c275';g.font='bold 60px Georgia';g.textAlign='center';g.fillText('NovaFacts • Physics',512,85)})})),book);
+label.rotation.y=-Math.PI/2;
+scene.add(new T.HemisphereLight(0xfff6e8,0x4a3020,.75));
+const sun=new T.DirectionalLight(0xfff0d8,.55);sun.position.set(-4,9,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;scene.add(sun);
+let n=0,th=0,ph=.55,auto=false,last=0,drag=null,moved=false;
+const cur=[0,0,0,0,0],ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+function layout(){
+const e=cur.map(ease),k=e.reduce((a,b)=>a+b)/N,hr=.4-.25*k,hl=.001+.25*k;
+rb.scale.y=hr;rb.position.y=C+hr/2;lb.scale.y=hl;lb.position.y=C+hl/2;lb.visible=e[0]>.98;
+hinge.rotation.z=e[0]*Math.PI;hinge.position.y=mix(C+hr+.04+C/2,C/2,e[0]);
+leaves.forEach((geo,i)=>{const t=e[i+1],a=t*Math.PI,y0=mix(C+hr+(4-i)*.007+.004,C+hl+i*.007+.004,t),p=geo.attributes.position,du=W/40;let x=0,y=y0;
+for(let j=0;j<=40;j++){for(const r of[0,1]){const v=r*41+j;p.setXYZ(v,x,y,r?H/2:-H/2)}
+const th2=a-.85*Math.sin(a)*(j/40);x+=Math.cos(th2)*du;y+=Math.sin(th2)*du}
+p.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere()});
+const shut=1-e[0],hh=(C*2+hr+.04)/2;
+spine.scale.set(Math.max(.001,.2*shut),mix(C/2,hh,shut),1);spine.position.y=spine.scale.y;
+label.position.set(-.2*shut-.006,hh,0);label.scale.y=Math.min(1,hh*3);label.visible=e[0]<.02;
+book.position.x=-Wc/2*shut}
+function view(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+cur.forEach((v,i)=>{const goal=i<n?1:0;cur[i]=goal>v?Math.min(goal,v+dt/1.2):Math.max(goal,v-dt/1.2)});
+if(auto)th+=dt*.6;
+layout();
+const span=mix(4.4,7,ease(cur[0])),d=Math.max(span/cam.aspect,5.6)/(2*Math.tan(cam.fov*Math.PI/360));
+cam.position.set(d*Math.sin(ph)*Math.sin(th),d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.lookAt(0,.2,0);
+ren.render(scene,cam);requestAnimationFrame(frame)}
+const go=s=>{n=Math.max(0,Math.min(N,n+s));prev.disabled=!n;next.disabled=n===N};
+prev.onclick=()=>go(-1);next.onclick=()=>go(1);
+spin.onclick=()=>{auto=!auto;spin.textContent=auto?'Stop':'Rotate 3D'};
+stage.onpointerdown=e=>{drag=[e.clientX,e.clientY,th,ph];moved=false;stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.abs(dx)+Math.abs(dy)>7)moved=true;if(moved){th=drag[2]-dx*.01;ph=Math.max(.05,Math.min(2.6,drag[3]-dy*.008))}};
+stage.onpointerup=e=>{if(drag&&!moved)go(n===0||e.clientX>window.innerWidth/2?1:-1);drag=null};
+stage.onpointercancel=()=>drag=null;
+window.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+window.addEventListener('resize',view);view();go(0);requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
