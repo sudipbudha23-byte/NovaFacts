@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f9fc">
-<meta name="description" content="NovaFacts student dashboard: study, coding, science tools and virtual labs.">
+<meta name="description" content="NovaFacts student dashboard: study, science tools and virtual labs.">
 <title>Dashboard | NovaFacts</title>
 <style>
 :root{--bg:#f6f8fc;--paper:#fff;--ink:#172033;--muted:#718096;--line:#e8edf5;--blue:#3478f6;--blue2:#eaf2ff;--shadow:0 12px 34px rgba(26,49,87,.07)}
@@ -40,6 +40,11 @@
 
 <link rel="stylesheet" href="mobile-nav.css">
 <script defer src="mobile-nav.js"></script>
+
+<style id="novafacts-remove-coding-dashboard">
+/* Coding section removed from dashboard navigation; study and certificate resources remain available. */
+a[href*="Code%20Study.html"],a[href*="code-editor.html"]{display:none!important}
+</style>
 </head>
 <body>
 <header class="top"><a class="brand" href="index.html">Nova<span>Facts</span></a><a class="back" href="index.html">← Home</a></header>
