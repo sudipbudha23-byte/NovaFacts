@@ -2294,7 +2294,9 @@ function applyTheme(theme) {
     .setAttribute("content", theme === "light" ? "#ffffff" : "#101114");
 }
 
-let savedTheme = "dark";\ntry { savedTheme = localStorage.getItem("novafacts-theme") || "dark"; } catch (error) {}\napplyTheme(savedTheme === "light" ? "light" : "dark");
+let savedTheme = "dark";
+try { savedTheme = localStorage.getItem("novafacts-theme") || "dark"; } catch (error) {}
+applyTheme(savedTheme === "light" ? "light" : "dark");
 
 themeToggle.addEventListener("click", () => {
   applyTheme(document.body.classList.contains("light") ? "dark" : "light");
@@ -2395,6 +2397,101 @@ lightMode.addEventListener("click", () => applyTheme("light"));
 
 <script id="nf-study-clean-search">
 (()=>{const input=document.getElementById("nfStudySearch"),grid=document.getElementById("nfGradeGrid"),empty=document.getElementById("nfStudyNoResults");if(!input||!grid||!empty)return;input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();let shown=0;grid.querySelectorAll(".nf-study-class").forEach(card=>{const visible=!q||(card.dataset.search||"").includes(q);card.hidden=!visible;if(visible)shown++;});empty.hidden=shown>0;});})();
+</script>
+
+
+<style id="nf-theme-footer-mobile-fix">
+/* Reliable theme colors and smooth cross-device transitions */
+html,body,.topbar,.nf-top-menu,.nf-side-menu,.main-layout,.nova-footer,
+.nova-footer-col,.nova-footer-bottom,.news-card,.right-panel,.quiz-panel{
+ transition:background-color .28s ease,color .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+body{min-height:100%;transition:background-color .28s ease,color .28s ease}
+#themeToggle{cursor:pointer;min-width:38px;min-height:38px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:19px;transition:transform .2s ease,background .25s ease}
+#themeToggle:active{transform:scale(.9)}
+body.light{background:#fff!important;color:#171717!important}
+body.light .topbar,body.light .nf-top-menu,body.light .nf-side-menu{background:#fff!important;color:#171717!important;border-color:#e6e6e6!important}
+body.light .nf-top-menu a,body.light .nf-side-menu a{color:#242424!important}
+body.light .nova-footer{background:#f7f8fa!important;color:#202124!important}
+body.light .nova-footer-col h3{color:#202124!important}
+body.light .nova-footer-col p,body.light .nova-footer-col>a,body.light .nova-footer-bottom{color:#5f6368!important}
+@media(max-width:760px){
+ .nova-footer{padding:27px 16px 0!important;margin-top:28px!important;border-top:1px solid var(--border);border-radius:18px 18px 0 0}
+ .nova-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:23px 15px!important;padding-bottom:22px!important}
+ .nova-footer-col{min-width:0;gap:10px!important}
+ .nova-footer-col:first-child{grid-column:1/-1;padding:0 0 16px;border-bottom:1px solid var(--border)}
+ .nova-footer-col h3{font-size:13px!important;line-height:1.35}
+ .nova-footer-col p{font-size:12px!important;line-height:1.65!important}
+ .nova-footer-col>a{font-size:11px!important;line-height:1.5;overflow-wrap:anywhere}
+ .nova-footer-social{gap:10px!important;margin-top:5px!important}
+ .nova-footer-social a{width:38px!important;height:38px!important;font-size:16px!important}
+ .nova-footer-bottom{margin:0 -16px!important;padding:14px 16px 18px!important;display:flex!important;flex-direction:column!important;gap:7px!important;font-size:10px!important;line-height:1.6}
+ .nova-footer-bottom span{overflow-wrap:anywhere}
+ body:not(.light){background:#101114!important;color:#f3f3f3!important}
+ body:not(.light) .nova-footer{background:#17191d!important;color:#f3f3f3!important;border-color:#303238!important}
+ body:not(.light) .nova-footer-col h3{color:#f3f3f3!important}
+ body:not(.light) .nova-footer-col p,body:not(.light) .nova-footer-col>a,body:not(.light) .nova-footer-bottom{color:#b7bbc4!important}
+ body:not(.light) .nova-footer-col:first-child{border-color:#303238!important}
+ body.light{background:#fff!important;color:#171717!important}
+ body.light .nova-footer{background:#f7f8fa!important;color:#202124!important;border-color:#e5e7eb!important}
+}
+@media(max-width:380px){
+ .nova-footer{padding-left:13px!important;padding-right:13px!important}
+ .nova-footer-grid{gap:19px 10px!important}
+ .nova-footer-bottom{margin-left:-13px!important;margin-right:-13px!important;padding-left:13px!important;padding-right:13px!important}
+}
+@media(prefers-reduced-motion:reduce){html,body,.topbar,.nf-top-menu,.nf-side-menu,.main-layout,.nova-footer{transition:none!important}}
+</style>
+<script id="nf-bilingual-nav-footer-fix">
+(()=> {
+ const button=document.getElementById("languageToggle");
+ if(!button)return;
+ const pairs=[
+  [".nf-top-menu a[href='index.html']","Home","गृहपृष्ठ"],
+  [".nf-top-menu a[href='login.html']","Study","अध्ययन"],
+  [".nf-top-menu a[href='Code%20Study.html']","Coding Lab","कोडिङ प्रयोगशाला"],
+  [".nf-top-menu a[href='articles.html']","Articles","लेखहरू"],
+  [".nf-top-menu a[href='human-reality.html']","Humanity","मानवता"],
+  [".nf-top-menu a[href='GPAcalculator.html']","GPA Calculator","जीपीए क्याल्कुलेटर"],
+  [".nf-top-menu a[href='Periodic%20Table.html']","Periodic Table","आवर्त सारणी"],
+  [".nf-top-menu a[href='my-information.html']","Important Information","महत्त्वपूर्ण जानकारी"],
+  [".nf-side-title","EXPLORE","अन्वेषण"],
+  [".nf-side-menu a:nth-of-type(1)","⌂ Home","⌂ गृहपृष्ठ"],
+  [".nf-side-menu a:nth-of-type(2)","▤ Study","▤ अध्ययन"],
+  [".nf-side-menu a:nth-of-type(3)","⌘ Free Coding Lab","⌘ निःशुल्क कोडिङ"],
+  [".nf-side-menu a:nth-of-type(4)","▧ Articles","▧ लेखहरू"],
+  [".nf-side-menu a:nth-of-type(5)","◉ Humanity","◉ मानवता"],
+  [".nf-side-menu a:nth-of-type(6)","∑ GPA Calculator","∑ जीपीए क्याल्कुलेटर"],
+  [".nf-side-menu a:nth-of-type(7)","⚛ Periodic Table","⚛ आवर्त सारणी"],
+  [".nf-side-menu a:nth-of-type(8)","ⓘ Important Information","ⓘ महत्त्वपूर्ण जानकारी"],
+  [".nova-footer-col:nth-of-type(1) h3","NovaFacts","NovaFacts"],
+  [".nova-footer-col:nth-of-type(2) h3","Browse by subject","विषयअनुसार हेर्नुहोस्"],
+  [".nova-footer-col:nth-of-type(3) h3","Quick links","छिटो लिङ्कहरू"],
+  [".nova-footer-col:nth-of-type(4) h3","Get in touch","सम्पर्क गर्नुहोस्"],
+  [".nova-footer-col:nth-of-type(2) a:nth-of-type(1)","Science Articles","विज्ञान लेखहरू"],
+  [".nova-footer-col:nth-of-type(2) a:nth-of-type(2)","Human Reality","मानव यथार्थ"],
+  [".nova-footer-col:nth-of-type(2) a:nth-of-type(3)","Science Lab","विज्ञान प्रयोगशाला"],
+  [".nova-footer-col:nth-of-type(2) a:nth-of-type(4)","Our Information","हाम्रो जानकारी"],
+  [".nova-footer-col:nth-of-type(3) a:nth-of-type(1)","Home","गृहपृष्ठ"],
+  [".nova-footer-col:nth-of-type(3) a:nth-of-type(2)","Study Centre","अध्ययन केन्द्र"],
+  [".nova-footer-col:nth-of-type(3) a:nth-of-type(3)","GPA Calculator","जीपीए क्याल्कुलेटर"],
+  [".nova-footer-col:nth-of-type(3) a:nth-of-type(4)","Periodic Table","आवर्त सारणी"],
+  [".nova-footer-col:nth-of-type(4) a:nth-of-type(2)","Contact NovaFacts","NovaFacts मा सम्पर्क"],
+  [".nova-footer-col:nth-of-type(4) a:nth-of-type(3)","Privacy Policy","गोपनीयता नीति"]
+ ];
+ const original=new Map();
+ pairs.forEach(([selector,en,ne])=>{const el=document.querySelector(selector);if(el){original.set(el,{en,ne});}});
+ function apply(lang){
+  document.documentElement.lang=lang;
+  original.forEach((v,el)=>{el.textContent=lang==="en"?v.en:v.ne;});
+  button.textContent=lang==="en"?"नेपाली":"EN";
+  button.setAttribute("aria-label",lang==="en"?"Switch to Nepali":"Switch to English");
+  try{localStorage.setItem("novafacts-language",lang)}catch(e){}
+ }
+ let lang="ne";try{lang=localStorage.getItem("novafacts-language")==="en"?"en":"ne"}catch(e){}
+ button.addEventListener("click",()=>{lang=lang==="ne"?"en":"ne";apply(lang)});
+ apply(lang);
+})();
 </script>
 
 </body>
