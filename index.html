@@ -1973,6 +1973,40 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 @media(prefers-reduced-motion:reduce){.nf-study-class{transition:none}}
 </style>
 
+
+<style id="nf-responsive-navigation-v2">
+/* Desktop: logo header, horizontal menu row and independent vertical sidebar */
+.nf-top-menu{position:fixed;z-index:990;top:64px;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.1vw,30px);padding:0 18px;background:var(--header);border-bottom:1px solid var(--border);backdrop-filter:blur(16px);overflow-x:auto;scrollbar-width:none}
+.nf-top-menu::-webkit-scrollbar{display:none}
+.nf-top-menu a{flex:0 0 auto;color:var(--text);font-size:13px;font-weight:600;white-space:nowrap;padding:9px 2px;border-bottom:2px solid transparent}
+.nf-top-menu a:hover,.nf-top-menu a:focus-visible{color:var(--accent);border-color:var(--accent)}
+.nf-side-menu{position:fixed;z-index:980;top:114px;bottom:0;left:0;width:218px;padding:22px 13px;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+.nf-side-title{padding:4px 12px 12px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.5px}
+.nf-side-menu a{display:flex;align-items:center;gap:12px;min-height:42px;padding:9px 12px;border-radius:9px;color:var(--text);font-size:13px;font-weight:600}
+.nf-side-menu a span{width:20px;text-align:center;color:var(--accent);font-size:17px}
+.nf-side-menu a:hover{background:var(--hover);color:var(--accent)}
+.nf-side-divider{height:1px;background:var(--border);margin:10px 5px}
+.main-layout{margin-top:114px!important;margin-left:218px!important;width:calc(100% - 218px)!important;padding:26px clamp(16px,3vw,42px) 50px!important}
+.main-content{max-width:1450px!important;margin:0 auto!important}
+body.sidebar-collapsed .nf-side-menu{display:none}
+body.sidebar-collapsed .main-layout{margin-left:0!important;width:100%!important}
+.topbar{z-index:1001}
+@media(max-width:760px){
+ .topbar{height:60px!important}
+ .nf-top-menu{top:60px;height:48px;justify-content:flex-start;gap:20px;padding:0 14px}
+ .nf-top-menu a{font-size:12px;padding:8px 0}
+ .nf-side-menu{display:none!important}
+ .main-layout{margin:108px 0 0!important;width:100%!important;padding:16px 12px 38px!important}
+ body.sidebar-collapsed .main-layout{margin:108px 0 0!important;width:100%!important}
+}
+@media(max-width:390px){
+ .nf-top-menu{gap:17px;padding:0 11px}
+ .nf-top-menu a{font-size:11px}
+ .main-layout{padding-left:10px!important;padding-right:10px!important}
+}
+@media(prefers-reduced-motion:reduce){.nf-top-menu a{transition:none}}
+</style>
+
 </head>
 
 <body>
@@ -1996,6 +2030,32 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">नेपाली</button>
   </div>
 </header>
+
+
+<!-- NOVAFACTS RESPONSIVE NAVIGATION -->
+<nav class="nf-top-menu" aria-label="Main navigation">
+  <a href="index.html">Home</a>
+  <a href="Learn%20Study/index.html">Study</a>
+  <a href="Code%20Study.html">Coding Lab</a>
+  <a href="articles.html">Articles</a>
+  <a href="human-reality.html">Humanity</a>
+  <a href="GPAcalculator.html">GPA Calculator</a>
+  <a href="Periodic%20Table.html">Periodic Table</a>
+  <a href="my-information.html">Important Information</a>
+</nav>
+<aside class="nf-side-menu" aria-label="Sidebar navigation">
+  <div class="nf-side-title">EXPLORE</div>
+  <a href="index.html"><span>⌂</span> Home</a>
+  <a href="Learn%20Study/index.html"><span>▤</span> Study</a>
+  <a href="Code%20Study.html"><span>⌘</span> Free Coding Lab</a>
+  <a href="articles.html"><span>▧</span> Articles</a>
+  <a href="human-reality.html"><span>◉</span> Humanity</a>
+  <a href="GPAcalculator.html"><span>∑</span> GPA Calculator</a>
+  <a href="Periodic%20Table.html"><span>⚛</span> Periodic Table</a>
+  <a href="my-information.html"><span>ⓘ</span> Important Information</a>
+  <div class="nf-side-divider"></div>
+  <a href="login.html"><span>↪</span> Sign in</a>
+</aside>
 
 <!-- APPEARANCE SETTINGS -->
 <aside class="customizer" id="appearancePanel">
@@ -2234,7 +2294,7 @@ function applyTheme(theme) {
     .setAttribute("content", theme === "light" ? "#ffffff" : "#101114");
 }
 
-applyTheme("light");
+let savedTheme = "dark";\ntry { savedTheme = localStorage.getItem("novafacts-theme") || "dark"; } catch (error) {}\napplyTheme(savedTheme === "light" ? "light" : "dark");
 
 themeToggle.addEventListener("click", () => {
   applyTheme(document.body.classList.contains("light") ? "dark" : "light");
