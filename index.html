@@ -2007,6 +2007,18 @@ body.sidebar-collapsed .main-layout{margin-left:0!important;width:100%!important
 @media(prefers-reduced-motion:reduce){.nf-top-menu a{transition:none}}
 </style>
 
+<style id="nf-physics-book-promo">
+.nf-physics-book-promo{float:right;width:258px;margin:4px 0 22px 22px;padding:18px;border:1px solid rgba(205,164,99,.35);border-radius:18px;background:linear-gradient(150deg,#2b1b13,#100e0d);color:#f8ead4;box-shadow:0 14px 32px #0003;position:relative;overflow:hidden}
+.nf-physics-book-promo:before{content:"";position:absolute;width:170px;height:170px;right:-65px;top:-75px;border-radius:50%;background:#d49a4b22;pointer-events:none}
+.nf-physics-book-art{height:145px;display:grid;place-items:center;margin-bottom:12px;perspective:500px}
+.nf-physics-book-cover{width:100px;height:132px;border:3px double #e4c27c;border-radius:5px 10px 10px 5px;background:linear-gradient(110deg,#401d17,#7a3825 70%,#30160f);box-shadow:12px 10px 18px #0008;transform:rotateY(-20deg) rotateZ(-4deg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#f6dfaa;padding:9px}
+.nf-physics-book-cover b{font: bold 20px Georgia,serif;line-height:1.1}.nf-physics-book-cover small{font:10px Georgia,serif;margin-top:12px;letter-spacing:2px}
+.nf-physics-book-promo .nf-book-kicker{font-size:9px;letter-spacing:2px;color:#d8ad70;font-weight:800}
+.nf-physics-book-promo h2{font-size:19px;line-height:1.2;margin:7px 0;color:#fff4df}
+.nf-physics-book-promo p{font-size:12px;line-height:1.6;color:#d4c2ac;margin:0 0 14px}
+.nf-physics-book-promo a{display:block;text-align:center;text-decoration:none;background:linear-gradient(110deg,#b57b3e,#e2bd78);color:#20140c;font-size:12px;font-weight:800;padding:10px;border-radius:9px}
+@media(max-width:760px){.nf-physics-book-promo{float:none;width:100%;max-width:none;margin:0 0 18px}.nf-physics-book-art{height:120px}}
+</style>
 </head>
 
 <body>
@@ -2107,6 +2119,15 @@ body.sidebar-collapsed .main-layout{margin-left:0!important;width:100%!important
 <!-- MAIN -->
 <main class="main-layout">
 <section class="main-content">
+<aside class="nf-physics-book-promo" aria-label="Interactive 3D Physics Book">
+ <div class="nf-physics-book-art"><div class="nf-physics-book-cover"><small>NOVAFACTS</small><b>THE<br>PHYSICS<br>BOOK</b><small>3D EDITION</small></div></div>
+ <span class="nf-book-kicker">INTERACTIVE LEARNING</span>
+ <h2>Explore Physics in 3D</h2>
+ <p>Turn the pages, rotate the book and discover key physics ideas in an interactive 3D experience.</p>
+ <a href="physics-book.html">Open 3D Physics Book ↗</a>
+</aside>
+
+
 
 
   <section class="nf-home-coding" id="coding-lab-home">
