@@ -2119,6 +2119,17 @@ body.sidebar-collapsed .main-layout{margin-left:0!important;width:100%!important
 <!-- MAIN -->
 <main class="main-layout">
 <section class="main-content">
+<section class="nf-blue-hero" aria-label="NovaFacts welcome">
+  <div class="nf-hero-copy">
+    <span class="nf-hero-kicker">LEARN • CREATE • DISCOVER</span>
+    <h1>Explore a world of<br><span>knowledge.</span></h1>
+    <p>Study smarter, explore science and build your digital skills with NovaFacts.</p>
+    <div class="nf-hero-actions"><a href="#nfGradeGrid">Explore Classes <span>↗</span></a><a class="nf-hero-secondary" href="my-information.html">Discover NovaFacts</a></div>
+    <div class="nf-hero-stats"><span><b>10–12</b><small>Grade Library</small></span><i></i><span><b>SCIENCE</b><small>Explore & learn</small></span><i></i><span><b>CREATE</b><small>Build new skills</small></span></div>
+  </div>
+  <div class="nf-hero-visual" aria-hidden="true"><div class="nf-hero-orbit nf-orbit-one"></div><div class="nf-hero-orbit nf-orbit-two"></div><div class="nf-hero-platform"></div><div class="nf-hero-core"><span>✦</span></div><div class="nf-hero-spark nf-spark-one">✦</div><div class="nf-hero-spark nf-spark-two">✧</div><div class="nf-hero-spark nf-spark-three">•</div><div class="nf-hero-caption">NOVAFACTS / DIGITAL LEARNING</div></div>
+</section>
+
 <aside class="nf-physics-book-promo" aria-label="Interactive 3D Physics Book">
  <div class="nf-physics-book-art"><div class="nf-physics-book-cover"><small>NOVAFACTS</small><b>THE<br>PHYSICS<br>BOOK</b><small>3D EDITION</small></div></div>
  <span class="nf-book-kicker">INTERACTIVE LEARNING</span>
@@ -2465,6 +2476,75 @@ body.light .nova-footer-col p,body.light .nova-footer-col>a,body.light .nova-foo
  .nova-footer-bottom{margin-left:-13px!important;margin-right:-13px!important;padding-left:13px!important;padding-right:13px!important}
 }
 @media(prefers-reduced-motion:reduce){html,body,.topbar,.nf-top-menu,.nf-side-menu,.main-layout,.nova-footer{transition:none!important}}
+
+/* ===== NOVAFACTS ROYAL BLUE 3D HOMEPAGE REFRESH ===== */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+body{--nf-blue:#0a4fb8;--nf-deep:#063a8c;--nf-navy:#0b2a6b;--nf-bright:#2f7bff;--nf-ice:#a9c8ff;--nf-gold:#ffc933;background:#061d50!important;color:#fff!important;font-family:'Space Grotesk',Inter,Arial,sans-serif}
+body:not(.light){background:radial-gradient(ellipse at 52% 15%,#1260c9 0%,#0a4fb8 42%,#063a8c 100%) fixed!important}
+.page-background{background:radial-gradient(circle at 15% 20%,rgba(68,153,255,.22),transparent 28%),radial-gradient(circle at 85% 30%,rgba(111,72,232,.2),transparent 30%),linear-gradient(135deg,#0a4fb8,#063a8c)!important}
+.topbar,.nf-top-menu,.nf-side-menu,.mobile-bottom{background:rgba(5,28,77,.92)!important;border-color:rgba(169,200,255,.2)!important;color:#fff!important;backdrop-filter:blur(18px)}
+.brand,.brand span,.nf-top-menu a,.nf-side-menu a,.mobile-nav-link{color:#fff!important}
+.brand span:last-child span{color:#ffc933!important}
+.signin,.study-link,.language-toggle,.customize-button{background:#2f7bff!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important}
+.nf-blue-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);align-items:center;gap:20px;min-height:430px;margin:6px 0 28px;padding:clamp(28px,5vw,62px);overflow:hidden;border:1px solid rgba(169,200,255,.25);border-radius:30px;background:linear-gradient(125deg,rgba(8,42,111,.98),rgba(10,79,184,.91) 58%,rgba(40,70,175,.92));box-shadow:0 25px 65px rgba(0,15,58,.32),inset 0 1px rgba(255,255,255,.15)}
+.nf-blue-hero:before,.nf-blue-hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+.nf-blue-hero:before{width:360px;height:360px;right:14%;top:-230px;background:rgba(94,170,255,.22)}
+.nf-blue-hero:after{width:260px;height:260px;left:-150px;bottom:-180px;background:rgba(112,72,232,.28)}
+.nf-hero-copy{position:relative;z-index:2;max-width:610px}
+.nf-hero-kicker{display:inline-flex;align-items:center;gap:9px;color:#ffc933;font-size:11px;font-weight:800;letter-spacing:2.3px}
+.nf-hero-kicker:before{content:"";width:24px;height:2px;background:#ffc933;border-radius:5px}
+.nf-hero-copy h1{margin:17px 0 13px;color:#fff;font-size:clamp(39px,5.3vw,68px);font-weight:700;line-height:.99;letter-spacing:-3px}
+.nf-hero-copy h1 span{color:#a9c8ff;text-shadow:0 5px 28px rgba(88,166,255,.35)}
+.nf-hero-copy p{max-width:470px;margin:0;color:#d7e6ff;font-size:15px;line-height:1.8}
+.nf-hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:25px}
+.nf-hero-actions a{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:47px;padding:0 20px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:linear-gradient(135deg,#2f7bff,#536dfe);color:#fff;font-size:13px;font-weight:700;box-shadow:0 10px 25px rgba(0,20,80,.28);transition:transform .2s,box-shadow .2s}
+.nf-hero-actions a:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,15,70,.4)}
+.nf-hero-actions .nf-hero-secondary{background:rgba(255,255,255,.08);box-shadow:none}
+.nf-hero-stats{display:flex;align-items:center;gap:18px;margin-top:34px}
+.nf-hero-stats span{display:grid;gap:3px}.nf-hero-stats b{color:#fff;font-size:12px;letter-spacing:1px}.nf-hero-stats small{color:#a9c8ff;font-size:10px}.nf-hero-stats i{height:28px;width:1px;background:rgba(255,255,255,.2)}
+.nf-hero-visual{position:relative;display:grid;place-items:center;min-height:330px;perspective:900px}
+.nf-hero-platform{position:absolute;bottom:36px;width:min(95%,410px);height:82px;border-radius:50%;transform:rotateX(63deg);background:linear-gradient(180deg,#347eff,#092c78 70%);border:1px solid rgba(174,210,255,.55);box-shadow:0 25px 45px rgba(0,10,50,.45),inset 0 3px 10px rgba(255,255,255,.28)}
+.nf-hero-platform:after{content:"";position:absolute;inset:13px 30px;border:1px solid rgba(255,255,255,.25);border-radius:50%}
+.nf-hero-core{position:relative;z-index:2;display:grid;place-items:center;width:190px;height:190px;border-radius:42% 58% 55% 45%/45% 43% 57% 55%;transform:rotate(-22deg);background:radial-gradient(circle at 28% 22%,#a8caff 0%,#617cff 17%,#3b5bdb 48%,#7048e8 78%,#172c86 100%);border:1px solid rgba(255,255,255,.5);box-shadow:inset -18px -22px 35px rgba(10,14,86,.48),inset 10px 12px 24px rgba(255,255,255,.35),0 25px 55px rgba(0,12,67,.48);animation:nfHeroFloat 5s ease-in-out infinite}
+.nf-hero-core:before{content:"";position:absolute;inset:17px 28px 100px 28px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.48),transparent);filter:blur(5px)}
+.nf-hero-core span{color:#fff;font-size:58px;text-shadow:0 4px 20px rgba(255,255,255,.7);transform:rotate(22deg)}
+.nf-hero-orbit{position:absolute;z-index:1;width:280px;height:105px;border:1px solid rgba(172,209,255,.48);border-radius:50%;transform:rotate(-25deg) rotateX(66deg);box-shadow:0 0 20px rgba(79,158,255,.12)}
+.nf-orbit-two{width:330px;height:135px;transform:rotate(38deg) rotateX(67deg);border-color:rgba(255,201,51,.5)}
+.nf-hero-spark{position:absolute;z-index:3;color:#ffc933;text-shadow:0 0 18px rgba(255,201,51,.8);font-size:24px;animation:nfSpark 3s ease-in-out infinite}
+.nf-spark-one{top:38px;right:22%}.nf-spark-two{left:12%;top:90px;color:#b7d8ff;animation-delay:.7s}.nf-spark-three{right:12%;bottom:95px;font-size:38px;animation-delay:1.2s}
+.nf-hero-caption{position:absolute;bottom:4px;color:#a9c8ff;font-size:9px;letter-spacing:2px}
+@keyframes nfHeroFloat{0%,100%{transform:translateY(0) rotate(-22deg)}50%{transform:translateY(-17px) rotate(-16deg)}}
+@keyframes nfSpark{0%,100%{transform:translateY(0) scale(1);opacity:.7}50%{transform:translateY(-10px) scale(1.2);opacity:1}}
+/* Homepage class selector: visual refresh only; existing search and destinations remain intact. */
+.nf-study-home{color:#fff!important}
+.nf-study-welcome,.nf-study-class,.nf-study-resource,.nf-study-login-strip{background:linear-gradient(145deg,rgba(11,42,107,.96),rgba(8,32,83,.98))!important;border:1px solid rgba(169,200,255,.22)!important;border-radius:20px!important;color:#fff!important;box-shadow:0 14px 32px rgba(0,18,65,.22),inset 0 1px rgba(255,255,255,.06)!important}
+.nf-study-welcome p,.nf-study-heading p,.nf-study-resource small,.nf-study-footnote{color:#a9c8ff!important}
+.nf-study-heading h2,.nf-study-welcome h1,.nf-study-class strong,.nf-study-resource strong{color:#fff!important}
+.nf-study-search{background:rgba(255,255,255,.08)!important;border-color:rgba(169,200,255,.3)!important}
+.nf-study-search input{color:#fff!important}
+.nf-study-class{position:relative;overflow:hidden;min-height:120px!important;padding:19px!important;transition:transform .25s,box-shadow .25s!important}
+.nf-study-class:after{content:"";position:absolute;width:120px;height:120px;right:-42px;top:-50px;border-radius:50%;background:rgba(80,151,255,.17);filter:blur(3px)}
+.nf-study-class:hover{transform:translateY(-6px)!important;border-color:#ffc933!important;box-shadow:0 18px 35px rgba(0,15,65,.36),0 0 24px rgba(47,123,255,.16)!important}
+.nf-class-number{background:linear-gradient(145deg,#3b5bdb,#7048e8)!important;color:#fff!important;border-radius:16px!important;box-shadow:inset 0 1px rgba(255,255,255,.3),0 8px 18px rgba(0,0,0,.2)!important}
+.nf-class-arrow{color:#ffc933!important}
+.nf-study-resource{min-height:92px}
+.nf-study-login-strip a{background:#2f7bff!important;color:#fff!important;border-radius:999px!important}
+.nf-study-empty{color:#a9c8ff!important}
+/* Keep the 3D Physics Book and Coding Lab modules' own layout and styling untouched. */
+@media(max-width:760px){
+ .nf-blue-hero{grid-template-columns:1fr;gap:0;min-height:0;padding:27px 20px 14px;margin:4px 0 22px;border-radius:23px}
+ .nf-hero-copy h1{font-size:clamp(38px,11vw,53px);letter-spacing:-2px}
+ .nf-hero-copy p{font-size:13px}
+ .nf-hero-visual{min-height:255px;margin-top:3px}
+ .nf-hero-core{width:145px;height:145px}
+ .nf-hero-platform{bottom:24px;width:88%;height:62px}
+ .nf-hero-orbit{width:230px;height:85px}.nf-orbit-two{width:270px;height:105px}
+ .nf-hero-stats{gap:11px;margin-top:24px}.nf-hero-stats b{font-size:10px}.nf-hero-stats small{font-size:9px}
+ .nf-study-classes{grid-template-columns:1fr!important;gap:12px!important}
+ .nf-study-class{min-height:92px!important}
+}
+@media(prefers-reduced-motion:reduce){.nf-hero-core,.nf-hero-spark{animation:none!important}}
+
 </style>
 <script id="nf-bilingual-nav-footer-fix">
 (()=> {
