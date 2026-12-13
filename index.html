@@ -2067,6 +2067,100 @@ body.light .topbar .brand-name .facts{color:#b87900!important}
 .topbar .brand-mark img{width:100%!important;height:100%!important;object-fit:contain!important;display:block}
 @media(max-width:520px){.topbar .brand-mark{width:38px!important;height:38px!important;flex-basis:38px!important}}
 </style>
+<style id="nf-footer-royal-blue-redesign">
+/* NovaFacts footer — fixed royal-blue palette in both light and dark themes */
+.nova-footer{
+  position:relative!important;
+  isolation:isolate;
+  overflow:hidden;
+  margin:44px 0 0!important;
+  padding:clamp(28px,4vw,46px) clamp(20px,4vw,48px) 0!important;
+  border:1px solid rgba(207,224,255,.18)!important;
+  border-radius:24px!important;
+  background:
+    radial-gradient(ellipse at 94% 8%,rgba(112,72,232,.34),transparent 34%),
+    linear-gradient(118deg,#0a4fb8 0%,#10449b 42%,#0b2a6b 100%)!important;
+  color:#e6efff!important;
+  box-shadow:0 20px 48px rgba(3,19,62,.28),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  text-align:left!important;
+}
+.nova-footer:before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),transparent 40%);
+}
+.nova-footer-grid{
+  width:100%;max-width:1320px;margin:0 auto;
+  display:grid;grid-template-columns:1.35fr 1fr 1fr 1.15fr;
+  gap:clamp(20px,3vw,42px);padding:0 0 32px!important;
+}
+.nova-footer-col{
+  min-width:0;display:flex;flex-direction:column;align-items:flex-start;
+  gap:11px;
+}
+.nova-footer-col h3{
+  margin:0 0 5px!important;color:#ffc933!important;
+  font-family:inherit;font-size:15px;font-weight:800;letter-spacing:.035em;
+}
+.nova-footer-col p{
+  max-width:285px;margin:0!important;color:#e6efff!important;
+  font-size:13px;line-height:1.8;
+}
+.nova-footer-col>a{
+  display:inline-block;width:fit-content;max-width:100%;
+  color:#e6efff!important;text-decoration:none!important;
+  font-size:13px;line-height:1.55;overflow-wrap:anywhere;
+  transition:color .2s ease,transform .2s ease;
+}
+.nova-footer-col>a:hover{
+  color:#ffc933!important;transform:translateX(4px);
+}
+.nova-footer-social{display:flex;align-items:center;gap:11px;margin-top:7px}
+.nova-footer-social a{
+  width:42px;height:42px;flex:0 0 42px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid rgba(230,239,255,.52)!important;border-radius:50%;
+  background:rgba(5,29,83,.24);color:#fff!important;
+  text-decoration:none!important;font-size:18px;font-weight:800;
+  box-shadow:0 5px 14px rgba(0,13,50,.16);
+  transition:color .2s ease,border-color .2s ease,background .2s ease,transform .2s ease;
+}
+.nova-footer-social a:hover{
+  color:#ffc933!important;border-color:#ffc933!important;
+  background:rgba(255,201,51,.12);transform:translateY(-4px) rotate(-7deg);
+}
+.nova-footer a:focus-visible{
+  outline:3px solid #ffc933!important;outline-offset:4px;border-radius:4px;
+}
+.nova-footer-social a:focus-visible{border-radius:50%}
+.nova-footer-bottom{
+  width:auto!important;margin:0 calc(clamp(20px,4vw,48px)*-1)!important;
+  padding:17px clamp(20px,4vw,48px) 19px!important;
+  display:flex;justify-content:center;align-items:center;text-align:center;
+  border-top:1px solid rgba(230,239,255,.22)!important;
+  color:#e6efff!important;font-size:12px;line-height:1.6;
+}
+.nova-footer-bottom span{color:#e6efff!important}
+@media(max-width:900px){
+ .nova-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+}
+@media(max-width:520px){
+ .nova-footer{margin-top:30px!important;padding:27px 19px 0!important;border-radius:20px!important}
+ .nova-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;padding-bottom:25px!important}
+ .nova-footer-col{gap:10px}
+ .nova-footer-col h3{font-size:14px}
+ .nova-footer-col p,.nova-footer-col>a{font-size:12px}
+ .nova-footer-social{gap:8px}
+ .nova-footer-social a{width:38px;height:38px;flex-basis:38px;font-size:16px}
+ .nova-footer-bottom{margin:0 -19px!important;padding:14px 15px 16px!important;font-size:11px}
+}
+@media(max-width:350px){
+ .nova-footer-grid{grid-template-columns:minmax(0,1fr);gap:23px}
+}
+@media(prefers-reduced-motion:reduce){
+ .nova-footer-col>a,.nova-footer-social a{transition:none}
+ .nova-footer-col>a:hover,.nova-footer-social a:hover{transform:none}
+}
+</style>
 </head>
 
 <body>
@@ -2271,47 +2365,41 @@ body.light .topbar .brand-name .facts{color:#b87900!important}
     <a href="Code%20Study.html"><span>💻</span><strong>Coding Study</strong><small>Learn to code</small></a>
   </section>
 
-  <!-- FOOTER: all social and site links belong here -->
-  <footer class="footer nova-footer">
+  <!-- NOVAFACTS FOOTER -->
+  <footer class="footer nova-footer" aria-label="NovaFacts footer">
     <div class="nova-footer-grid">
-      <section class="nova-footer-col">
-        <h3>NovaFacts</h3>
+      <section class="nova-footer-col nova-footer-brand">
+        <h3 class="nova-footer-brand-name">NovaFacts</h3>
         <p>Explore science, learn new ideas and build new skills with NovaFacts.</p>
         <nav class="nova-footer-social" aria-label="Social media links">
-          <a href="https://www.youtube.com/@DAREVIXQUIZ" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">▶</a>
-          <a href="https://www.facebook.com/profile.php?id=61596522042420" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">f</a>
-          <a href="mailto:sudipbudha23@gmail.com" aria-label="Email" title="Email">✉</a>
+          <a href="https://www.youtube.com/@DAREVIXQUIZ" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><span aria-hidden="true">▶</span></a>
+          <a href="https://www.facebook.com/profile.php?id=61596522042420" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><span aria-hidden="true">f</span></a>
+          <a href="mailto:sudipbudha23@gmail.com" aria-label="Email" title="Email"><span aria-hidden="true">✉</span></a>
         </nav>
       </section>
       <section class="nova-footer-col">
-        <h3>Browse by subject</h3>
+        <h3>Explore</h3>
         <a href="articles.html">Science Articles</a>
         <a href="human-reality.html">Human Reality</a>
         <a href="Learn%20Study/science-lab.html">Science Lab</a>
         <a href="my-information.html">Our Information</a>
       </section>
       <section class="nova-footer-col">
-        <h3>Quick links</h3>
-        <a href="index.html">Home</a>
+        <h3>Study tools</h3>
         <a href="Learn%20Study/index.html">Study Centre</a>
         <a href="GPAcalculator.html">GPA Calculator</a>
         <a href="Periodic%20Table.html">Periodic Table</a>
-        <a href="my-information.html">Our Information</a>
-        <a href="Learn%20Study/science-lab.html">Science Lab</a>
-        <a href="Learn%20Study/index.html">Study Centre</a>
-        <a href="Code%20Study.html">Coding Lab</a>
-        <a href="about.html">About NovaFacts</a>
       </section>
       <section class="nova-footer-col">
         <h3>Get in touch</h3>
-        <a href="mailto:sudipbudha23@gmail.com">✉ sudipbudha23@gmail.com</a>
+        <a href="mailto:sudipbudha23@gmail.com">sudipbudha23@gmail.com</a>
         <a href="contact.html">Contact NovaFacts</a>
+        <a href="about.html">About NovaFacts</a>
         <a href="privacy-policy.html">Privacy Policy</a>
       </section>
     </div>
     <div class="nova-footer-bottom">
-      <span>© 2026 NovaFacts. All rights reserved.</span>
-      <span>Website: <a href="https://novafacts.pages.dev/" target="_blank" rel="noopener noreferrer">novafacts.pages.dev</a> · Made with ♥ in Nepal</span>
+      <span>© 2026 NovaFacts · Made with ♥ in Nepal</span>
     </div>
   </footer>
 </section>
