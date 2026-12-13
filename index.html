@@ -2056,6 +2056,17 @@ body.sidebar-collapsed .main-layout{margin-left:0!important;width:100%!important
 }
 @media(prefers-reduced-motion:reduce){.nf-physics-book-promo{transition:none!important}.nf-physics-book-promo:hover{transform:none!important}}
 </style>
+<style id="nf-header-brand-visibility-fix">
+/* Keep both parts of the wordmark readable in both site themes. */
+.topbar .brand-name{display:inline-flex;align-items:center;white-space:nowrap}
+.topbar .brand-name .nova{color:#fff!important}
+.topbar .brand-name .facts{color:#ffc933!important}
+body.light .topbar .brand-name .nova{color:#0b2a6b!important}
+body.light .topbar .brand-name .facts{color:#b87900!important}
+.topbar .brand-mark{width:42px!important;height:42px!important;flex:0 0 42px!important}
+.topbar .brand-mark img{width:100%!important;height:100%!important;object-fit:contain!important;display:block}
+@media(max-width:520px){.topbar .brand-mark{width:38px!important;height:38px!important;flex-basis:38px!important}}
+</style>
 </head>
 
 <body>
@@ -2068,7 +2079,7 @@ body.sidebar-collapsed .main-layout{margin-left:0!important;width:100%!important
     <button class="menu-button" id="menuToggle" aria-label="Toggle sidebar">☰</button>
     <a class="brand" href="index.html" aria-label="NovaFacts home">
       <span class="brand-mark" id="brandMark"><img src="logo1.png" alt="NovaFacts logo" width="35" height="35"></span>
-      <span>Nova<span>Facts</span></span>
+      <span class="brand-name"><span class="nova">Nova</span><span class="facts">Facts</span></span>
     </a>
   </div>
 
