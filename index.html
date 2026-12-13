@@ -2511,54 +2511,68 @@ lightMode.addEventListener("click", () => applyTheme("light"));
 
 </script>
 
-<script>
-/* NovaFacts bilingual interface: Nepali and English. */
-(() => {
-  const button = document.getElementById("languageToggle");
-  if (!button) return;
-  const translations = {
-    ".menu-button": ["☰", "☰"],
-    ".study-link[href^='Learn']": ["Study", "अध्ययन"],
-    ".study-link[href='Code%20Study.html']": ["Coding", "कोडिङ"],
-    
-    ".side-link[href='index.html'] .side-label": ["Home", "गृहपृष्ठ"],
-    ".side-link[href='human-reality.html'] .side-label": ["Human Reality", "मानव यथार्थ"],
-    ".side-link[href='articles.html'] .side-label": ["Articles", "लेखहरू"],
-    ".side-link[href='GPAcalculator.html'] .side-label": ["GPA Calculator", "जीपीए क्याल्कुलेटर"],
-    ".side-link[href='Periodic%20Table.html'] .side-label": ["Periodic Table", "आवर्त सारणी"],
-    ".side-link[href='my-information.html'] .side-label": ["Our Information", "हाम्रो जानकारी"],
-    ".side-link[href='Learn%20Study/index.html'] .side-label": ["Study", "अध्ययन"],
-    ".side-link[href='Code%20Study.html'] .side-label": ["Coding", "कोडिङ"],
-    ".welcome-label": ["Welcome to NovaFacts", "NovaFacts मा स्वागत छ"],
-    ".welcome h1": ["Explore the Universe. Understand the Future.", "ब्रह्माण्ड बुझौँ। भविष्यलाई चिनौँ।"],
-    ".welcome-content-never-used": ["", ""],
-    ".welcome p": ["Discover science, space, artificial intelligence, physics and fascinating knowledge — all in one place.", "विज्ञान, अन्तरिक्ष, कृत्रिम बुद्धिमत्ता, भौतिकशास्त्र र रोचक ज्ञान एउटै ठाउँमा पत्ता लगाउनुहोस्।"],
-    ".mobile-learning-links a:first-child strong": ["Study", "अध्ययन"],
-    ".mobile-learning-links a:first-child small": ["Notes & learning", "नोट र अध्ययन"],
-    ".mobile-learning-links a:last-child strong": ["Coding Study", "कोडिङ अध्ययन"],
-    ".mobile-learning-links a:last-child small": ["Learn to code", "कोडिङ सिक्नुहोस्"],
-    ".nova-footer-col:nth-of-type(1) p": ["Explore science, learn new ideas and build new skills with NovaFacts.", "विज्ञान बुझ्नुहोस्, नयाँ कुरा सिक्नुहोस् र NovaFacts सँग नयाँ सीप विकास गर्नुहोस्।"]
-  };
-  function setLanguage(language) {
-    document.documentElement.lang = language === "en" ? "en" : "ne";
-    Object.entries(translations).forEach(([selector, values]) => {
-      const element = document.querySelector(selector);
-      if (element) element.textContent = values[language === "en" ? 0 : 1];
-    });
-    button.textContent = language === "en" ? "नेपाली" : "EN";
-    button.setAttribute("aria-label", language === "en" ? "Switch to Nepali" : "Switch to English");
-    try { localStorage.setItem("novafacts-language", language); } catch (error) {}
-  }
-  let current = "ne";
-  try {
-    const saved = localStorage.getItem("novafacts-language");
-    if (saved === "en" || saved === "ne") current = saved;
-  } catch (error) {}
-  button.addEventListener("click", () => {
-    current = current === "ne" ? "en" : "ne";
-    setLanguage(current);
-  });
-  setLanguage(current);
+<script id="nf-unified-language">
+(()=> {
+ const button=document.getElementById("languageToggle");
+ if(!button)return;
+ const translations=[
+  [".nf-hero-kicker","LEARN • CREATE • DISCOVER","सिक्नुहोस् • सिर्जना गर्नुहोस् • खोज्नुहोस्"],
+  [".nf-hero-copy h1","Explore a world of knowledge.","ज्ञानको संसार खोज्नुहोस्।"],
+  [".nf-hero-copy h1 span","knowledge.","ज्ञान।"],
+  [".nf-hero-copy p","Study smarter, explore science and build your digital skills with NovaFacts.","स्मार्ट तरिकाले अध्ययन गर्नुहोस्, विज्ञान अन्वेषण गर्नुहोस् र NovaFacts सँग डिजिटल सीप विकास गर्नुहोस्।"],
+  [".nf-hero-actions a:first-child","Explore Classes ↗","कक्षाहरू हेर्नुहोस् ↗"],
+  [".nf-hero-actions a:last-child","Discover NovaFacts","NovaFacts बारे जान्नुहोस्"],
+  [".nf-hero-stats span:nth-of-type(1) small","Grade Library","कक्षागत अध्ययन सामग्री"],
+  [".nf-hero-stats span:nth-of-type(2) small","Explore & learn","अन्वेषण र सिकाइ"],
+  [".nf-hero-stats span:nth-of-type(3) small","Build new skills","नयाँ सीप विकास"],
+  [".nf-book-kicker","INTERACTIVE LEARNING","अन्तरक्रियात्मक सिकाइ"],
+  [".nf-physics-book-promo h2","Explore Physics in 3D","भौतिकशास्त्रलाई 3D मा बुझ्नुहोस्"],
+  [".nf-physics-book-promo p","Turn the pages, rotate the book and discover key physics ideas in an interactive 3D experience.","पाना पल्टाउनुहोस्, पुस्तक घुमाउनुहोस् र अन्तरक्रियात्मक 3D अनुभवबाट भौतिकशास्त्रका मुख्य अवधारणा बुझ्नुहोस्।"],
+  [".nf-physics-book-promo a","Open 3D Physics Book ↗","3D Physics Book खोल्नुहोस् ↗"],
+  [".nf-top-menu a[href='index.html']","Home","गृहपृष्ठ"],
+  [".nf-top-menu a[href='login.html']","Study","अध्ययन"],
+  [".nf-top-menu a[href='Code%20Study.html']","Coding Lab","कोडिङ प्रयोगशाला"],
+  [".nf-top-menu a[href='articles.html']","Articles","लेखहरू"],
+  [".nf-top-menu a[href='human-reality.html']","Humanity","मानवता"],
+  [".nf-top-menu a[href='GPAcalculator.html']","GPA Calculator","जीपीए क्याल्कुलेटर"],
+  [".nf-top-menu a[href='Periodic%20Table.html']","Periodic Table","आवर्त सारणी"],
+  [".nf-top-menu a[href='my-information.html']","Important Information","महत्त्वपूर्ण जानकारी"],
+  [".nf-side-title","EXPLORE","अन्वेषण"],
+  [".nf-side-menu a:nth-of-type(1)","⌂ Home","⌂ गृहपृष्ठ"],
+  [".nf-side-menu a:nth-of-type(2)","▤ Study","▤ अध्ययन"],
+  [".nf-side-menu a:nth-of-type(3)","⌘ Free Coding Lab","⌘ निःशुल्क कोडिङ प्रयोगशाला"],
+  [".nf-side-menu a:nth-of-type(4)","▧ Articles","▧ लेखहरू"],
+  [".nf-side-menu a:nth-of-type(5)","◉ Humanity","◉ मानवता"],
+  [".nf-side-menu a:nth-of-type(6)","∑ GPA Calculator","∑ जीपीए क्याल्कुलेटर"],
+  [".nf-side-menu a:nth-of-type(7)","⚛ Periodic Table","⚛ आवर्त सारणी"],
+  [".nf-side-menu a:nth-of-type(8)","ⓘ Important Information","ⓘ महत्त्वपूर्ण जानकारी"],
+  [".nova-footer-col:nth-of-type(1) p","Explore science, learn new ideas and build new skills with NovaFacts.","विज्ञान अन्वेषण गर्नुहोस्, नयाँ विचार सिक्नुहोस् र NovaFacts सँग नयाँ सीप विकास गर्नुहोस्।"],
+  [".nova-footer-col:nth-of-type(2) h3","Explore","अन्वेषण"],
+  [".nova-footer-col:nth-of-type(3) h3","Study tools","अध्ययनका साधन"],
+  [".nova-footer-col:nth-of-type(4) h3","Get in touch","सम्पर्क गर्नुहोस्"],
+  [".nova-footer-col:nth-of-type(2) a:nth-of-type(1)","Science Articles","विज्ञान लेखहरू"],
+  [".nova-footer-col:nth-of-type(2) a:nth-of-type(2)","Human Reality","मानव यथार्थ"],
+  [".nova-footer-col:nth-of-type(2) a:nth-of-type(3)","Science Lab","विज्ञान प्रयोगशाला"],
+  [".nova-footer-col:nth-of-type(2) a:nth-of-type(4)","Our Information","हाम्रो जानकारी"],
+  [".nova-footer-col:nth-of-type(3) a:nth-of-type(1)","Home","गृहपृष्ठ"],
+  [".nova-footer-col:nth-of-type(3) a:nth-of-type(2)","Study Centre","अध्ययन केन्द्र"],
+  [".nova-footer-col:nth-of-type(3) a:nth-of-type(3)","GPA Calculator","जीपीए क्याल्कुलेटर"],
+  [".nova-footer-col:nth-of-type(3) a:nth-of-type(4)","Periodic Table","आवर्त सारणी"],
+  [".nova-footer-col:nth-of-type(4) a:nth-of-type(2)","Contact NovaFacts","NovaFacts मा सम्पर्क"],
+  [".nova-footer-col:nth-of-type(4) a:nth-of-type(3)","Privacy Policy","गोपनीयता नीति"]
+ ];
+ const originals=translations.map(([selector,en,ne])=>({element:document.querySelector(selector),en,ne})).filter(x=>x.element);
+ function apply(lang){
+  document.documentElement.lang=lang;
+  originals.forEach(({element,en,ne})=>{element.textContent=lang==="en"?en:ne;});
+  button.textContent=lang==="en"?"नेपाली":"EN";
+  button.setAttribute("aria-label",lang==="en"?"Switch to Nepali":"Switch to English");
+  try{localStorage.setItem("novafacts-language",lang)}catch(e){}
+ }
+ let current="ne";
+ try{const saved=localStorage.getItem("novafacts-language");if(saved==="en"||saved==="ne")current=saved}catch(e){}
+ button.addEventListener("click",()=>{current=current==="ne"?"en":"ne";apply(current)});
+ apply(current);
 })();
 </script><script id="nf-home-direct-editor">(()=>{const routes={"html":"html","python":"python","javascript":"javascript","java":"java","mysql":"mysql","c":"c","c++":"cpp","php":"php","c#":"csharp","pytorch":"pytorch","lua":"lua","pl/sql":"plsql","nodejs":"nodejs","mongodb":"mongodb","spring boot":"springboot","react":"react","postgresql":"postgresql","pygame":"pygame","typescript":"typescript","bootstrap":"bootstrap","tailwind css":"tailwindcss","vite":"vite","git":"git","github":"github","firebase":"firebase","docker":"docker","flutter":"flutter","go":"go","rust":"rust","kotlin":"kotlin","swift":"swift","bolt.new":"bolt"};document.querySelectorAll(".nf-home-code-card").forEach(card=>{const key=(card.dataset.name||"").trim().toLowerCase();if(routes[key])card.href="code-editor.html?lang="+encodeURIComponent(routes[key]);});})();</script>
 <script id="nf-neb-home-search">
@@ -2681,58 +2695,30 @@ body:not(.light){background:radial-gradient(ellipse at 52% 15%,#1260c9 0%,#0a4fb
 }
 @media(prefers-reduced-motion:reduce){.nf-hero-core,.nf-hero-spark{animation:none!important}}
 
+
+/* Homepage header controls: visible in both themes and on mobile */
+#themeToggle{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ width:40px!important;height:40px!important;min-width:40px;
+ color:#fff!important;background:rgba(255,255,255,.13)!important;
+ border:1px solid rgba(255,255,255,.42)!important;border-radius:50%!important;
+ box-shadow:0 3px 12px rgba(0,0,0,.16);font-size:20px!important;line-height:1;
+}
+#themeToggle:hover{background:rgba(255,255,255,.24)!important;transform:translateY(-1px)}
+#themeToggle:focus-visible,#languageToggle:focus-visible{outline:3px solid #ffc933!important;outline-offset:3px}
+body.light #themeToggle{color:#0b2a6b!important;background:#eaf1ff!important;border-color:#9bb9e9!important}
+@media(max-width:760px){.header-actions .theme-button{display:inline-flex!important}}
+/* Use a clean symbol mark rather than the tiny-text logo artwork. */
+#brandMark img{display:none!important}
+#brandMark{position:relative;background:linear-gradient(145deg,#ffc933,#e6a800)!important}
+#brandMark:after{content:"✦";font-size:23px;font-weight:900;color:#0b2a6b}
+.nf-hero-stats small{font-size:13px!important;line-height:1.35}
+.nf-hero-stats span:nth-of-type(2) b{font-size:12px;letter-spacing:.7px}
+.nf-hero-stats span:nth-of-type(2) b::first-letter{font-family:inherit}
+.nf-hero-kicker{font-size:11px;letter-spacing:2px}
+@media(max-width:760px){.nf-hero-stats small{font-size:13px!important}}
 </style>
-<script id="nf-bilingual-nav-footer-fix">
-(()=> {
- const button=document.getElementById("languageToggle");
- if(!button)return;
- const pairs=[
-  [".nf-top-menu a[href='index.html']","Home","गृहपृष्ठ"],
-  [".nf-top-menu a[href='login.html']","Study","अध्ययन"],
-  [".nf-top-menu a[href='Code%20Study.html']","Coding Lab","कोडिङ प्रयोगशाला"],
-  [".nf-top-menu a[href='articles.html']","Articles","लेखहरू"],
-  [".nf-top-menu a[href='human-reality.html']","Humanity","मानवता"],
-  [".nf-top-menu a[href='GPAcalculator.html']","GPA Calculator","जीपीए क्याल्कुलेटर"],
-  [".nf-top-menu a[href='Periodic%20Table.html']","Periodic Table","आवर्त सारणी"],
-  [".nf-top-menu a[href='my-information.html']","Important Information","महत्त्वपूर्ण जानकारी"],
-  [".nf-side-title","EXPLORE","अन्वेषण"],
-  [".nf-side-menu a:nth-of-type(1)","⌂ Home","⌂ गृहपृष्ठ"],
-  [".nf-side-menu a:nth-of-type(2)","▤ Study","▤ अध्ययन"],
-  [".nf-side-menu a:nth-of-type(3)","⌘ Free Coding Lab","⌘ निःशुल्क कोडिङ"],
-  [".nf-side-menu a:nth-of-type(4)","▧ Articles","▧ लेखहरू"],
-  [".nf-side-menu a:nth-of-type(5)","◉ Humanity","◉ मानवता"],
-  [".nf-side-menu a:nth-of-type(6)","∑ GPA Calculator","∑ जीपीए क्याल्कुलेटर"],
-  [".nf-side-menu a:nth-of-type(7)","⚛ Periodic Table","⚛ आवर्त सारणी"],
-  [".nf-side-menu a:nth-of-type(8)","ⓘ Important Information","ⓘ महत्त्वपूर्ण जानकारी"],
-  [".nova-footer-col:nth-of-type(1) h3","NovaFacts","NovaFacts"],
-  [".nova-footer-col:nth-of-type(2) h3","Browse by subject","विषयअनुसार हेर्नुहोस्"],
-  [".nova-footer-col:nth-of-type(3) h3","Quick links","छिटो लिङ्कहरू"],
-  [".nova-footer-col:nth-of-type(4) h3","Get in touch","सम्पर्क गर्नुहोस्"],
-  [".nova-footer-col:nth-of-type(2) a:nth-of-type(1)","Science Articles","विज्ञान लेखहरू"],
-  [".nova-footer-col:nth-of-type(2) a:nth-of-type(2)","Human Reality","मानव यथार्थ"],
-  [".nova-footer-col:nth-of-type(2) a:nth-of-type(3)","Science Lab","विज्ञान प्रयोगशाला"],
-  [".nova-footer-col:nth-of-type(2) a:nth-of-type(4)","Our Information","हाम्रो जानकारी"],
-  [".nova-footer-col:nth-of-type(3) a:nth-of-type(1)","Home","गृहपृष्ठ"],
-  [".nova-footer-col:nth-of-type(3) a:nth-of-type(2)","Study Centre","अध्ययन केन्द्र"],
-  [".nova-footer-col:nth-of-type(3) a:nth-of-type(3)","GPA Calculator","जीपीए क्याल्कुलेटर"],
-  [".nova-footer-col:nth-of-type(3) a:nth-of-type(4)","Periodic Table","आवर्त सारणी"],
-  [".nova-footer-col:nth-of-type(4) a:nth-of-type(2)","Contact NovaFacts","NovaFacts मा सम्पर्क"],
-  [".nova-footer-col:nth-of-type(4) a:nth-of-type(3)","Privacy Policy","गोपनीयता नीति"]
- ];
- const original=new Map();
- pairs.forEach(([selector,en,ne])=>{const el=document.querySelector(selector);if(el){original.set(el,{en,ne});}});
- function apply(lang){
-  document.documentElement.lang=lang;
-  original.forEach((v,el)=>{el.textContent=lang==="en"?v.en:v.ne;});
-  button.textContent=lang==="en"?"नेपाली":"EN";
-  button.setAttribute("aria-label",lang==="en"?"Switch to Nepali":"Switch to English");
-  try{localStorage.setItem("novafacts-language",lang)}catch(e){}
- }
- let lang="ne";try{lang=localStorage.getItem("novafacts-language")==="en"?"en":"ne"}catch(e){}
- button.addEventListener("click",()=>{lang=lang==="ne"?"en":"ne";apply(lang)});
- apply(lang);
-})();
-</script>
+
 
 </body>
 </html>
