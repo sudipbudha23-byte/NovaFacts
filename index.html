@@ -2019,6 +2019,43 @@ body.sidebar-collapsed .main-layout{margin-left:0!important;width:100%!important
 .nf-physics-book-promo a{display:block;text-align:center;text-decoration:none;background:linear-gradient(110deg,#b57b3e,#e2bd78);color:#20140c;font-size:12px;font-weight:800;padding:10px;border-radius:9px}
 @media(max-width:760px){.nf-physics-book-promo{float:none;width:100%;max-width:none;margin:0 0 18px}.nf-physics-book-art{height:120px}}
 </style>
+<style id="nf-hero-physics-book-refresh">
+.nf-blue-hero{grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr)!important;min-height:460px!important;gap:clamp(20px,4vw,54px)!important;padding:clamp(26px,4.8vw,58px)!important;background:linear-gradient(125deg,#063a8c 0%,#0a4fb8 56%,#173f9b 100%)!important;border-color:rgba(169,200,255,.24)!important}
+.nf-blue-hero:before{width:280px;height:280px;right:-95px;top:-165px;background:rgba(115,169,255,.13)!important;filter:none!important}
+.nf-blue-hero:after{width:220px;height:220px;left:-130px;bottom:-160px;background:rgba(112,72,232,.18)!important;filter:none!important}
+.nf-hero-copy h1{font-size:clamp(36px,5vw,64px)!important;letter-spacing:-2.5px!important}
+.nf-hero-copy h1 span{color:#d2e3ff!important;text-shadow:none!important}
+.nf-hero-copy p{color:#dbe9ff!important}
+.nf-hero-visual{min-width:0;min-height:360px!important;perspective:1100px;display:grid;place-items:center}
+.nf-physics-book-promo{float:none!important;width:min(100%,360px)!important;margin:0!important;padding:18px 20px 20px!important;border:1px solid rgba(190,215,255,.28)!important;border-radius:24px!important;background:linear-gradient(155deg,rgba(11,42,107,.96),rgba(5,24,69,.98))!important;color:#fff!important;box-shadow:0 28px 60px rgba(0,13,54,.42),inset 0 1px rgba(255,255,255,.14)!important;transform:rotateY(-8deg) rotateX(3deg);transition:transform .35s ease,box-shadow .35s ease}
+.nf-physics-book-promo:hover{transform:rotateY(-3deg) rotateX(1deg) translateY(-5px);box-shadow:0 34px 68px rgba(0,13,54,.5),inset 0 1px rgba(255,255,255,.16)!important}
+.nf-physics-book-promo:before{width:170px;height:170px;right:-70px;top:-80px;background:rgba(169,200,255,.10)!important}
+.nf-physics-book-art{height:258px!important;margin:0 0 9px!important;perspective:1000px}
+.nf-physics-book-cover{position:relative;width:174px!important;height:226px!important;padding:15px!important;border:2px solid #b9d2ff!important;border-radius:5px 13px 13px 5px!important;background:linear-gradient(110deg,#071b4e 0%,#1749a3 52%,#3b5bdb 100%)!important;color:#fff!important;transform:rotateY(-24deg) rotateZ(-4deg)!important;box-shadow:inset 7px 0 8px rgba(255,255,255,.14),inset -9px -8px 18px rgba(0,0,0,.22),14px 17px 24px rgba(0,0,0,.38),5px 5px 0 #d5e3ff,8px 8px 0 #789bd8!important}
+.nf-physics-book-cover:after{content:"";position:absolute;top:5px;right:-10px;width:9px;height:calc(100% - 10px);border-radius:0 4px 4px 0;background:repeating-linear-gradient(180deg,#f5f8ff 0 3px,#b9c9e6 3px 4px);transform:skewY(5deg);box-shadow:2px 2px 4px rgba(0,0,0,.22)}
+.nf-physics-book-cover b{font-size:27px!important;line-height:1.06!important;color:#fff!important;text-shadow:0 3px 12px rgba(0,0,0,.24)}
+.nf-physics-book-cover small{color:#ffdb70!important;font-size:10px!important;letter-spacing:2.4px!important}
+.nf-physics-book-promo .nf-book-kicker{color:#a9c8ff!important}
+.nf-physics-book-promo h2{color:#fff!important;font-size:20px!important}
+.nf-physics-book-promo p{color:#c7d9f8!important}
+.nf-physics-book-promo a{background:linear-gradient(110deg,#2f7bff,#536dfe)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22);border-radius:11px!important}
+@media(max-width:760px){
+ .nf-blue-hero{grid-template-columns:minmax(0,1fr)!important;gap:8px!important;min-height:0!important;margin:8px 0 22px!important;padding:25px 19px 20px!important;border-radius:22px!important}
+ .nf-hero-copy{max-width:none!important}
+ .nf-hero-copy h1{font-size:clamp(34px,9vw,46px)!important;letter-spacing:-1.5px!important}
+ .nf-hero-copy p{font-size:13px!important;line-height:1.65!important}
+ .nf-hero-actions{margin-top:18px!important;gap:8px!important}
+ .nf-hero-actions a{min-height:43px;padding:0 14px;font-size:12px}
+ .nf-hero-stats{gap:11px;margin-top:22px!important;flex-wrap:wrap}
+ .nf-hero-stats b{font-size:10px}.nf-hero-stats small{font-size:9px}
+ .nf-hero-visual{min-height:0!important;padding:18px 0 2px}
+ .nf-physics-book-promo{width:min(100%,340px)!important;padding:15px 16px 17px!important;transform:none!important}
+ .nf-physics-book-art{height:218px!important}
+ .nf-physics-book-cover{width:148px!important;height:190px!important}
+ .nf-physics-book-cover b{font-size:23px!important}
+}
+@media(prefers-reduced-motion:reduce){.nf-physics-book-promo{transition:none!important}.nf-physics-book-promo:hover{transform:none!important}}
+</style>
 </head>
 
 <body>
@@ -2127,16 +2164,16 @@ body.sidebar-collapsed .main-layout{margin-left:0!important;width:100%!important
     <div class="nf-hero-actions"><a href="#nfGradeGrid">Explore Classes <span>↗</span></a><a class="nf-hero-secondary" href="my-information.html">Discover NovaFacts</a></div>
     <div class="nf-hero-stats"><span><b>10–12</b><small>Grade Library</small></span><i></i><span><b>SCIENCE</b><small>Explore & learn</small></span><i></i><span><b>CREATE</b><small>Build new skills</small></span></div>
   </div>
-  <div class="nf-hero-visual" aria-hidden="true"><div class="nf-hero-orbit nf-orbit-one"></div><div class="nf-hero-orbit nf-orbit-two"></div><div class="nf-hero-platform"></div><div class="nf-hero-core"><span>✦</span></div><div class="nf-hero-spark nf-spark-one">✦</div><div class="nf-hero-spark nf-spark-two">✧</div><div class="nf-hero-spark nf-spark-three">•</div><div class="nf-hero-caption">NOVAFACTS / DIGITAL LEARNING</div></div>
-</section>
-
-<aside class="nf-physics-book-promo" aria-label="Interactive 3D Physics Book">
+  <div class="nf-hero-visual" aria-label="Interactive 3D Physics Book"><div class="nf-physics-book-promo" aria-label="Interactive 3D Physics Book">
  <div class="nf-physics-book-art"><div class="nf-physics-book-cover"><small>NOVAFACTS</small><b>THE<br>PHYSICS<br>BOOK</b><small>3D EDITION</small></div></div>
  <span class="nf-book-kicker">INTERACTIVE LEARNING</span>
  <h2>Explore Physics in 3D</h2>
  <p>Turn the pages, rotate the book and discover key physics ideas in an interactive 3D experience.</p>
  <a href="physics-book.html">Open 3D Physics Book ↗</a>
-</aside>
+</div></div>
+</section>
+
+
 
 
 
