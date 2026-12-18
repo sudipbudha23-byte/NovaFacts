@@ -2282,6 +2282,7 @@ body.light .topbar .brand-name .facts{color:#b87900!important}
     <div class="nf-hero-actions"><a href="#nfGradeGrid">Explore Classes <span>↗</span></a><a class="nf-hero-secondary" href="my-information.html">Discover NovaFacts</a></div>
     <div class="nf-hero-stats"><span><b>10–12</b><small>Grade Library</small></span><i></i><span><b>SCIENCE</b><small>Explore & learn</small></span><i></i><span><b>CREATE</b><small>Build new skills</small></span></div>
   </div>
+  <div class="nf-hero-visual" aria-label="Student holding books"><div class="nf-hero-photo-shape"></div><img class="nf-hero-student" src="https://www.odu.edu/sites/default/files/styles/homepage_hero_image/public/images/stock-student-books-campus.jpeg?h=4c3ae64f" alt="Student holding books and wearing a backpack on campus" loading="eager"></div>
   </section>
 <section class="nf-nasa-news-visual nf-nasa-below-hero" aria-label="NASA telescope news">
  <article class="nf-nasa-feature" id="nfNasaFeature">
@@ -3205,6 +3206,33 @@ body{font-family:Inter,"Arial",sans-serif!important;background:#f7f7f4!important
  .nf-student-hero-image{height:clamp(230px,70vw,350px)!important;object-position:center 25%!important;transform:rotate(1deg)!important;box-shadow:10px 11px 0 rgba(16,17,20,.12)!important}
  .brand{color:#101114!important;text-shadow:none!important}
 }
+</style>
+
+<style id="nf-hero-real-student-redesign">
+/* Genuine visual hero image, with a single student and responsive art direction */
+.nf-blue-hero{display:grid!important;grid-template-columns:minmax(0,1.04fr) minmax(300px,.96fr)!important;align-items:center!important;gap:clamp(20px,4vw,52px)!important;overflow:visible!important;position:relative!important}
+.nf-hero-copy{position:relative;z-index:3;min-width:0}
+.nf-hero-visual{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:390px!important;isolation:isolate!important}
+.nf-hero-photo-shape{position:absolute;z-index:-1;right:1%;top:8%;width:84%;height:84%;border-radius:48% 48% 20px 20px;background:#e8ff55;transform:rotate(5deg);box-shadow:0 20px 55px rgba(0,0,0,.15)}
+.nf-hero-student{display:block!important;width:100%!important;max-width:470px!important;height:430px!important;object-fit:cover!important;object-position:center 25%!important;border-radius:180px 180px 18px 18px!important;clip-path:none!important;filter:drop-shadow(0 20px 28px rgba(0,0,0,.2))!important;transform:translateY(-4px) rotate(-1deg)!important}
+.nf-blue-hero{min-height:440px!important}
+.nf-blue-hero .nf-hero-copy h1{max-width:650px}
+.topbar .brand-name{display:inline-flex!important;align-items:center!important;gap:0!important;white-space:nowrap!important;color:var(--text)!important}
+.topbar .brand-name .nova{color:var(--text)!important}
+.topbar .brand-name .facts{color:var(--accent)!important}
+.topbar .brand-mark{background:#e8ff55!important;color:#101114!important;border:1px solid #101114!important}
+@media(max-width:760px){
+ .nf-blue-hero{grid-template-columns:minmax(0,1fr)!important;gap:16px!important;min-height:0!important;padding:24px 18px 20px!important;overflow:hidden!important}
+ .nf-hero-copy{width:100%!important}
+ .nf-hero-visual{min-height:0!important;height:auto!important;width:100%!important;margin:8px auto 0!important;padding:0!important}
+ .nf-hero-photo-shape{top:7%;right:3%;width:82%;height:85%;border-radius:48% 48% 16px 16px!important}
+ .nf-hero-student{width:min(100%,370px)!important;height:clamp(250px,76vw,360px)!important;object-position:center 24%!important;border-radius:150px 150px 14px 14px!important;transform:translateY(0) rotate(-1deg)!important}
+ .nf-hero-stats{flex-wrap:wrap!important}
+ .topbar .brand-name .nova{color:var(--text)!important}
+ .topbar .brand-name .facts{color:var(--accent)!important}
+}
+@media(max-width:390px){.nf-blue-hero{padding:20px 14px 16px!important}.nf-hero-student{height:250px!important}}
+@media(prefers-reduced-motion:reduce){.nf-hero-student{transform:none!important}}
 </style>
 </body>
 </html>
