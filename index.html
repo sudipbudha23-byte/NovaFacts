@@ -1781,22 +1781,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 
-.language-toggle {
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--border, rgba(255,255,255,.18));
-  border-radius: 10px;
-  background: var(--surface, rgba(255,255,255,.07));
-  color: var(--text, inherit);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.language-toggle:hover { border-color: var(--accent, #e34b55); }
+
+
 @media (max-width: 760px) {
-  .language-toggle { min-height: 32px; padding: 0 9px; font-size: 11px; }
+  
 }
 </style>
   <link rel="stylesheet" href="ads-system.css">
@@ -1867,7 +1855,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .header-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px}
 .header-actions .study-link{order:3;margin-left:4px;min-height:38px;padding:9px 16px;border-radius:20px;white-space:nowrap}
 .header-actions .theme-button{order:1}
-.header-actions #languageToggle{order:2}
+
 @media(max-width:760px){.header-actions{gap:5px}.header-actions .study-link{order:3;padding:8px 10px;min-height:34px;font-size:11px;margin-left:0}}
 
 <style id="nf-header-right-align">
@@ -1884,7 +1872,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   gap:12px!important;
 }
 .topbar .header-actions .theme-button{display:inline-flex!important;align-items:center;justify-content:center}
-.topbar .header-actions #languageToggle,
 .topbar .header-actions .study-link{flex:0 0 auto;white-space:nowrap}
 @media(max-width:760px){
   .topbar{height:60px!important;padding:0 12px!important;gap:8px!important}
@@ -1892,7 +1879,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .topbar .brand{white-space:nowrap}
   .topbar .header-actions{margin-left:auto!important;gap:7px!important}
   .topbar .header-actions .theme-button{display:inline-flex!important;width:34px;height:34px;padding:0!important}
-  .topbar .header-actions #languageToggle{min-height:34px;padding:0 10px!important;font-size:12px!important}
+  .topbar 
   .topbar .header-actions .study-link{min-height:34px;padding:0 13px!important;font-size:12px!important}
 }
 @media(max-width:390px){
@@ -1900,7 +1887,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .topbar .brand{font-size:17px!important;gap:4px!important}
   .topbar .header-actions{gap:5px!important}
   .topbar .header-actions .theme-button{width:30px;height:30px}
-  .topbar .header-actions #languageToggle{padding:0 8px!important;font-size:11px!important}
+  .topbar 
   .topbar .header-actions .study-link{padding:0 10px!important;font-size:11px!important}
 }
 </style></style><style id="nf-mobile-monochrome-refresh">
@@ -2196,8 +2183,6 @@ body.light .topbar .brand-name .facts{color:#b87900!important}
 
   <div class="header-actions">
     <button class="icon-button theme-button" id="themeToggle" title="Change theme">☼</button>
-    
-    <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">नेपाली</button>
   </div>
 </header>
 
@@ -2522,76 +2507,7 @@ if (lightMode) lightMode.addEventListener("click", () => applyTheme("permanent")
 
 </script>
 
-<div id="google_translate_element" aria-hidden="true"></div>
-<script id="nf-unified-language">
-(function(){
- const button=document.getElementById("languageToggle");
- if(!button)return;
- let current="en",ready=false,queued=null;
- try{
-  const saved=localStorage.getItem("novafacts-language");
-  if(saved==="ne")current="ne";
- }catch(e){}
- function label(){
-  button.textContent=current==="en"?"नेपाली":"English";
-  button.setAttribute("aria-label",current==="en"?"पेज नेपालीमा बदल्नुहोस्":"Switch page to English");
-  button.title=current==="en"?"नेपाली भाषा":"English language";
- }
- function translate(lang){
-  const select=document.querySelector("#google_translate_element select.goog-te-combo");
-  if(!select)return false;
-  select.value=lang==="ne"?"ne":"";
-  select.dispatchEvent(new Event("change",{bubbles:true}));
-  current=lang;
-  try{localStorage.setItem("novafacts-language",lang)}catch(e){}
-  document.documentElement.lang=lang;
-  label();
-  return true;
- }
- window.googleTranslateElementInit=function(){
-  new google.translate.TranslateElement({
-   pageLanguage:"en",
-   includedLanguages:"en,ne",
-   autoDisplay:false,
-   multilanguagePage:true
-  },"google_translate_element");
-  let count=0;
-  const timer=setInterval(function(){
-   count++;
-   const select=document.querySelector("#google_translate_element select.goog-te-combo");
-   if(select){
-    clearInterval(timer);
-    ready=true;
-    if(queued){translate(queued);queued=null}
-    else if(current==="ne")translate("ne");
-   }else if(count>80)clearInterval(timer);
-  },250);
- };
- button.addEventListener("click",function(){
-  const target=current==="en"?"ne":"en";
-  if(ready&&translate(target))return;
-  queued=target;
-  button.disabled=true;
-  let count=0;
-  const timer=setInterval(function(){
-   count++;
-   if(ready&&translate(target)){
-    clearInterval(timer);queued=null;button.disabled=false;
-   }else if(count>60){
-    clearInterval(timer);button.disabled=false;label();
-   }
-  },250);
- });
- label();
-})();
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
-<style id="nf-translate-widget-cleanup">
-#google_translate_element{position:fixed!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important}
-.goog-te-banner-frame,.skiptranslate iframe,.goog-te-gadget,.goog-te-menu-frame{display:none!important}
-body{top:0!important}
-html{margin-top:0!important}
-</style>
+
 <script id="nf-home-direct-editor">(()=>{const routes={"html":"html","python":"python","javascript":"javascript","java":"java","mysql":"mysql","c":"c","c++":"cpp","php":"php","c#":"csharp","pytorch":"pytorch","lua":"lua","pl/sql":"plsql","nodejs":"nodejs","mongodb":"mongodb","spring boot":"springboot","react":"react","postgresql":"postgresql","pygame":"pygame","typescript":"typescript","bootstrap":"bootstrap","tailwind css":"tailwindcss","vite":"vite","git":"git","github":"github","firebase":"firebase","docker":"docker","flutter":"flutter","go":"go","rust":"rust","kotlin":"kotlin","swift":"swift","bolt.new":"bolt"};document.querySelectorAll(".nf-home-code-card").forEach(card=>{const key=(card.dataset.name||"").trim().toLowerCase();if(routes[key])card.href="code-editor.html?lang="+encodeURIComponent(routes[key]);});})();</script>
 <script id="nf-neb-home-search">
 (()=>{const input=document.getElementById("nfStudySearch"),grid=document.getElementById("nfGradeGrid"),empty=document.getElementById("nfStudyNoResults");if(!input||!grid||!empty)return;input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();let n=0;grid.querySelectorAll(".nf-grade-card").forEach(card=>{const show=!q||(card.dataset.search||"").toLowerCase().includes(q);card.hidden=!show;if(show)n++;});empty.hidden=n!==0;});})();
@@ -2653,7 +2569,7 @@ body:not(.light){background:radial-gradient(ellipse at 52% 15%,#1260c9 0%,#0a4fb
 .topbar,.nf-top-menu,.nf-side-menu,.mobile-bottom{background:rgba(5,28,77,.92)!important;border-color:rgba(169,200,255,.2)!important;color:#fff!important;backdrop-filter:blur(18px)}
 .brand,.brand span,.nf-top-menu a,.nf-side-menu a,.mobile-nav-link{color:#fff!important}
 .brand span:last-child span{color:#ffc933!important}
-.signin,.study-link,.language-toggle,.customize-button{background:#2f7bff!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important}
+.signin,.study-link,.customize-button{background:#2f7bff!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important}
 .nf-blue-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);align-items:center;gap:20px;min-height:430px;margin:6px 0 28px;padding:clamp(28px,5vw,62px);overflow:hidden;border:1px solid rgba(169,200,255,.25);border-radius:30px;background:linear-gradient(125deg,rgba(8,42,111,.98),rgba(10,79,184,.91) 58%,rgba(40,70,175,.92));box-shadow:0 25px 65px rgba(0,15,58,.32),inset 0 1px rgba(255,255,255,.15)}
 .nf-blue-hero:before,.nf-blue-hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
 .nf-blue-hero:before{width:360px;height:360px;right:14%;top:-230px;background:rgba(94,170,255,.22)}
@@ -2723,7 +2639,7 @@ body:not(.light){background:radial-gradient(ellipse at 52% 15%,#1260c9 0%,#0a4fb
  box-shadow:0 3px 12px rgba(0,0,0,.16);font-size:20px!important;line-height:1;
 }
 #themeToggle:hover{background:rgba(255,255,255,.24)!important;transform:translateY(-1px)}
-#themeToggle:focus-visible,#languageToggle:focus-visible{outline:3px solid #ffc933!important;outline-offset:3px}
+#themeToggle:focus-visible{outline:3px solid #ffc933!important;outline-offset:3px}
 body.light #themeToggle{color:#0b2a6b!important;background:#eaf1ff!important;border-color:#9bb9e9!important}
 @media(max-width:760px){.header-actions .theme-button{display:inline-flex!important}}
 /* Use a clean symbol mark rather than the tiny-text logo artwork. */
@@ -3611,7 +3527,7 @@ body{background:var(--nf-paper)!important;color:var(--nf-ink)!important;font-fam
 .brand-name .facts{color:#1749a2!important}
 .menu-button,.icon-button{width:39px!important;height:39px!important;border:1px solid #e5e2da!important;background:#fff!important;color:#171717!important}
 .header-actions{gap:10px!important}
-.language-toggle{border:0!important;border-radius:999px!important;background:#1749a2!important;color:#fff!important;padding:10px 16px!important;font-weight:800!important}
+
 .signin{background:#151515!important;color:#fff!important;border:1px solid #151515!important}
 .nf-top-menu{position:sticky!important;top:72px!important;z-index:2500!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(20px,4vw,56px)!important;min-height:58px!important;height:58px!important;width:100%!important;padding:0 clamp(16px,4vw,64px)!important;background:#fff!important;border-bottom:1px solid var(--nf-line)!important;box-shadow:0 7px 20px rgba(15,15,15,.035)!important;overflow:visible!important}
 .nf-top-menu>a,.nf-top-menu>.nf-nav-group>button{display:inline-flex!important;align-items:center!important;gap:7px!important;min-height:42px!important;padding:8px 2px!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;background:transparent!important;color:#252525!important;font-size:13px!important;font-weight:750!important;letter-spacing:.01em!important;white-space:nowrap!important}
@@ -3744,7 +3660,7 @@ body.light{background:var(--nf-paper)!important;color:var(--nf-ink)!important}
  .brand{font-size:19px!important}
  .brand-mark{width:34px!important;height:34px!important}
  .header-actions{gap:6px!important}
- .language-toggle{padding:8px 12px!important;font-size:12px!important}
+ 
  .nf-top-menu{top:60px!important;min-height:50px!important;height:50px!important;justify-content:flex-start!important;gap:24px!important;padding:0 16px!important;overflow-x:auto!important;overflow-y:visible!important;scrollbar-width:none!important}
  .nf-top-menu::-webkit-scrollbar{display:none!important}
  .nf-top-menu>a,.nf-top-menu>.nf-nav-group>button{font-size:12px!important}
