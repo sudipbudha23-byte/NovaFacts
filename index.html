@@ -2282,12 +2282,12 @@ body.light .topbar .brand-name .facts{color:#b87900!important}
     <div class="nf-hero-actions"><a href="#nfGradeGrid">Explore Classes <span>↗</span></a><a class="nf-hero-secondary" href="my-information.html">Discover NovaFacts</a></div>
     <div class="nf-hero-stats"><span><b>10–12</b><small>Grade Library</small></span><i></i><span><b>SCIENCE</b><small>Explore & learn</small></span><i></i><span><b>CREATE</b><small>Build new skills</small></span></div>
   </div>
-  <div class="nf-hero-visual" aria-label="Student holding books"><div class="nf-hero-photo-shape"></div><img class="nf-hero-student" src="https://www.odu.edu/sites/default/files/styles/homepage_hero_image/public/images/stock-student-books-campus.jpeg?h=4c3ae64f" alt="Student holding books and wearing a backpack on campus" loading="eager"></div>
+  <div class="nf-hero-visual" aria-label="Student holding books"><div class="nf-hero-photo-shape"></div><img class="nf-hero-student" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85" alt="Students learning together on a campus" loading="eager" onerror="this.onerror=null;this.src=\u0027https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1000&q=85\u0027"></div>
   </section>
 <section class="nf-nasa-news-visual nf-nasa-below-hero" aria-label="NASA telescope news">
  <article class="nf-nasa-feature" id="nfNasaFeature">
   <div class="nf-nasa-label"><span class="nf-nasa-live-dot"></span> NASA • SPACE NEWS</div>
-  <img id="nfNasaImage" src="https://science.nasa.gov/wp-content/uploads/2026/12/roman-first-images-collage.jpg" alt="NASA Nancy Grace Roman Space Telescope first images" loading="lazy" onerror="this.onerror=null;this.src='https://science.nasa.gov/wp-content/uploads/2026/12/roman-orion-nebula.jpg'">
+  <img id="nfNasaImage" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85" alt="NASA Nancy Grace Roman Space Telescope first images" loading="lazy" onerror="this.onerror=null;this.src='https://science.nasa.gov/wp-content/uploads/2026/12/roman-orion-nebula.jpg'">
   <div class="nf-nasa-story-content"><div class="nf-nasa-date" id="nfNasaDate">Dec 7, 2026 • NASA</div>
    <h2 id="nfNasaTitle">NASA को Roman टेलिस्कोपले ब्रह्माण्डका पहिलो तस्बिर सार्वजनिक गर्‍यो</h2>
    <p id="nfNasaSummary">NASA को Nancy Grace Roman Space Telescope ले पहिलो सात तस्बिर सार्वजनिक गरेको छ। यसले Orion र Carina जस्ता ताराहरू जन्मिने क्षेत्रलाई निकै फराकिलो र स्पष्ट रूपमा कैद गरेको छ।</p>
@@ -3233,6 +3233,43 @@ body{font-family:Inter,"Arial",sans-serif!important;background:#f7f7f4!important
 }
 @media(max-width:390px){.nf-blue-hero{padding:20px 14px 16px!important}.nf-hero-student{height:250px!important}}
 @media(prefers-reduced-motion:reduce){.nf-hero-student{transform:none!important}}
+</style>
+
+<style id="nf-visible-header-and-mobile-nav-fix">
+/* Visible, legible wordmark on white header; restore horizontal navigation */
+.topbar .brand-name .nova{color:#10234d!important;text-shadow:none!important}
+.topbar .brand-name .facts{color:#e4a900!important;text-shadow:none!important}
+.topbar .brand-mark{background:#10234d!important;border:1px solid #10234d!important;border-radius:10px!important}
+.topbar .brand-mark img{object-fit:contain!important;background:#10234d!important;padding:2px!important}
+.nf-top-menu{display:flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;top:64px!important;left:0!important;right:0!important;width:100%!important;height:50px!important;min-height:50px!important;z-index:1995!important;align-items:center!important;justify-content:center!important;gap:clamp(12px,2vw,25px)!important;padding:0 16px!important;overflow-x:auto!important;overflow-y:visible!important;background:#10234d!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;box-shadow:0 5px 18px rgba(0,0,0,.14)!important;white-space:nowrap!important}
+.nf-top-menu a,.nf-top-menu button{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto!important;color:#fff!important;font-size:13px!important;font-weight:700!important;padding:9px 3px!important;white-space:nowrap!important}
+.nf-top-menu a:hover,.nf-top-menu button:hover{color:#e8ff55!important;border-color:#e8ff55!important}
+.nf-nav-group{position:relative!important;flex:0 0 auto!important}
+.nf-nav-group>button{background:transparent!important;border:0!important;cursor:pointer!important}
+.nf-nav-dropdown{z-index:2500!important}
+.nf-blue-hero{margin-top:0!important}
+.nf-hero-student{background:#e8ff55!important}
+.nf-hero-student:not([src]),.nf-hero-student[src=""]{display:none!important}
+@media(max-width:760px){
+ .topbar{height:56px!important;background:#fff!important;color:#10234d!important}
+ .topbar .brand-name .nova{color:#10234d!important}
+ .topbar .brand-name .facts{color:#e4a900!important}
+ .topbar .brand-mark{display:grid!important;width:34px!important;height:34px!important;flex:0 0 34px!important}
+ .topbar .brand{font-size:19px!important;gap:7px!important}
+ .nf-top-menu{position:fixed!important;top:56px!important;left:0!important;right:0!important;height:48px!important;min-height:48px!important;z-index:1995!important;justify-content:flex-start!important;gap:17px!important;padding:0 12px!important;background:#10234d!important;overflow-x:auto!important;overflow-y:visible!important}
+ .nf-top-menu a,.nf-top-menu button{font-size:11px!important;padding:8px 1px!important}
+ .nf-nav-group{position:relative!important}
+ .nf-nav-dropdown{position:absolute!important;top:100%!important;left:0!important;min-width:210px!important;max-width:calc(100vw - 24px)!important}
+ .main-layout{margin:104px 0 0!important;padding:14px 12px 90px!important}
+ body.sidebar-collapsed .main-layout{margin:104px 0 0!important}
+ .nf-blue-hero{margin-top:8px!important}
+}
+@media(max-width:390px){
+ .topbar .brand{font-size:17px!important}
+ .nf-top-menu{gap:13px!important;padding:0 10px!important}
+ .nf-top-menu a,.nf-top-menu button{font-size:10px!important}
+ .main-layout{padding-left:9px!important;padding-right:9px!important}
+}
 </style>
 </body>
 </html>
