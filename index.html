@@ -2203,15 +2203,12 @@ body.light .topbar .brand-name .facts{color:#b87900!important}
 
 
 <!-- NOVAFACTS RESPONSIVE NAVIGATION -->
-<nav class="nf-top-menu" aria-label="Main navigation">
-  <a href="index.html">Home</a>
-  <a href="login.html">Study</a>
-  <a href="Code%20Study.html">Coding Lab</a>
-  <a href="articles.html">Articles</a>
-  <a href="human-reality.html">Humanity</a>
-  <a href="GPAcalculator.html">GPA Calculator</a>
-  <a href="Periodic%20Table.html">Periodic Table</a>
-  <a href="my-information.html">Important Information</a>
+<nav class="nf-top-menu nf-click-mega-nav" aria-label="Main navigation">
+ <a href="index.html" class="nf-nav-home">⌂ Home</a>
+ <div class="nf-nav-group"><button type="button" aria-expanded="false" data-mega="study">📚 Study <span>⌄</span></button><div class="nf-nav-dropdown" id="mega-study"><strong>Study Centre</strong><p>Find class-wise learning resources.</p><a href="login.html">Student Dashboard ↗</a><a href="#nfGradeGrid">Class 10–12 Library ↗</a></div></div>
+ <div class="nf-nav-group"><button type="button" aria-expanded="false" data-mega="explore">✨ Explore <span>⌄</span></button><div class="nf-nav-dropdown" id="mega-explore"><strong>Explore NovaFacts</strong><p>Discover ideas, science and human stories.</p><a href="articles.html">Articles & Discoveries ↗</a><a href="human-reality.html">Humanity / Human Reality ↗</a><a href="my-information.html">About NovaFacts ↗</a></div></div>
+ <div class="nf-nav-group"><button type="button" aria-expanded="false" data-mega="tools">🧪 Learning Tools <span>⌄</span></button><div class="nf-nav-dropdown" id="mega-tools"><strong>Learning Tools</strong><p>Useful tools for school and science.</p><a href="GPAcalculator.html">GPA Calculator ↗</a><a href="Periodic%20Table.html">Interactive Periodic Table ↗</a><a href="Code%20Study.html">Free Coding Lab ↗</a></div></div>
+ <a href="my-information.html" class="nf-nav-contact">ℹ Information</a>
 </nav>
 <aside class="nf-side-menu" aria-label="Sidebar navigation">
   <div class="nf-side-title">EXPLORE</div>
@@ -2285,18 +2282,24 @@ body.light .topbar .brand-name .facts{color:#b87900!important}
     <div class="nf-hero-actions"><a href="#nfGradeGrid">Explore Classes <span>↗</span></a><a class="nf-hero-secondary" href="my-information.html">Discover NovaFacts</a></div>
     <div class="nf-hero-stats"><span><b>10–12</b><small>Grade Library</small></span><i></i><span><b>SCIENCE</b><small>Explore & learn</small></span><i></i><span><b>CREATE</b><small>Build new skills</small></span></div>
   </div>
-  <div class="nf-hero-visual nf-nasa-news-visual" aria-label="NASA telescope news">
-   <article class="nf-nasa-feature" id="nfNasaFeature">
-    <div class="nf-nasa-label"><span class="nf-nasa-live-dot"></span> NASA • SPACE NEWS</div>
-    <img id="nfNasaImage" src="https://science.nasa.gov/wp-content/uploads/2026/12/roman-first-images-collage.jpg" alt="NASA Nancy Grace Roman Space Telescope first images" loading="eager" onerror="this.onerror=null;this.src='https://science.nasa.gov/wp-content/uploads/2026/12/roman-orion-nebula.jpg'">
-    <div class="nf-nasa-story-content"><div class="nf-nasa-date" id="nfNasaDate">Dec 7, 2026 • NASA</div>
-     <h2 id="nfNasaTitle">NASA को Roman टेलिस्कोपले ब्रह्माण्डका पहिलो तस्बिर सार्वजनिक गर्‍यो</h2>
-     <p id="nfNasaSummary">NASA को Nancy Grace Roman Space Telescope ले पहिलो सात तस्बिर सार्वजनिक गरेको छ। यसले Orion र Carina जस्ता ताराहरू जन्मिने क्षेत्रलाई निकै फराकिलो र स्पष्ट रूपमा कैद गरेको छ।</p>
-     <a id="nfNasaRead" href="https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/" target="_blank" rel="noopener">पूरा समाचार NASA मा पढ्नुहोस् ↗</a>
-    </div>
-   </article>
-   <div class="nf-nasa-feed-note" id="nfNasaFeedStatus">NASA का नयाँ समाचार खोज्दै…</div>
+  <div class="nf-hero-visual nf-student-hero-visual">
+    <img class="nf-student-hero-image" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85" alt="Students learning together in a bright classroom" loading="eager">
+    <div class="nf-hero-image-caption"><span>✦</span><div><strong>Learn without limits</strong><small>Explore. Practice. Grow.</small></div></div>
+    <div class="nf-hero-image-orbit" aria-hidden="true">N</div>
   </div>
+</section>
+<section class="nf-nasa-news-visual nf-nasa-below-hero" aria-label="NASA telescope news">
+ <article class="nf-nasa-feature" id="nfNasaFeature">
+  <div class="nf-nasa-label"><span class="nf-nasa-live-dot"></span> NASA • SPACE NEWS</div>
+  <img id="nfNasaImage" src="https://science.nasa.gov/wp-content/uploads/2026/12/roman-first-images-collage.jpg" alt="NASA Nancy Grace Roman Space Telescope first images" loading="lazy" onerror="this.onerror=null;this.src='https://science.nasa.gov/wp-content/uploads/2026/12/roman-orion-nebula.jpg'">
+  <div class="nf-nasa-story-content"><div class="nf-nasa-date" id="nfNasaDate">Dec 7, 2026 • NASA</div>
+   <h2 id="nfNasaTitle">NASA को Roman टेलिस्कोपले ब्रह्माण्डका पहिलो तस्बिर सार्वजनिक गर्‍यो</h2>
+   <p id="nfNasaSummary">NASA को Nancy Grace Roman Space Telescope ले पहिलो सात तस्बिर सार्वजनिक गरेको छ। यसले Orion र Carina जस्ता ताराहरू जन्मिने क्षेत्रलाई निकै फराकिलो र स्पष्ट रूपमा कैद गरेको छ।</p>
+   <a id="nfNasaRead" href="https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/" target="_blank" rel="noopener">पूरा समाचार NASA मा पढ्नुहोस् ↗</a>
+  </div>
+ </article>
+ <div class="nf-nasa-feed-note" id="nfNasaFeedStatus">NASA का नयाँ समाचार खोज्दै…</div>
+</section>
 </section>
 
 
@@ -2858,5 +2861,30 @@ load();setInterval(load,6*60*60*1000);
 @media(max-width:760px){.nf-study-home{width:calc(100% - 24px)!important;margin:24px auto 34px!important}.nf-study-welcome{padding:24px 19px!important;border-radius:22px!important}.nf-study-welcome:after{right:18px;top:15px;font-size:38px}.nf-study-welcome h1{font-size:27px!important;max-width:90%}.nf-study-welcome p{font-size:12px!important}.nf-study-search{height:48px!important;margin-top:18px!important}.nf-study-heading{margin:27px 1px 13px!important}.nf-study-heading h2{font-size:21px!important}.nf-study-classes{grid-template-columns:1fr!important;gap:13px!important}.nf-study-class{min-height:98px!important;padding:17px!important;border-radius:18px!important;gap:14px!important}.nf-class-number{flex-basis:54px!important;width:54px!important;height:54px!important;border-radius:15px!important;font-size:24px!important}.nf-class-info strong{font-size:15px!important}.nf-class-info small{font-size:10px!important}.nf-study-login-strip{padding:17px!important;gap:12px!important}}
 @media(prefers-reduced-motion:reduce){.nf-study-class,.nf-class-arrow{transition:none!important}}
 </style>
+
+<style id="nf-education-reference-homepage-v3">
+:root{--nf-blue:#0b3d91;--nf-blue2:#1262d5;--nf-cyan:#59d4ef;--nf-gold:#ffc933}
+.nf-blue-hero{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)!important;align-items:center!important;gap:clamp(22px,4vw,56px)!important;min-height:430px!important;padding:clamp(26px,4vw,54px)!important;border:1px solid rgba(128,191,255,.24)!important;border-radius:28px!important;background:linear-gradient(125deg,#073c91 0%,#0867c9 55%,#27b8d7 100%)!important;box-shadow:0 24px 65px rgba(4,39,100,.22)!important;color:#fff!important}
+.nf-blue-hero:before{content:"";position:absolute;right:12%;top:-90px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.nf-hero-copy{position:relative;z-index:2}.nf-hero-copy h1{max-width:620px;font-size:clamp(34px,5.3vw,65px)!important;line-height:1.04!important;letter-spacing:-2px!important;color:#fff!important}.nf-hero-copy h1 span{color:#a8efff!important;font-style:italic}.nf-hero-copy p{max-width:490px;color:#e0f3ff!important;font-size:clamp(14px,1.5vw,17px)!important;line-height:1.75!important}
+.nf-hero-kicker{display:inline-flex!important;padding:8px 12px!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:999px!important;background:rgba(255,255,255,.1)!important;color:#c4f5ff!important;font-size:10px!important;letter-spacing:1.8px!important}
+.nf-hero-actions a{border-radius:999px!important;padding:13px 19px!important;background:#ffc933!important;color:#082454!important;box-shadow:0 9px 20px rgba(0,0,0,.13)!important}.nf-hero-actions .nf-hero-secondary{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.3)!important;color:#fff!important}
+.nf-hero-stats{border-top-color:rgba(255,255,255,.22)!important}.nf-hero-stats b{color:#fff!important}.nf-hero-stats small{color:#cceaff!important}
+.nf-student-hero-visual{position:relative!important;min-width:0!important;min-height:320px!important;display:block!important;overflow:visible!important}
+.nf-student-hero-image{display:block!important;width:100%!important;height:clamp(290px,36vw,390px)!important;object-fit:cover!important;object-position:center!important;border-radius:26px!important;border:5px solid rgba(255,255,255,.18)!important;box-shadow:0 25px 60px rgba(0,18,60,.35)!important}
+.nf-hero-image-caption{position:absolute!important;left:-22px!important;bottom:22px!important;display:flex!important;align-items:center!important;gap:12px!important;padding:14px 19px!important;border:1px solid rgba(255,255,255,.32)!important;border-radius:16px!important;background:rgba(5,29,76,.84)!important;color:#fff!important;box-shadow:0 15px 35px rgba(0,0,0,.22)!important;backdrop-filter:blur(12px)!important}.nf-hero-image-caption>span{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#ffc933;color:#092654;font-size:20px}.nf-hero-image-caption strong,.nf-hero-image-caption small{display:block}.nf-hero-image-caption strong{font-size:13px}.nf-hero-image-caption small{margin-top:4px;color:#c6e5ff;font-size:11px}.nf-hero-image-orbit{position:absolute;right:-12px;top:-18px;display:grid;place-items:center;width:55px;height:55px;border:4px solid #b9f4ff;border-radius:50%;background:#ffc933;color:#092654;font-size:23px;font-weight:900;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.nf-nasa-below-hero{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center!important;min-height:0!important;margin:28px 0 32px!important}
+.nf-nasa-below-hero .nf-nasa-feature{width:100%!important;max-width:100%!important;display:grid!important;grid-template-columns:minmax(180px,.35fr) minmax(0,.65fr)!important;align-items:center!important;border-radius:20px!important}
+.nf-nasa-below-hero .nf-nasa-label{grid-column:1/-1}.nf-nasa-below-hero .nf-nasa-feature img{height:100%!important;min-height:210px!important;max-height:250px!important}.nf-nasa-below-hero .nf-nasa-story-content{padding:20px!important}.nf-nasa-below-hero .nf-nasa-feed-note{max-width:100%!important}
+.nf-click-mega-nav{justify-content:center!important;gap:clamp(12px,2vw,28px)!important;overflow:visible!important}
+.nf-click-mega-nav>a,.nf-nav-group>button{display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:38px!important;padding:8px 12px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:var(--text)!important;font-size:13px!important;font-weight:750!important;white-space:nowrap!important;cursor:pointer!important}
+.nf-nav-group{position:relative!important;flex:0 0 auto!important}.nf-nav-group>button:hover,.nf-nav-group>button[aria-expanded="true"],.nf-click-mega-nav>a:hover{background:rgba(50,123,255,.12)!important;border-color:rgba(50,123,255,.22)!important;color:#438cff!important}.nf-nav-dropdown{position:absolute!important;top:calc(100% + 8px)!important;left:0!important;width:270px!important;padding:17px!important;border:1px solid rgba(105,160,240,.23)!important;border-radius:17px!important;background:var(--surface)!important;box-shadow:0 20px 48px rgba(0,10,40,.25)!important;display:none!important;z-index:3000!important;color:var(--text)!important}.nf-nav-group.open .nf-nav-dropdown{display:block!important;animation:nfMenuPop .16s ease-out both}.nf-nav-dropdown strong{display:block;font-size:14px;margin-bottom:5px}.nf-nav-dropdown p{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.5}.nf-nav-dropdown a{display:flex!important;align-items:center!important;min-height:38px!important;padding:9px 10px!important;border-radius:9px!important;color:var(--text)!important;font-size:12px!important;font-weight:700!important;white-space:normal!important}.nf-nav-dropdown a:hover{background:var(--hover)!important;color:#438cff!important}@keyframes nfMenuPop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.nf-blue-hero{grid-template-columns:1fr!important;gap:22px!important;min-height:0!important;padding:24px 18px!important;border-radius:22px!important}.nf-hero-copy h1{font-size:clamp(32px,9vw,43px)!important;letter-spacing:-1.5px!important}.nf-hero-copy p{font-size:13px!important}.nf-hero-stats{gap:10px!important}.nf-student-hero-visual{min-height:0!important;margin:4px 0 12px!important}.nf-student-hero-image{height:clamp(220px,65vw,320px)!important;border-radius:19px!important}.nf-hero-image-caption{left:10px!important;bottom:12px!important;padding:11px 13px!important}.nf-hero-image-orbit{right:2px!important;top:-9px!important;width:44px;height:44px}.nf-click-mega-nav{height:48px!important;justify-content:flex-start!important;gap:7px!important;padding:0 10px!important;overflow:visible!important}.nf-click-mega-nav>a,.nf-nav-group>button{font-size:11px!important;padding:7px 9px!important;min-height:34px!important}.nf-nav-dropdown{position:fixed!important;top:112px!important;left:12px!important;right:12px!important;width:auto!important;max-width:calc(100vw - 24px)!important;max-height:70vh!important;overflow:auto!important;border-radius:16px!important}.nf-nasa-below-hero .nf-nasa-feature{grid-template-columns:1fr!important}.nf-nasa-below-hero .nf-nasa-feature img{height:180px!important;min-height:0!important}.nf-nasa-below-hero .nf-nasa-story-content{padding:14px!important}}
+@media(max-width:390px){.nf-hero-actions{gap:8px!important}.nf-hero-actions a{padding:11px 13px!important;font-size:11px!important}.nf-hero-stats span b{font-size:12px!important}.nf-hero-stats small{font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){.nf-nav-dropdown{animation:none!important}}
+</style>
+<script id="nf-click-mega-menu">
+(()=>{const groups=[...document.querySelectorAll(".nf-nav-group")];const close=()=>groups.forEach(g=>{g.classList.remove("open");g.querySelector("button")?.setAttribute("aria-expanded","false")});groups.forEach(g=>{const b=g.querySelector("button");b.addEventListener("click",e=>{e.preventDefault();const was=g.classList.contains("open");close();if(!was){g.classList.add("open");b.setAttribute("aria-expanded","true")}})});document.addEventListener("click",e=>{if(!e.target.closest(".nf-nav-group"))close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});})();
+</script>
 </body>
 </html>
