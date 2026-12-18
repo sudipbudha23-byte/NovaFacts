@@ -2811,14 +2811,25 @@ load();setInterval(load,6*60*60*1000);
 })();
 </script>
 
-<style id="nf-remove-study-centre-home-section">
-/* Hide the Study Centre promo section on all screen sizes; preserve linked study pages. */
-.nf-study-home{display:none!important}
-</style>
+
 
 <style id="nf-remove-study-resource-cards">
 /* Remove the six study resource type cards shown in the homepage screenshot. */
 .nf-study-resource,.nf-resource-title{display:none!important}
+</style>
+
+<style id="nf-study-section-restore-premium">
+/* Restore Class 10–12 study cards, keeping removed resource tiles hidden. */
+.nf-study-home{display:block!important;width:min(100% - 32px,1080px)!important;margin:28px auto 42px!important;color:var(--text)!important}
+.nf-study-welcome{padding:30px 32px!important;border:1px solid rgba(170,200,255,.24)!important;border-radius:24px!important;background:linear-gradient(145deg,#102d68,#071c49)!important;box-shadow:0 18px 40px rgba(0,18,60,.22)!important;color:#fff!important}
+.nf-study-welcome h1{color:#fff!important}.nf-study-welcome p{color:#c8dcff!important}
+.nf-study-search{background:rgba(255,255,255,.08)!important;border-color:rgba(190,215,255,.24)!important}.nf-study-search input{color:#fff!important}.nf-study-search input::placeholder{color:#a9c5ed!important}
+.nf-study-heading h2{color:var(--text)!important}.nf-study-classes{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+.nf-study-class{min-height:112px!important;padding:20px!important;border:1px solid rgba(170,200,255,.2)!important;border-radius:20px!important;background:linear-gradient(145deg,#123574,#071d4d)!important;box-shadow:0 12px 25px rgba(0,20,70,.16)!important;color:#fff!important;transition:transform .2s ease,box-shadow .2s ease!important}
+.nf-study-class:hover{transform:translateY(-3px)!important;box-shadow:0 18px 30px rgba(0,20,70,.24)!important}
+.nf-class-info strong{color:#fff!important}.nf-class-info small{color:#b9d1f5!important}.nf-class-number{border-radius:16px!important;background:linear-gradient(140deg,#397dff,#6555e9)!important;color:#fff!important}
+.nf-study-login-strip{border-radius:18px!important;background:linear-gradient(145deg,#102d68,#071c49)!important;color:#fff!important}.nf-study-login-strip strong{color:#fff!important}.nf-study-login-strip p{color:#c8dcff!important}
+@media(max-width:760px){.nf-study-home{width:calc(100% - 24px)!important;margin:20px auto 30px!important}.nf-study-welcome{padding:22px 18px!important;border-radius:20px!important}.nf-study-classes{grid-template-columns:1fr!important;gap:12px!important}.nf-study-class{min-height:88px!important;padding:16px!important;border-radius:17px!important}}
 </style>
 </body>
 </html>
