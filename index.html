@@ -2522,65 +2522,69 @@ if (lightMode) lightMode.addEventListener("click", () => applyTheme("permanent")
 
 </script>
 
-<div id="google_translate_element" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);"></div>
+<div id="google_translate_element" aria-hidden="true"></div>
 <script id="nf-unified-language">
 (function(){
  const button=document.getElementById("languageToggle");
  if(!button)return;
  let current="ne";
  try{current=localStorage.getItem("novafacts-language")==="en"?"en":"ne"}catch(e){}
- function setButton(){
+ let initialized=false, pending=null, attempts=0;
+ function paintButton(){
   button.textContent=current==="ne"?"English":"नेपाली";
-  button.setAttribute("aria-label",current==="ne"?"Translate page to English":"Translate page to Nepali");
-  button.title=current==="ne"?"Switch the whole page to English":"Switch the whole page to Nepali";
+  button.setAttribute("aria-label",current==="ne"?"Switch the entire page to English":"Switch the entire page to Nepali");
+  button.title=current==="ne"?"Translate all page text to English":"Translate all page text to Nepali";
  }
- function setGoogleLanguage(lang){
-  const combo=document.querySelector(".goog-te-combo");
+ function applyLanguage(lang){
+  const combo=document.querySelector("#google_translate_element select.goog-te-combo")||document.querySelector(".goog-te-combo");
   if(!combo)return false;
-  combo.value=lang==="en"?"en":"";
+  combo.value=lang;
   combo.dispatchEvent(new Event("change",{bubbles:true}));
+  current=lang;
+  try{localStorage.setItem("novafacts-language",current)}catch(e){}
+  paintButton();
   return true;
  }
  window.googleTranslateElementInit=function(){
   new google.translate.TranslateElement({
-   pageLanguage:"ne",
    includedLanguages:"en,ne",
    autoDisplay:false,
-   layout:google.translate.TranslateElement.InlineLayout.SIMPLE
+   multilanguagePage:true
   },"google_translate_element");
-  let tries=0;
-  const timer=setInterval(function(){
-   tries++;
-   if(document.querySelector(".goog-te-combo")){
-    clearInterval(timer);
-    if(current==="en")setGoogleLanguage("en");
-   }else if(tries>40)clearInterval(timer);
+  const wait=setInterval(function(){
+   attempts++;
+   const combo=document.querySelector(".goog-te-combo");
+   if(combo){
+    clearInterval(wait);
+    initialized=true;
+    if(pending){applyLanguage(pending);pending=null}
+    else if(current==="ne"){applyLanguage("ne")}
+   }else if(attempts>=80){clearInterval(wait);button.disabled=false;paintButton()}
   },250);
  };
  button.addEventListener("click",function(){
   const next=current==="ne"?"en":"ne";
-  if(setGoogleLanguage(next)){
-   current=next;
-   try{localStorage.setItem("novafacts-language",current)}catch(e){}
-   setButton();
-  }else{
-   button.textContent="Loading…";
-   button.disabled=true;
-   const wait=setInterval(function(){
-    if(setGoogleLanguage(next)){
-     clearInterval(wait);
-     current=next;
-     try{localStorage.setItem("novafacts-language",current)}catch(e){}
-     setButton();
-     button.disabled=false;
-    }
-   },300);
-   setTimeout(function(){clearInterval(wait);button.disabled=false;setButton()},12000);
-  }
+  if(initialized&&applyLanguage(next))return;
+  pending=next;
+  button.disabled=true;
+  button.textContent="Loading…";
+  let ticks=0;
+  const wait=setInterval(function(){
+   ticks++;
+   if(initialized&&applyLanguage(next)){clearInterval(wait);pending=null;button.disabled=false}
+   else if(ticks>=60){clearInterval(wait);button.disabled=false;paintButton()}
+  },250);
  });
- setButton();
+ paintButton();
 })();
 </script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+<style id="nf-whole-page-translation-cleanup">
+#google_translate_element{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
+.goog-te-banner-frame,.skiptranslate iframe,.goog-te-gadget,.goog-te-menu-frame{display:none!important}
+body{top:0!important}
+html{margin-top:0!important}
+</style>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script><script id="nf-home-direct-editor">(()=>{const routes={"html":"html","python":"python","javascript":"javascript","java":"java","mysql":"mysql","c":"c","c++":"cpp","php":"php","c#":"csharp","pytorch":"pytorch","lua":"lua","pl/sql":"plsql","nodejs":"nodejs","mongodb":"mongodb","spring boot":"springboot","react":"react","postgresql":"postgresql","pygame":"pygame","typescript":"typescript","bootstrap":"bootstrap","tailwind css":"tailwindcss","vite":"vite","git":"git","github":"github","firebase":"firebase","docker":"docker","flutter":"flutter","go":"go","rust":"rust","kotlin":"kotlin","swift":"swift","bolt.new":"bolt"};document.querySelectorAll(".nf-home-code-card").forEach(card=>{const key=(card.dataset.name||"").trim().toLowerCase();if(routes[key])card.href="code-editor.html?lang="+encodeURIComponent(routes[key]);});})();</script>
 <script id="nf-neb-home-search">
 (()=>{const input=document.getElementById("nfStudySearch"),grid=document.getElementById("nfGradeGrid"),empty=document.getElementById("nfStudyNoResults");if(!input||!grid||!empty)return;input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();let n=0;grid.querySelectorAll(".nf-grade-card").forEach(card=>{const show=!q||(card.dataset.search||"").toLowerCase().includes(q);card.hidden=!show;if(show)n++;});empty.hidden=n!==0;});})();
