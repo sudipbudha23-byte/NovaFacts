@@ -3808,5 +3808,30 @@ body.light{background:var(--nf-paper)!important;color:var(--nf-ink)!important}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
+
+<style id="nf-sidebar-layout-overlap-fix">
+/* Keep the fixed left navigation in its own column instead of covering page content */
+@media(min-width:761px){
+  .sidebar{width:232px!important;left:0!important}
+  .main-layout{
+    box-sizing:border-box!important;
+    width:calc(100% - 232px)!important;
+    max-width:none!important;
+    margin-left:232px!important;
+    margin-right:0!important;
+  }
+  body.sidebar-collapsed .sidebar{width:78px!important}
+  body.sidebar-collapsed .main-layout{
+    width:calc(100% - 78px)!important;
+    margin-left:78px!important;
+  }
+}
+@media(max-width:760px){
+  .main-layout{width:100%!important;margin-left:0!important}
+  .sidebar{width:min(82vw,280px)!important;z-index:4000!important}
+  body.sidebar-collapsed .sidebar{transform:translateX(-105%)!important;width:min(82vw,280px)!important}
+  body.sidebar-collapsed .main-layout{width:100%!important;margin-left:0!important}
+}
+</style>
 </body>
 </html>
