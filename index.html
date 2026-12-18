@@ -2736,5 +2736,14 @@ body.light #themeToggle{color:#0b2a6b!important;background:#eaf1ff!important;bor
 </style>
 
 
+
+<style id="nf-mobile-top-menu-visibility-fix">
+/* Keep the existing horizontal navigation visible on phones; no other layout changes. */
+@media(max-width:760px){
+ .nf-top-menu{display:flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;top:60px!important;left:0!important;right:0!important;height:48px!important;z-index:1990!important;justify-content:flex-start!important;gap:20px!important;padding:0 14px!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;background:rgba(5,28,77,.96)!important;border-bottom:1px solid rgba(169,200,255,.2)!important}
+ .nf-top-menu a{display:inline-flex!important;visibility:visible!important;flex:0 0 auto!important;font-size:12px!important;padding:8px 0!important;color:#fff!important;white-space:nowrap!important}
+}
+@media(max-width:390px){.nf-top-menu{gap:17px!important;padding:0 11px!important}.nf-top-menu a{font-size:11px!important}}
+</style>
 </body>
 </html>
