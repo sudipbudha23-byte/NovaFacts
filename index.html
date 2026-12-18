@@ -3377,5 +3377,33 @@ document.addEventListener("DOMContentLoaded",function(){
  if(hero)hero.addEventListener("error",function(){this.style.display="none";});
 });
 </script>
+
+<style id="nf-screenshot-mobile-fixes">
+/* Mobile header/menu: keep every item visible and prevent emoji-only/hidden labels */
+@media(max-width:760px){
+ .nf-top-menu{position:sticky!important;top:0!important;display:flex!important;flex-flow:row nowrap!important;justify-content:space-between!important;align-items:center!important;gap:4px!important;width:100%!important;height:auto!important;min-height:46px!important;padding:4px 8px!important;overflow:visible!important;white-space:normal!important;background:#123b83!important;z-index:2100!important}
+ .nf-top-menu>a,.nf-nav-group>button{flex:0 1 auto!important;min-width:0!important;display:inline-flex!important;justify-content:center!important;align-items:center!important;padding:7px 4px!important;font-size:10px!important;line-height:1.1!important;min-height:34px!important;color:#fff!important}
+ .nf-top-menu .nf-nav-label{display:inline-block!important;visibility:visible!important;opacity:1!important;color:#fff!important;font-size:10px!important;line-height:1.1!important;white-space:nowrap!important}
+ .nf-top-menu .nf-nav-chevron{display:inline-block!important;font-size:9px!important;margin-left:2px!important}
+ .nf-nav-group{display:inline-flex!important;flex:0 1 auto!important;min-width:0!important}
+ .nf-nav-dropdown{position:absolute!important;top:calc(100% + 5px)!important;left:0!important;right:auto!important;max-width:calc(100vw - 18px)!important;z-index:5000!important}
+ .main-layout{margin-top:0!important;padding-top:12px!important}
+ body.sidebar-collapsed .main-layout{margin-top:0!important}
+ .nf-blue-hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;padding:22px 17px 18px!important;overflow:visible!important}
+ .nf-hero-copy{width:100%!important;max-width:100%!important}
+ .nf-hero-copy h1{font-size:clamp(32px,8.8vw,42px)!important;line-height:1.02!important;letter-spacing:-1.5px!important;overflow-wrap:normal!important;word-break:normal!important}
+ .nf-hero-copy p{font-size:14px!important;line-height:1.55!important}
+ .nf-hero-visual{display:flex!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;min-height:0!important;margin:4px auto 0!important;padding:0!important;overflow:visible!important}
+ .nf-hero-student{display:block!important;visibility:visible!important;opacity:1!important;width:min(100%,340px)!important;height:clamp(230px,68vw,310px)!important;max-width:100%!important;object-fit:cover!important;object-position:center 28%!important;margin:0 auto!important;border-radius:145px 145px 15px 15px!important;background:#dce5f2!important}
+ .nf-hero-photo-shape{display:block!important;visibility:visible!important;right:4%!important;top:5%!important;width:83%!important;height:87%!important}
+ .nf-hero-stats{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+}
+@media(max-width:360px){
+ .nf-top-menu{gap:2px!important;padding:4px 5px!important}
+ .nf-top-menu .nf-nav-label{font-size:9px!important}
+ .nf-top-menu>a,.nf-nav-group>button{padding:6px 2px!important}
+ .nf-hero-copy h1{font-size:31px!important}
+}
+</style>
 </body>
 </html>
