@@ -2745,5 +2745,15 @@ body.light #themeToggle{color:#0b2a6b!important;background:#eaf1ff!important;bor
 }
 @media(max-width:390px){.nf-top-menu{gap:17px!important;padding:0 11px!important}.nf-top-menu a{font-size:11px!important}}
 </style>
+
+<style id="nf-mobile-navigation-header-alignment-fix">
+/* Align mobile header and navigation as two separate, non-overlapping rows. */
+@media(max-width:760px){
+ .topbar{height:56px!important;min-height:56px!important;top:0!important;z-index:2001!important;display:flex!important;align-items:center!important;overflow:visible!important}
+ .nf-top-menu{top:56px!important;height:48px!important;z-index:2000!important}
+ .main-layout{margin-top:104px!important;padding-top:16px!important}
+ body.sidebar-collapsed .main-layout{margin-top:104px!important}
+}
+</style>
 </body>
 </html>
