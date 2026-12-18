@@ -2527,65 +2527,72 @@ if (lightMode) lightMode.addEventListener("click", () => applyTheme("permanent")
 (function(){
  const button=document.getElementById("languageToggle");
  if(!button)return;
- let current="ne";
- try{current=localStorage.getItem("novafacts-language")==="en"?"en":"ne"}catch(e){}
- let initialized=false, pending=null, attempts=0;
- function paintButton(){
-  button.textContent=current==="ne"?"English":"नेपाली";
-  button.setAttribute("aria-label",current==="ne"?"Switch the entire page to English":"Switch the entire page to Nepali");
-  button.title=current==="ne"?"Translate all page text to English":"Translate all page text to Nepali";
+ let current="en",ready=false,queued=null;
+ try{
+  const saved=localStorage.getItem("novafacts-language");
+  if(saved==="ne")current="ne";
+ }catch(e){}
+ function label(){
+  button.textContent=current==="en"?"नेपाली":"English";
+  button.setAttribute("aria-label",current==="en"?"पेज नेपालीमा बदल्नुहोस्":"Switch page to English");
+  button.title=current==="en"?"नेपाली भाषा":"English language";
  }
- function applyLanguage(lang){
-  const combo=document.querySelector("#google_translate_element select.goog-te-combo")||document.querySelector(".goog-te-combo");
-  if(!combo)return false;
-  combo.value=lang;
-  combo.dispatchEvent(new Event("change",{bubbles:true}));
+ function translate(lang){
+  const select=document.querySelector("#google_translate_element select.goog-te-combo");
+  if(!select)return false;
+  select.value=lang==="ne"?"ne":"";
+  select.dispatchEvent(new Event("change",{bubbles:true}));
   current=lang;
-  try{localStorage.setItem("novafacts-language",current)}catch(e){}
-  paintButton();
+  try{localStorage.setItem("novafacts-language",lang)}catch(e){}
+  document.documentElement.lang=lang;
+  label();
   return true;
  }
  window.googleTranslateElementInit=function(){
   new google.translate.TranslateElement({
+   pageLanguage:"en",
    includedLanguages:"en,ne",
    autoDisplay:false,
    multilanguagePage:true
   },"google_translate_element");
-  const wait=setInterval(function(){
-   attempts++;
-   const combo=document.querySelector(".goog-te-combo");
-   if(combo){
-    clearInterval(wait);
-    initialized=true;
-    if(pending){applyLanguage(pending);pending=null}
-    else if(current==="ne"){applyLanguage("ne")}
-   }else if(attempts>=80){clearInterval(wait);button.disabled=false;paintButton()}
+  let count=0;
+  const timer=setInterval(function(){
+   count++;
+   const select=document.querySelector("#google_translate_element select.goog-te-combo");
+   if(select){
+    clearInterval(timer);
+    ready=true;
+    if(queued){translate(queued);queued=null}
+    else if(current==="ne")translate("ne");
+   }else if(count>80)clearInterval(timer);
   },250);
  };
  button.addEventListener("click",function(){
-  const next=current==="ne"?"en":"ne";
-  if(initialized&&applyLanguage(next))return;
-  pending=next;
+  const target=current==="en"?"ne":"en";
+  if(ready&&translate(target))return;
+  queued=target;
   button.disabled=true;
-  button.textContent="Loading…";
-  let ticks=0;
-  const wait=setInterval(function(){
-   ticks++;
-   if(initialized&&applyLanguage(next)){clearInterval(wait);pending=null;button.disabled=false}
-   else if(ticks>=60){clearInterval(wait);button.disabled=false;paintButton()}
+  let count=0;
+  const timer=setInterval(function(){
+   count++;
+   if(ready&&translate(target)){
+    clearInterval(timer);queued=null;button.disabled=false;
+   }else if(count>60){
+    clearInterval(timer);button.disabled=false;label();
+   }
   },250);
  });
- paintButton();
+ label();
 })();
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
-<style id="nf-whole-page-translation-cleanup">
-#google_translate_element{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
+<style id="nf-translate-widget-cleanup">
+#google_translate_element{position:fixed!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important}
 .goog-te-banner-frame,.skiptranslate iframe,.goog-te-gadget,.goog-te-menu-frame{display:none!important}
 body{top:0!important}
 html{margin-top:0!important}
 </style>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script><script id="nf-home-direct-editor">(()=>{const routes={"html":"html","python":"python","javascript":"javascript","java":"java","mysql":"mysql","c":"c","c++":"cpp","php":"php","c#":"csharp","pytorch":"pytorch","lua":"lua","pl/sql":"plsql","nodejs":"nodejs","mongodb":"mongodb","spring boot":"springboot","react":"react","postgresql":"postgresql","pygame":"pygame","typescript":"typescript","bootstrap":"bootstrap","tailwind css":"tailwindcss","vite":"vite","git":"git","github":"github","firebase":"firebase","docker":"docker","flutter":"flutter","go":"go","rust":"rust","kotlin":"kotlin","swift":"swift","bolt.new":"bolt"};document.querySelectorAll(".nf-home-code-card").forEach(card=>{const key=(card.dataset.name||"").trim().toLowerCase();if(routes[key])card.href="code-editor.html?lang="+encodeURIComponent(routes[key]);});})();</script>
+<script id="nf-home-direct-editor">(()=>{const routes={"html":"html","python":"python","javascript":"javascript","java":"java","mysql":"mysql","c":"c","c++":"cpp","php":"php","c#":"csharp","pytorch":"pytorch","lua":"lua","pl/sql":"plsql","nodejs":"nodejs","mongodb":"mongodb","spring boot":"springboot","react":"react","postgresql":"postgresql","pygame":"pygame","typescript":"typescript","bootstrap":"bootstrap","tailwind css":"tailwindcss","vite":"vite","git":"git","github":"github","firebase":"firebase","docker":"docker","flutter":"flutter","go":"go","rust":"rust","kotlin":"kotlin","swift":"swift","bolt.new":"bolt"};document.querySelectorAll(".nf-home-code-card").forEach(card=>{const key=(card.dataset.name||"").trim().toLowerCase();if(routes[key])card.href="code-editor.html?lang="+encodeURIComponent(routes[key]);});})();</script>
 <script id="nf-neb-home-search">
 (()=>{const input=document.getElementById("nfStudySearch"),grid=document.getElementById("nfGradeGrid"),empty=document.getElementById("nfStudyNoResults");if(!input||!grid||!empty)return;input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();let n=0;grid.querySelectorAll(".nf-grade-card").forEach(card=>{const show=!q||(card.dataset.search||"").toLowerCase().includes(q);card.hidden=!show;if(show)n++;});empty.hidden=n!==0;});})();
 </script>
