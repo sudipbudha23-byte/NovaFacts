@@ -2886,5 +2886,56 @@ load();setInterval(load,6*60*60*1000);
 <script id="nf-click-mega-menu">
 (()=>{const groups=[...document.querySelectorAll(".nf-nav-group")];const close=()=>groups.forEach(g=>{g.classList.remove("open");g.querySelector("button")?.setAttribute("aria-expanded","false")});groups.forEach(g=>{const b=g.querySelector("button");b.addEventListener("click",e=>{e.preventDefault();const was=g.classList.contains("open");close();if(!was){g.classList.add("open");b.setAttribute("aria-expanded","true")}})});document.addEventListener("click",e=>{if(!e.target.closest(".nf-nav-group"))close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});})();
 </script>
+
+<style id="nf-full-home-3d-popout-redesign-v4">
+/* Full homepage immersive 3D pop-out refresh: keep all original sections and links intact. */
+:root{--nf-pop-blue:#1769f5;--nf-pop-cyan:#6cecff;--nf-pop-violet:#6f5bff}
+body{background:#070c18!important;color:#f4f8ff!important}
+.page-background,.custom-background{background-color:#070c18!important;background-image:radial-gradient(ellipse at 15% 15%,rgba(24,87,190,.22),transparent 38%),radial-gradient(ellipse at 82% 55%,rgba(25,196,230,.11),transparent 42%),linear-gradient(145deg,#070c18,#091426 55%,#060b16)!important}
+.nf-top-menu{position:relative!important;z-index:950!important;background:rgba(8,16,31,.88)!important;border:1px solid rgba(119,182,255,.15)!important;border-radius:0 0 18px 18px!important;box-shadow:0 12px 30px rgba(0,0,0,.2)!important;backdrop-filter:blur(18px)!important}
+.nf-click-mega-nav>a,.nf-nav-group>button{color:#eaf3ff!important}
+.nf-nav-group>button:hover,.nf-nav-group>button[aria-expanded=true],.nf-click-mega-nav>a:hover{color:#70dfff!important;background:rgba(40,122,255,.13)!important}
+.nf-nav-dropdown{background:linear-gradient(145deg,#101f39,#0b1426)!important;border-color:rgba(99,181,255,.24)!important;box-shadow:0 24px 55px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.06)!important}
+.nf-blue-hero{isolation:isolate!important;perspective:1400px!important;overflow:visible!important;position:relative!important;margin:22px auto 34px!important;width:min(100%,1440px)!important;min-height:510px!important;padding:clamp(28px,5vw,66px)!important;border-radius:34px!important;background:radial-gradient(ellipse at 78% 10%,rgba(58,206,255,.23),transparent 35%),linear-gradient(120deg,#071b3d 0%,#0a3e91 48%,#09285c 100%)!important;border:1px solid rgba(120,200,255,.25)!important;box-shadow:0 35px 100px rgba(0,30,100,.38),inset 0 1px rgba(255,255,255,.12)!important}
+.nf-blue-hero:before{content:"";position:absolute;z-index:-1;right:7%;top:8%;width:44%;height:78%;border-radius:48% 52% 38% 62%;background:linear-gradient(145deg,rgba(64,208,255,.18),rgba(80,91,255,.06));filter:blur(1px);transform:rotate(-13deg);pointer-events:none}
+.nf-blue-hero:after{content:"NOVAFACTS";position:absolute;z-index:0;right:4%;top:12%;font-size:clamp(45px,8vw,112px);font-weight:950;letter-spacing:-6px;color:rgba(211,237,255,.055);text-shadow:0 5px 0 rgba(255,255,255,.025);pointer-events:none}
+.nf-hero-copy{z-index:3!important;position:relative!important}
+.nf-hero-copy h1{font-size:clamp(38px,5.7vw,76px)!important;line-height:1.02!important;letter-spacing:-3px!important;text-shadow:0 3px 0 rgba(2,12,35,.35),0 12px 35px rgba(0,0,0,.2)!important}
+.nf-hero-copy h1 span{color:#8af0ff!important;text-shadow:0 0 22px rgba(98,226,255,.28),0 3px 0 rgba(0,26,72,.5)!important}
+.nf-hero-copy p{color:#d7eaff!important;text-shadow:0 2px 10px rgba(0,0,0,.15)!important}
+.nf-hero-kicker{background:rgba(89,201,255,.12)!important;border-color:rgba(130,225,255,.34)!important;box-shadow:inset 0 1px rgba(255,255,255,.12)!important}
+.nf-hero-actions a{box-shadow:0 12px 0 #bd8a15,0 19px 30px rgba(0,0,0,.24)!important;transform:translateY(-2px)!important;transition:transform .2s,box-shadow .2s!important}
+.nf-hero-actions a:hover{transform:translateY(2px)!important;box-shadow:0 7px 0 #bd8a15,0 13px 24px rgba(0,0,0,.24)!important}
+.nf-hero-actions .nf-hero-secondary{box-shadow:0 8px 25px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.12)!important}
+.nf-hero-stats{border-top-color:rgba(175,220,255,.25)!important}
+.nf-student-hero-visual{position:relative!important;z-index:2!important;min-height:400px!important;perspective:1300px!important;transform-style:preserve-3d!important}
+.nf-student-hero-image{position:relative!important;z-index:2!important;width:100%!important;height:clamp(330px,39vw,460px)!important;object-fit:cover!important;object-position:center!important;border:7px solid rgba(230,247,255,.22)!important;border-radius:30px!important;transform:rotateY(-9deg) rotateX(3deg) translateZ(35px)!important;box-shadow:22px 30px 0 rgba(45,151,255,.14),0 35px 70px rgba(0,0,0,.48),inset 0 0 0 1px rgba(255,255,255,.25)!important;filter:saturate(1.08) contrast(1.04)!important;transition:transform .5s ease,filter .5s ease!important}
+.nf-student-hero-visual:hover .nf-student-hero-image{transform:rotateY(-3deg) rotateX(1deg) translateZ(55px) translateY(-5px)!important;filter:saturate(1.15) contrast(1.05)!important}
+.nf-student-hero-visual:before{content:"";position:absolute;z-index:1;inset:9% -7% -5% 12%;border:1px solid rgba(121,225,255,.35);border-radius:32px;background:linear-gradient(145deg,rgba(63,180,255,.2),rgba(89,94,255,.08));transform:rotateY(8deg) rotateX(-2deg) translateZ(-25px);box-shadow:0 25px 60px rgba(0,0,0,.25)}
+.nf-student-hero-visual:after{content:"LEARN • CREATE • DISCOVER";position:absolute;z-index:3;right:-15px;top:22px;padding:11px 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:linear-gradient(120deg,#58e1ff,#6d8bff);color:#071b3e;font-size:10px;font-weight:950;letter-spacing:1.2px;box-shadow:0 12px 28px rgba(0,0,0,.25);transform:translateZ(80px) rotate(3deg)}
+.nf-hero-image-caption{z-index:4!important;left:-32px!important;bottom:28px!important;border:1px solid rgba(150,222,255,.35)!important;background:linear-gradient(145deg,rgba(9,35,83,.95),rgba(5,18,48,.96))!important;box-shadow:0 20px 45px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.12)!important;transform:translateZ(70px)!important}
+.nf-hero-image-caption>span{background:linear-gradient(145deg,#ffe06b,#ffb52e)!important;box-shadow:0 8px 18px rgba(255,190,50,.25)!important}
+.nf-hero-image-orbit{z-index:4!important;right:-22px!important;top:-25px!important;width:64px!important;height:64px!important;border:4px solid #9af1ff!important;background:linear-gradient(145deg,#ffe66d,#ffb62f)!important;box-shadow:0 0 0 10px rgba(106,229,255,.1),0 20px 40px rgba(0,0,0,.3)!important;transform:translateZ(90px) rotate(12deg)!important}
+.nf-nasa-below-hero .nf-nasa-feature,.nf-study-class,.nf-study-login-strip,.news-card,.right-panel,.quiz-panel{background:linear-gradient(145deg,rgba(16,29,51,.97),rgba(9,17,31,.98))!important;border-color:rgba(125,182,255,.17)!important;box-shadow:0 15px 38px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035)!important}
+.nf-study-heading h2,.section-heading h2{color:#edf5ff!important}
+.nf-study-class:hover,.news-card:hover{border-color:rgba(100,207,255,.5)!important}
+.nf-study-class{background:linear-gradient(145deg,#102c59,#091b39)!important}
+.nf-study-welcome{background:radial-gradient(ellipse at 95% 0%,rgba(66,130,255,.25),transparent 42%),linear-gradient(135deg,#102b62,#081a42)!important}
+.footer{border-top-color:rgba(125,182,255,.16)!important}
+@media(max-width:760px){
+ .nf-blue-hero{margin:14px auto 24px!important;width:100%!important;padding:23px 17px!important;border-radius:23px!important;gap:18px!important}
+ .nf-blue-hero:after{right:3%;top:44%;font-size:42px;letter-spacing:-2px}
+ .nf-hero-copy h1{font-size:clamp(34px,9.3vw,48px)!important;letter-spacing:-1.7px!important}
+ .nf-student-hero-visual{min-height:0!important;margin:8px 4px 18px!important}
+ .nf-student-hero-image{height:clamp(230px,70vw,340px)!important;border-width:5px!important;border-radius:21px!important;transform:rotateY(-4deg) rotateX(2deg) translateZ(20px)!important;box-shadow:12px 17px 0 rgba(45,151,255,.14),0 22px 45px rgba(0,0,0,.38)!important}
+ .nf-student-hero-visual:before{inset:7% -3% -4% 8%;border-radius:23px}
+ .nf-student-hero-visual:after{right:-3px;top:13px;padding:8px 11px;font-size:8px;letter-spacing:.7px}
+ .nf-hero-image-caption{left:7px!important;bottom:13px!important;padding:10px 12px!important;transform:translateZ(35px)!important}
+ .nf-hero-image-orbit{right:-7px!important;top:-12px!important;width:47px!important;height:47px!important;font-size:18px!important}
+ .nf-study-classes{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){.nf-student-hero-image,.nf-hero-actions a{transition:none!important}}
+</style>
+
 </body>
 </html>
