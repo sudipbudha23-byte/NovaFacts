@@ -3459,5 +3459,50 @@ document.addEventListener("DOMContentLoaded",function(){
  .nf-hero-copy p{color:#303849!important}
 }
 </style>
+
+<style id="nf-dropdown-overlay-visibility-fix">
+.nf-top-menu{position:relative!important;z-index:2100!important;overflow-x:auto!important;overflow-y:visible!important}
+.nf-nav-group>button{position:relative!important;z-index:2101!important}
+.nf-nav-dropdown.nf-portal-dropdown{position:fixed!important;display:block!important;top:var(--nf-menu-top,110px)!important;left:var(--nf-menu-left,12px)!important;right:auto!important;bottom:auto!important;width:min(290px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:min(70vh,520px)!important;overflow:auto!important;z-index:99999!important;visibility:visible!important;opacity:1!important;transform:none!important;margin:0!important;background:#fff!important;color:#15213a!important;border:1px solid #dce4f1!important;border-radius:15px!important;box-shadow:0 22px 55px rgba(8,24,55,.28)!important}
+.nf-nav-dropdown.nf-portal-dropdown strong,.nf-nav-dropdown.nf-portal-dropdown p,.nf-nav-dropdown.nf-portal-dropdown a{color:#15213a!important}
+.nf-nav-dropdown.nf-portal-dropdown a{display:flex!important;padding:11px 12px!important;border-radius:9px!important}
+.nf-nav-dropdown.nf-portal-dropdown a:hover{background:#edf3ff!important;color:#174db0!important}
+@media(max-width:760px){
+ .nf-top-menu{justify-content:flex-start!important;gap:15px!important;overflow-x:auto!important;overflow-y:visible!important;z-index:2100!important}
+ .nf-nav-dropdown.nf-portal-dropdown{width:calc(100vw - 24px)!important;max-height:65vh!important}
+}
+</style>
+<script id="nf-dropdown-portal-script">
+(function(){
+ let active=null,origin=null,owner=null;
+ function closeMenu(){
+  if(!active)return;
+  active.classList.remove("nf-portal-dropdown");
+  active.style.removeProperty("--nf-menu-top");active.style.removeProperty("--nf-menu-left");
+  if(origin&&active.parentNode===document.body)origin.appendChild(active);
+  if(owner){owner.classList.remove("open");const b=owner.querySelector("button");if(b)b.setAttribute("aria-expanded","false");}
+  active=null;origin=null;owner=null;
+ }
+ document.addEventListener("click",function(e){
+  const btn=e.target.closest(".nf-nav-group>button[data-mega]");
+  if(btn){
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   const group=btn.closest(".nf-nav-group"),panel=group.querySelector(".nf-nav-dropdown");
+   if(active&&active.id===panel.id){closeMenu();return;}
+   closeMenu();origin=group;owner=group;active=panel;
+   const r=btn.getBoundingClientRect(),w=Math.min(290,window.innerWidth-24);
+   let left=Math.max(12,Math.min(r.left,window.innerWidth-w-12));
+   let top=Math.min(window.innerHeight-160,r.bottom+8);
+   panel.classList.add("nf-portal-dropdown");
+   panel.style.setProperty("--nf-menu-top",top+"px");panel.style.setProperty("--nf-menu-left",left+"px");
+   document.body.appendChild(panel);group.classList.add("open");btn.setAttribute("aria-expanded","true");
+   return;
+  }
+  if(active&&!e.target.closest(".nf-nav-dropdown"))closeMenu();
+ },true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+ window.addEventListener("resize",closeMenu);window.addEventListener("scroll",closeMenu,true);
+})();
+</script>
 </body>
 </html>
