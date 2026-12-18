@@ -3808,5 +3808,32 @@ body.nf-permanent-wave{
 @media(min-width:701px){
  body.nf-permanent-wave{background-attachment:fixed,fixed,fixed,fixed,fixed,fixed!important}
 }
-</style></body>
+</style>
+<style id="nf-use-logo1-image">
+/* Use the existing logo1.png artwork in the NovaFacts header. */
+.topbar .brand-mark,
+#brandMark{
+  display:grid!important;
+  place-items:center!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  border:1px solid #d9e0ec!important;
+}
+.topbar .brand-mark img,
+#brandMark img{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  padding:2px!important;
+}
+#brandMark:after{display:none!important;content:none!important}
+@media(max-width:700px){
+  .topbar .brand-mark,#brandMark{display:grid!important}
+}
+</style>
+
+</body>
 </html>
