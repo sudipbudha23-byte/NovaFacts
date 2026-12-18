@@ -2282,12 +2282,7 @@ body.light .topbar .brand-name .facts{color:#b87900!important}
     <div class="nf-hero-actions"><a href="#nfGradeGrid">Explore Classes <span>↗</span></a><a class="nf-hero-secondary" href="my-information.html">Discover NovaFacts</a></div>
     <div class="nf-hero-stats"><span><b>10–12</b><small>Grade Library</small></span><i></i><span><b>SCIENCE</b><small>Explore & learn</small></span><i></i><span><b>CREATE</b><small>Build new skills</small></span></div>
   </div>
-  <div class="nf-hero-visual nf-student-hero-visual">
-    <img class="nf-student-hero-image" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85" alt="Students learning together in a bright classroom" loading="eager">
-    <div class="nf-hero-image-caption"><span>✦</span><div><strong>Learn without limits</strong><small>Explore. Practice. Grow.</small></div></div>
-    <div class="nf-hero-image-orbit" aria-hidden="true">N</div>
-  </div>
-</section>
+  </section>
 <section class="nf-nasa-news-visual nf-nasa-below-hero" aria-label="NASA telescope news">
  <article class="nf-nasa-feature" id="nfNasaFeature">
   <div class="nf-nasa-label"><span class="nf-nasa-live-dot"></span> NASA • SPACE NEWS</div>
@@ -3177,6 +3172,21 @@ body{font-family:Inter,"Arial",sans-serif!important;background:#f7f7f4!important
 }
 @media(max-width:360px){.brand{font-size:16px!important}.signin{padding:7px 8px!important}.news-card{grid-template-columns:96px minmax(0,1fr)!important}.news-card h3{font-size:13px!important}.nf-hero-actions a{padding:11px 12px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+<style id="nf-remove-hero-photo-decor-v7">
+/* Remove only the student photo and its attached decorative badges/icons. Keep hero text, CTAs and navigation. */
+.nf-blue-hero{grid-template-columns:minmax(0,1fr)!important;min-height:clamp(350px,39vw,520px)!important}
+.nf-hero-copy{max-width:1050px!important}
+.nf-hero-copy h1{max-width:900px!important}
+.nf-hero-copy p{max-width:650px!important}
+.nf-student-hero-visual,.nf-student-hero-image,.nf-hero-image-caption,.nf-hero-image-orbit{display:none!important}
+.nf-blue-hero:before{right:-12%;top:-30%;width:65%;height:150%;pointer-events:none}
+.nf-blue-hero:after{content:"NOVAFACTS / LEARN";pointer-events:none}
+@media(max-width:760px){
+ .nf-blue-hero{grid-template-columns:minmax(0,1fr)!important;min-height:0!important;padding:27px 18px!important}
+ .nf-hero-copy h1{max-width:100%!important}
+ .nf-hero-copy p{max-width:100%!important}
+}
 </style>
 </body>
 </html>
