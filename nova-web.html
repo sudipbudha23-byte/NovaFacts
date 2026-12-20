@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple, modern student registration and school records management system for schools. Explore the live demo and request setup.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Nova Web System | Student Management Made Simple</title>
+  <style>
+    :root {
+      --bg: #080d18; --surface: #111a2b; --surface2: #172238;
+      --text: #f5f7fb; --muted: #a9b5c9; --line: rgba(255,255,255,.1);
+      --gold: #f5c76a; --gold2: #ffe2a0; --blue: #78a9ff;
+      --green: #66d9b0; --radius: 22px; --max: 1160px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at 80% 0%, #182642 0%, transparent 38%), var(--bg);
+      color: var(--text); line-height: 1.6; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; background: rgba(8,13,24,.82); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.4px; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; color: #101827; background: linear-gradient(135deg,var(--gold2),var(--gold)); font-weight: 900; box-shadow: 0 8px 24px #f5c76a24; }
+    .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--gold2); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 20px; border: 1px solid transparent; border-radius: 13px; font-weight: 750; font-size: 14px; transition: .2s ease; cursor: pointer; }
+    .btn-primary { color: #101827; background: linear-gradient(135deg,var(--gold2),var(--gold)); box-shadow: 0 10px 30px #f5c76a20; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px #f5c76a32; }
+    .btn-outline { border-color: var(--line); color: var(--text); background: #ffffff06; }
+    .btn-outline:hover { border-color: #f5c76a66; background: #f5c76a0c; }
+    .menu-btn { display: none; background: transparent; border: 1px solid var(--line); color: white; padding: 9px 12px; border-radius: 10px; }\n    .nova-facts-link { margin-left: 8px; white-space: nowrap; }
+    .hero { padding: 94px 0 76px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 58px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border: 1px solid #f5c76a38; background: #f5c76a0d; border-radius: 999px; color: var(--gold2); font-size: 12px; font-weight: 750; letter-spacing: .6px; text-transform: uppercase; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    h1 { font-size: clamp(40px, 5.7vw, 70px); line-height: 1.07; letter-spacing: -3px; margin: 23px 0; max-width: 680px; }
+    .gradient-text { background: linear-gradient(100deg,var(--gold2),var(--gold),#f3a95d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { color: var(--muted); font-size: 17px; max-width: 570px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; color: #c2ccda; font-size: 12px; }
+    .trust-row span { display: flex; align-items: center; gap: 7px; }
+    .check { color: var(--green); font-weight: 900; }
+    .dashboard { position: relative; padding: 18px; border: 1px solid #ffffff18; border-radius: 26px; background: linear-gradient(145deg,#18243a,#0d1524); box-shadow: 0 30px 90px #0008; transform: perspective(1000px) rotateY(-4deg) rotateX(2deg); }
+    .dashboard::before { content: ""; position: absolute; inset: -1px; border-radius: 26px; background: linear-gradient(130deg,#f5c76a45,transparent 45%,#78a9ff22); pointer-events: none; }
+    .dash-top { display: flex; justify-content: space-between; align-items: center; padding: 7px 5px 17px; font-size: 12px; color: var(--muted); }
+    .dash-title { color: white; font-size: 16px; font-weight: 800; }
+    .status { background: #66d9b019; color: var(--green); border: 1px solid #66d9b033; padding: 5px 9px; border-radius: 99px; font-size: 10px; }
+    .dash-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .stat { background: #ffffff08; border: 1px solid #ffffff0b; border-radius: 14px; padding: 15px 12px; }
+    .stat-label { color: var(--muted); font-size: 10px; }
+    .stat-num { font-size: 23px; font-weight: 850; margin-top: 6px; }
+    .dash-panel { margin-top: 12px; padding: 17px; border: 1px solid #ffffff0d; border-radius: 15px; background: #ffffff06; }
+    .panel-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 750; margin-bottom: 14px; }
+    .panel-head span:last-child { color: var(--blue); font-weight: 600; }
+    .student-row { display: grid; grid-template-columns: 1.3fr .7fr .6fr; align-items: center; padding: 11px 0; border-top: 1px solid #ffffff0a; font-size: 11px; color: var(--muted); }
+    .student { display: flex; align-items: center; gap: 9px; color: #e9edf5; font-weight: 650; }
+    .avatar { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 9px; background: #78a9ff24; color: var(--blue); font-size: 10px; }
+    .tag { color: var(--green); background: #66d9b012; border-radius: 6px; padding: 3px 6px; width: fit-content; }
+    section { padding: 78px 0; }
+    .section-head { max-width: 680px; margin-bottom: 36px; }
+    .section-head.center { text-align: center; margin: 0 auto 40px; }
+    .kicker { color: var(--gold); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.8px; }
+    h2 { font-size: clamp(30px,4vw,45px); letter-spacing: -1.6px; line-height: 1.15; margin: 12px 0 15px; }
+    .section-head p, .muted { color: var(--muted); }
+    .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .feature { padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg,#ffffff08,#ffffff02); transition: .2s; }
+    .feature:hover { transform: translateY(-4px); border-color: #f5c76a42; }
+    .feature-icon { width: 47px; height: 47px; display: grid; place-items: center; border-radius: 14px; background: #f5c76a12; color: var(--gold); font-size: 22px; margin-bottom: 19px; }
+    .feature h3 { font-size: 17px; margin-bottom: 8px; }
+    .feature p { color: var(--muted); font-size: 14px; }
+    .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; }
+    .benefit-list { display: grid; gap: 18px; margin-top: 25px; }
+    .benefit { display: flex; gap: 13px; align-items: flex-start; }
+    .benefit-icon { flex: 0 0 30px; height: 30px; display: grid; place-items: center; background: #66d9b015; color: var(--green); border-radius: 10px; font-size: 13px; }
+    .benefit strong { display: block; margin-bottom: 3px; }
+    .benefit p { color: var(--muted); font-size: 13px; }
+    .workflow { padding: 28px; background: linear-gradient(145deg,#16233a,#0f1727); border: 1px solid var(--line); border-radius: 25px; }
+    .step { display: flex; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .step:last-child { border-bottom: 0; }
+    .step-num { flex: 0 0 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: #f5c76a17; color: var(--gold); font-weight: 850; }
+    .step h3 { font-size: 15px; }
+    .step p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; align-items: stretch; }
+    .price-card { padding: 27px; background: #ffffff05; border: 1px solid var(--line); border-radius: 22px; display: flex; flex-direction: column; }
+    .price-card.featured { border-color: #f5c76a70; background: linear-gradient(150deg,#f5c76a12,#ffffff05); box-shadow: 0 20px 55px #0003; }
+    .popular { color: #101827; background: var(--gold); font-size: 10px; font-weight: 850; padding: 5px 9px; border-radius: 99px; width: fit-content; margin-bottom: 12px; }
+    .price-card h3 { font-size: 18px; }
+    .price { font-size: 34px; font-weight: 900; letter-spacing: -1px; margin: 13px 0 3px; }
+    .price small { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+    .price-desc { color: var(--muted); font-size: 13px; min-height: 43px; }
+    .price-list { list-style: none; margin: 22px 0 25px; display: grid; gap: 10px; color: #d6deeb; font-size: 13px; }
+    .price-list li::before { content: "✓"; color: var(--green); font-weight: 900; margin-right: 9px; }
+    .price-card .btn { margin-top: auto; }
+    .price-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
+    .cta { padding: 48px; border-radius: 28px; border: 1px solid #f5c76a35; background: radial-gradient(circle at 90% 10%,#f5c76a1a,transparent 40%),linear-gradient(140deg,#17243a,#0d1422); display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .cta h2 { max-width: 650px; }
+    .cta p { color: var(--muted); max-width: 600px; }
+    .faq { max-width: 820px; margin: auto; display: grid; gap: 12px; }
+    details { border: 1px solid var(--line); border-radius: 15px; background: #ffffff04; padding: 18px 21px; }
+    summary { cursor: pointer; font-weight: 750; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    summary::after { content: "+"; color: var(--gold); font-size: 20px; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--muted); font-size: 14px; margin-top: 13px; }
+    footer { padding: 30px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .nova-footer{padding:34px 5% 0!important;text-align:left!important;border-top:1px solid var(--line)}
+    .nova-footer-grid{display:grid;grid-template-columns:1.3fr 1fr .9fr 1.1fr;gap:30px;max-width:1160px;margin:0 auto;padding-bottom:28px}
+    .nova-footer-col{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+    .nova-footer-col h3{margin:0 0 7px;font-size:15px;font-weight:800;color:var(--text)}
+    .nova-footer-col p,.nova-footer-col>a{color:var(--muted);font-size:13px;line-height:1.7}
+    .nova-footer-col>a:hover{color:var(--gold)}
+    .nova-footer-social{display:flex;gap:9px;margin-top:10px}
+    .nova-footer-social a{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+    .nova-footer-bottom{border-top:1px solid var(--line);margin:0 -5.56%;padding:14px 5.56%;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+    @media(max-width:800px){.nova-footer-grid{grid-template-columns:1fr 1fr;gap:24px}}
+    @media(max-width:480px){.nova-footer{padding:28px 17px 0!important}.nova-footer-grid{gap:22px 14px}.nova-footer-bottom{margin:0 -17px;padding:13px 17px;display:grid;gap:7px}}
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--gold); }
+    @media (max-width: 900px) {
+      .hero-grid, .split { grid-template-columns: 1fr; }
+      .hero-grid { gap: 42px; }
+      .dashboard { max-width: 600px; margin: auto; transform: none; }
+      .features { grid-template-columns: repeat(2,1fr); }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 550px; margin: auto; }
+      .price-desc { min-height: auto; }
+      .cta { padding: 34px; flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(var(--max), calc(100% - 28px)); }
+      nav { min-height: 67px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 67px; left: 0; right: 0; padding: 18px 22px 22px; background: #0b1220; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .nav-links .btn { width: 100%; }
+      .hero { padding: 58px 0 45px; }
+      h1 { letter-spacing: -1.8px; }
+      .hero-copy { font-size: 15px; }
+      section { padding: 58px 0; }
+      .features { grid-template-columns: 1fr; }
+      .dash-cards { gap: 7px; }
+      .stat { padding: 12px 8px; }
+      .stat-num { font-size: 19px; }
+      .dashboard { padding: 12px; }
+      .dash-panel { padding: 12px; }
+      .student-row { grid-template-columns: 1.3fr .7fr .55fr; font-size: 10px; }
+      .cta { padding: 26px 22px; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#home" aria-label="Nova Web home">
+        <span class="brand-mark">JN</span>
+        <span>Nova Web <small>School Management System</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#features">Features</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="https://script.google.com/macros/s/AKfycbys6lZxvkLfynfuW4pVm2847tB5RUSLnI1zbkj-CCA_zFObA0NoWmysXpk2zhLTbHLjkQ/exec" target="_blank" rel="noopener">View Live Demo ↗</a>\n        <a class="btn btn-outline nova-facts-link" href="https://novafacts.pages.dev/" aria-label="Return to NovaFacts">NovaFacts ↗</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Simple school record management</div>
+          <h1>Spend less time on paperwork. <span class="gradient-text">Focus on students.</span></h1>
+          <p class="hero-copy">A practical web-based student registration and records system designed to help schools organize student information, manage records, and simplify everyday administration.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://script.google.com/macros/s/AKfycbys6lZxvkLfynfuW4pVm2847tB5RUSLnI1zbkj-CCA_zFObA0NoWmysXpk2zhLTbHLjkQ/exec" target="_blank" rel="noopener">Explore Live Demo ↗</a>
+            <a class="btn btn-outline" href="#pricing">See Setup Packages ↓</a>
+          </div>
+          <div class="trust-row"><span><b class="check">✓</b> Student registration</span><span><b class="check">✓</b> Admin dashboard</span><span><b class="check">✓</b> Google Sheets storage</span></div>
+        </div>
+        <div class="dashboard" aria-label="Illustrative admin dashboard preview">
+          <div class="dash-top"><div><div class="dash-title">School Admin Dashboard</div><div>Student records overview</div></div><span class="status">● System preview</span></div>
+          <div class="dash-cards">
+            <div class="stat"><div class="stat-label">Students</div><div class="stat-num">248</div></div>
+            <div class="stat"><div class="stat-label">Classes</div><div class="stat-num">10–12</div></div>
+            <div class="stat"><div class="stat-label">Records</div><div class="stat-num">Active</div></div>
+          </div>
+          <div class="dash-panel">
+            <div class="panel-head"><span>Recent student records</span><span>View records →</span></div>
+            <div class="student-row"><span class="student"><span class="avatar">AS</span> Student Example</span><span>Class 10</span><span class="tag">Saved</span></div>
+            <div class="student-row"><span class="student"><span class="avatar">BK</span> Student Example</span><span>Class 11</span><span class="tag">Saved</span></div>
+            <div class="student-row"><span class="student"><span class="avatar">CM</span> Student Example</span><span>Class 12</span><span class="tag">Saved</span></div>
+          </div>
+          <div style="font-size:10px;color:#8290a6;text-align:center;padding:12px 0 2px">Illustrative preview · Not live student data</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head center"><div class="kicker">Built for everyday school tasks</div><h2>Everything you need to get <span class="gradient-text">organized.</span></h2><p>Keep student registration and record management in one simple, accessible web system.</p></div>
+        <div class="features">
+          <article class="feature"><div class="feature-icon">✍</div><h3>Student Registration</h3><p>Collect student details through a structured online registration form.</p></article>
+          <article class="feature"><div class="feature-icon">▦</div><h3>Centralized Records</h3><p>Store submitted student records in a connected Google Sheets database.</p></article>
+          <article class="feature"><div class="feature-icon">⌕</div><h3>Search & Find</h3><p>Find student entries from the admin dashboard without browsing every row manually.</p></article>
+          <article class="feature"><div class="feature-icon">⚙</div><h3>Record Management</h3><p>Manage records with supported edit and delete actions from the dashboard.</p></article>
+          <article class="feature"><div class="feature-icon">⇩</div><h3>CSV Export</h3><p>Export records to a CSV file for additional spreadsheet work or reporting.</p></article>
+          <article class="feature"><div class="feature-icon">♙</div><h3>Admin Access</h3><p>Admin login and support for multiple administrators, based on the system setup.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container split">
+        <div>
+          <div class="kicker">Easy to get started</div><h2>A simple workflow for your <span class="gradient-text">school team.</span></h2>
+          <p class="muted">A lightweight web app connected to a Google Sheets database—no separate desktop software installation required for users accessing the deployed web app.</p>
+          <div class="benefit-list">
+            <div class="benefit"><span class="benefit-icon">✓</span><div><strong>Use from a browser</strong><p>Open the deployed system from a supported computer or mobile browser.</p></div></div>
+            <div class="benefit"><span class="benefit-icon">✓</span><div><strong>Keep records in one place</strong><p>Registration data is saved to the connected spreadsheet when configured correctly.</p></div></div>
+            <div class="benefit"><span class="benefit-icon">✓</span><div><strong>Setup tailored to your school</strong><p>Get help with school name, fields, branding, and administrator setup.</p></div></div>
+          </div>
+        </div>
+        <div class="workflow">
+          <div class="step"><div class="step-num">01</div><div><h3>Student submits registration</h3><p>Students or staff enter the required details in the registration form.</p></div></div>
+          <div class="step"><div class="step-num">02</div><div><h3>Data is saved to the database</h3><p>The web app stores submitted records in its connected Google Sheet.</p></div></div>
+          <div class="step"><div class="step-num">03</div><div><h3>Admins manage the records</h3><p>Authorized administrators sign in to search, review, update, or export records.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head center"><div class="kicker">Straightforward packages</div><h2>Choose a setup that <span class="gradient-text">fits your school.</span></h2><p>Example starting prices. Final cost depends on school requirements, configuration, and support needs.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card"><h3>Demo & Consultation</h3><div class="price">Free</div><p class="price-desc">Explore the current demo and discuss what your school needs.</p><ul class="price-list"><li>Live demo access</li><li>Feature walkthrough</li><li>Initial requirements discussion</li></ul><a class="btn btn-outline" href="https://script.google.com/macros/s/AKfycbys6lZxvkLfynfuW4pVm2847tB5RUSLnI1zbkj-CCA_zFObA0NoWmysXpk2zhLTbHLjkQ/exec" target="_blank" rel="noopener">Open Demo ↗</a></article>
+          <article class="price-card featured"><div class="popular">POPULAR STARTER</div><h3>Basic School Setup</h3><div class="price">NPR 5,000 <small>/ one-time*</small></div><p class="price-desc">Deploy and configure the student registration system for one school.</p><ul class="price-list"><li>School name & basic branding</li><li>Registration form setup</li><li>Google Sheets connection</li><li>Admin account configuration</li><li>Basic handover guidance</li></ul><a class="btn btn-primary request-btn" href="#contact">Request Setup →</a></article>
+          <article class="price-card"><h3>Custom School Setup</h3><div class="price">NPR 10,000+ <small>/ project*</small></div><p class="price-desc">For schools needing additional fields, styling, or workflow changes.</p><ul class="price-list"><li>Basic setup included</li><li>Custom fields & layout</li><li>Additional agreed features</li><li>Setup and testing support</li><li>Scope-based quotation</li></ul><a class="btn btn-outline request-btn" href="#contact">Discuss Customization →</a></article>
+        </div>
+        <p class="price-note">*Illustrative prices, not a binding offer. Hosting, Google Workspace, ongoing maintenance, and future feature changes may cost extra. Confirm requirements and final quote before purchase.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta">
+          <div><div class="kicker">Want this for your school?</div><h2>Let's make school registration <span class="gradient-text">simpler.</span></h2><p>Open the demo, review the workflow, and contact the developer to discuss setup or customization for your school.</p></div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-primary" href="https://script.google.com/macros/s/AKfycbys6lZxvkLfynfuW4pVm2847tB5RUSLnI1zbkj-CCA_zFObA0NoWmysXpk2zhLTbHLjkQ/exec" target="_blank" rel="noopener">View Live Demo ↗</a><a class="btn btn-outline" href="mailto:YOUR-EMAIL@example.com?subject=School%20System%20Setup%20Inquiry">Email for Setup</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head center"><div class="kicker">Helpful information</div><h2>Frequently asked <span class="gradient-text">questions.</span></h2></div>
+        <div class="faq">
+          <details><summary>Is this a complete School ERP?</summary><p>This offer describes the current student registration and records management features. It should not be presented as a full ERP with attendance, fees, exams, results, or parent portals unless those features are built and tested separately.</p></details>
+          <details><summary>Does it work on mobile?</summary><p>The deployed web app can be opened in a mobile browser. Ask for a demo on your own device to check that the current forms and dashboard fit your workflow.</p></details>
+          <details><summary>Where is the student data stored?</summary><p>The current setup uses a connected Google Sheets spreadsheet. The school should control access to the sheet, use strong administrator credentials, and establish appropriate privacy and backup practices before entering real student information.</p></details>
+          <details><summary>Can the system be customized?</summary><p>Customization can be discussed for school branding, registration fields, and other requirements. Additional features need a separate scope, estimate, and testing.</p></details>
+          <details><summary>Can I use the demo as my school's production system?</summary><p>Do not enter real student data into a public demo until access controls, ownership, security, backups, privacy notices, and school-specific configuration have been reviewed and tested.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nova-footer" aria-label="NovaFacts footer">
+  <div class="nova-footer-grid">
+    <section class="nova-footer-col nova-footer-brand"><h3>NovaFacts</h3><p>Explore science, learn new ideas and build new skills with NovaFacts.</p>
+      <nav class="nova-footer-social" aria-label="Social media links">
+        <a href="https://www.youtube.com/@DAREVIXQUIZ" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+        <a href="https://www.facebook.com/profile.php?id=61596522042420" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+        <a href="mailto:sudipbudha23@gmail.com" aria-label="Email">✉</a>
+      </nav>
+    </section>
+    <section class="nova-footer-col"><h3>Explore</h3><a href="https://novafacts.pages.dev/articles.html">Science Articles</a><a href="https://novafacts.pages.dev/human-reality.html">Human Reality</a><a href="https://novafacts.pages.dev/Learn%20Study/science-lab.html">Science Lab</a><a href="https://novafacts.pages.dev/my-information.html">Our Information</a></section>
+    <section class="nova-footer-col"><h3>Study tools</h3><a href="https://novafacts.pages.dev/Learn%20Study/index.html">Study Centre</a><a href="https://novafacts.pages.dev/GPAcalculator.html">GPA Calculator</a><a href="https://novafacts.pages.dev/Periodic%20Table.html">Periodic Table</a></section>
+    <section class="nova-footer-col"><h3>Get in touch</h3><a href="mailto:sudipbudha23@gmail.com">sudipbudha23@gmail.com</a><a href="https://novafacts.pages.dev/contact.html">Contact NovaFacts</a><a href="https://novafacts.pages.dev/about.html">About NovaFacts</a><a href="https://novafacts.pages.dev/privacy-policy.html">Privacy Policy</a></section>
+  </div><div class="nova-footer-bottom"><span>© 2026 NovaFacts · Made with ♥ in Nepal</span></div>
+</footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
